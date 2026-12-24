@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 RS-Key contributors
+
+.DS_Store
+*.blend[0-9]*
+/design/board-*.png
+/design/display-*.png

@@ -1,0 +1,136 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Copyright (C) 2026 RS-Key contributors -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RS-Key · Design reference</title>
+  <link rel="icon" type="image/svg+xml" href="../public/assets/rs-key.svg">
+  <script src="../public/theme.js"></script>
+  <link rel="stylesheet" href="../public/styles.css">
+  <style>
+    .wrap { max-width: 1120px }
+    .bar .text-link { margin: 0 }
+    .proof {
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      padding: 48px 0;
+      background: radial-gradient(circle, var(--dots) .85px, transparent 1.15px) center / 20px 20px var(--paper);
+      border-block: 1px solid var(--line);
+    }
+    .proof .wordmark { font-size: clamp(36px, 6vw, 84px); gap: .12em }
+    .proof img { width: 1.85em; height: auto }
+    .proof .eyebrow { border-left: 1px solid var(--dots); padding: 16px 0 16px 8% }
+    .sample { display: grid; grid-template-columns: 24% 1fr; gap: 20px; padding-block: 40px }
+    .sample + .sample { border-top: 1px solid var(--line) }
+    h2 { font-size: 24px; letter-spacing: -.03em }
+    p { max-width: 64ch; color: var(--text); margin-top: 16px }
+    ul { margin: 0; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px }
+    li { font-size: 14px; font-weight: 500 }
+    li::before {
+      content: "";
+      display: block;
+      height: 68px;
+      border-radius: 8px;
+      background: var(--swatch);
+      box-shadow: inset 0 0 0 1px #101a2b12;
+      margin-bottom: 8px;
+    }
+    li code { color: var(--muted); display: block; font-size: 12px; margin-top: 4px }
+    .type { font-size: clamp(32px, 4vw, 64px); font-weight: 580; letter-spacing: -.047em; line-height: 1.05 }
+    .type span { color: var(--blue); white-space: nowrap }
+    .annotation { margin-top: 16px; font: 500 14px/1.5 var(--mono) }
+    .views { display: flex; justify-content: space-evenly; background: var(--paper) }
+    .views img { width: 44%; height: auto; filter: drop-shadow(0 10px 6px #101a2b26) }
+    @media (max-width: 800px) {
+      .bar { gap: 8px; padding-block: 12px; font-size: 13px }
+      .proof .wordmark { margin-block: 0 }
+      .sample { grid-template-columns: 1fr; padding-block: 28px }
+      .proof { padding-block: 28px; flex-direction: column; gap: 16px }
+      .proof .eyebrow { padding: 0; border: 0 }
+      ul { grid-template-columns: repeat(3, 1fr) }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap bar">
+    <strong>Design reference</strong>
+    <button class="theme-toggle" type="button" hidden>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14a9 9 0 0 1-10.8-11 9.2 9.2 0 1 0 10.8 11Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41m0-14.14-1.41 1.41M6.34 17.66l-1.41 1.41"/>
+      </svg>
+    </button>
+    <a class="text-link" href="../public/index.html">Open landing page
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+    </a>
+  </header>
+  <main>
+    <div class="proof">
+      <h1 class="wordmark"><img src="../public/assets/rs-key.svg" width="160" height="160" alt="">RS-Key</h1>
+      <div class="eyebrow">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a12 12 0 0 0-2 16M20 4a12 12 0 0 0-2 16" stroke-width="5"/></svg>
+        Open-source firmware
+      </div>
+    </div>
+    <div class="wrap">
+      <section class="sample">
+        <h2>Color</h2>
+        <div>
+          <ul>
+            <li style="--swatch: var(--blue)">Accent</li>
+            <li style="--swatch: var(--action)">Action</li>
+            <li style="--swatch: var(--ink)">Ink</li>
+            <li style="--swatch: var(--text)">Body</li>
+            <li style="--swatch: var(--line)">Rule</li>
+            <li style="--swatch: var(--paper)">Paper</li>
+          </ul>
+          <p>The light theme takes its blue from the mark. The dark theme uses the emulator’s charcoal surfaces and pale blue highlights. The mark and board keep their original colors.</p>
+        </div>
+      </section>
+      <section class="sample">
+        <h2>Type</h2>
+        <div>
+          <div class="type">Build your own <span>security key</span></div>
+          <div class="annotation">Waveshare RP2350-One · USB-A · 4 MB</div>
+          <p>Set headings and instructions in Geist. Use Geist Mono for part numbers, firmware names and labels. Place the two arcs and a short blue label above every main section heading. Keep step titles and table headings plain.</p>
+        </div>
+      </section>
+      <section class="sample">
+        <h2>Hardware</h2>
+        <div>
+          <div class="views">
+            <img src="../public/assets/board-front.webp" width="1920" height="1440" alt="Button side of the RP2350-One">
+            <img src="../public/assets/board-back.webp" width="1920" height="1440" alt="Processor side of the RP2350-One">
+          </div>
+          <p>Show the BOOT button first. Keep each label outside the board and end its line with a dot on the component. Use the same lighting and scale for both sides.</p>
+          <p>Flip the board only on request. With reduced motion enabled, switch views instantly.</p>
+        </div>
+      </section>
+      <section class="sample">
+        <h2>Touchscreen</h2>
+        <div>
+          <div class="views">
+            <img src="../public/assets/touch-lcd-back.webp" width="1200" height="1440" alt="Component side of the RP2350-Touch-LCD-2.8">
+            <img src="../public/assets/touch-lcd-approve.webp" width="1200" height="1440" alt="Sign-in request on the touchscreen">
+          </div>
+          <p>Keep the screen facing the reader. Switch between the firmware screens without moving the board or the callouts.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>
+    function showColors() {
+      for (const swatch of document.querySelectorAll('li')) {
+        const code = swatch.querySelector('code') || document.createElement('code')
+        code.textContent = getComputedStyle(swatch).getPropertyValue('--swatch').trim().toUpperCase()
+        swatch.append(code)
+      }
+    }
+    showColors()
+    new MutationObserver(showColors).observe(document.documentElement, { attributeFilter: ['data-theme'] })
+  </script>
+</body>
+</html>

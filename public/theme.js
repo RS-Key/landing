@@ -16,6 +16,15 @@ try {
 function applyTheme() {
   const dark = preference ? preference === 'dark' : systemTheme.matches
   root.dataset.theme = dark ? 'dark' : 'light'
+  for (const image of document.querySelectorAll('img[data-dark]')) {
+    const link = image.closest('a')
+    image.dataset.light ??= image.getAttribute('src')
+    const src = dark ? image.dataset.dark : image.dataset.light
+    if (image.getAttribute('src') !== src) image.src = src
+    link.href = src
+    if (!link.hidden) link.closest('.preview').querySelector('.text-link').href = src
+  }
+  document.dispatchEvent(new Event('previewthemechange'))
   const toggle = document.querySelector('.theme-toggle')
   if (toggle) {
     toggle.title = dark ? 'Switch to light theme' : 'Switch to dark theme'

@@ -42,8 +42,10 @@ header.addEventListener('focusout', event => {
 })
 menu.hidden = false
 
+const imageSource = view => view.href || view.src
+
 for (const modes of document.querySelectorAll('.modes')) {
-  const fullSize = modes.closest('.preview')?.querySelector('.text-link')
+  const fullSize = modes.closest('figure').querySelector('.text-link:not([data-caption])')
   const buttons = modes.querySelectorAll('button')
   for (const button of buttons) {
     button.addEventListener('click', () => {
@@ -53,8 +55,9 @@ for (const modes of document.querySelectorAll('.modes')) {
         option.setAttribute('aria-pressed', String(active))
         view.hidden = !active
         if (active && fullSize) {
-          fullSize.hidden = !view.href
-          if (view.href) fullSize.href = view.href
+          const src = imageSource(view)
+          fullSize.hidden = !src
+          if (src) fullSize.href = src
         }
       }
     })
@@ -72,6 +75,13 @@ let current
 
 frame.append(photo)
 
+// System appearance can change while the full-size view is open.
+document.addEventListener('previewthemechange', () => {
+  if (!viewer.open) return
+  const src = imageSource(gallery[current])
+  if (photo.src !== src) photo.src = src
+})
+
 function setZoom(enlarge, x = 0.5, y = 0.5) {
   photo.style.width = enlarge ? `${Math.max(photo.naturalWidth, photo.width * 2)}px` : ''
   viewer.classList.toggle('zoomed', enlarge)
@@ -88,9 +98,10 @@ function showImage(index) {
   const link = gallery[current]
   setZoom(false)
   title.textContent = link.dataset.caption
-  photo.alt = link.querySelector('img')?.alt || link.dataset.description
-  photo.src = link.href
-  zoom.disabled = !photo.naturalWidth
+  photo.alt = link.alt || link.querySelector('img')?.alt || link.dataset.description
+  photo.src = imageSource(link)
+  // Keep keyboard focus on the zoom button while the next screenshot loads.
+  zoom.setAttribute('aria-disabled', String(!photo.complete || !photo.naturalWidth))
 }
 
 if (viewer.showModal) {
@@ -100,7 +111,7 @@ if (viewer.showModal) {
       link.setAttribute('aria-haspopup', 'dialog')
       link.addEventListener('click', event => {
         if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-        const index = images.findIndex(image => image.href === link.href)
+        const index = images.findIndex(image => imageSource(image) === link.href)
         if (index < 0) return
         event.preventDefault()
         gallery = images
@@ -122,8 +133,10 @@ viewer.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft') showImage(current - 1)
   if (event.key === 'ArrowRight') showImage(current + 1)
 })
-photo.addEventListener('load', () => { zoom.disabled = false })
-zoom.addEventListener('click', () => setZoom(!viewer.classList.contains('zoomed')))
+photo.addEventListener('load', () => zoom.removeAttribute('aria-disabled'))
+zoom.addEventListener('click', () => {
+  if (photo.complete && photo.naturalWidth) setZoom(!viewer.classList.contains('zoomed'))
+})
 photo.addEventListener('click', event => {
   setZoom(!viewer.classList.contains('zoomed'), event.offsetX / photo.width, event.offsetY / photo.height)
 })

@@ -45,7 +45,7 @@
 }
 
 /* The desktop emulator defines these colors in tools/emu/src/app/ui/style.rs. */
-:root[data-theme="dark"], .example {
+:root[data-theme="dark"] {
   color-scheme: dark;
   --surface: #1b1c1c;
   --paper: #202121;
@@ -195,16 +195,26 @@ h1 span { color: var(--blue) }
   transition: transform 540ms cubic-bezier(.45, 0, .2, 1);
 }
 .model img { backface-visibility: hidden }
-.model img, .display-views a {
-  filter: drop-shadow(0 8px 5px var(--shadow)) drop-shadow(0 24px 16px #13294727);
+.model img, .stage canvas, .display-views :is(img, canvas) {
+  filter: drop-shadow(0 16px 10px var(--shadow));
 }
 .model img:last-child { transform: rotateY(180deg) }
 .drawing.flipped .model { transform: rotateY(180deg) }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+.stage canvas, .display-views canvas { pointer-events: none }
+.interactive .model, .display-views.interactive img { opacity: 0 }
+.moving .labels { opacity: 0; transition: opacity 100ms }
+.interactive .model { transition: none }
+@media (prefers-reduced-motion: no-preference) {
+  .interactive { touch-action: pan-y pinch-zoom; user-select: none; cursor: grab }
+  .interactive:active, .interactive:active img { cursor: grabbing }
+}
 .labels {
   font: 500 clamp(11px, 2.15cqw, 14px)/1.4 var(--mono);
   color: var(--label);
   transition: opacity 180ms ease-out 320ms;
 }
+.interactive:not(.moving) .labels { transition-delay: 0ms }
 .labels[aria-hidden="true"] { opacity: 0; transition-delay: 0ms; transition-duration: 80ms }
 .labels span { position: absolute; margin-bottom: 5px }
 .labels svg { color: var(--blue); stroke-width: 1.2; filter: drop-shadow(0 0 1px var(--paper)) }
@@ -284,6 +294,8 @@ p + p { margin-top: 16px }
 .eyebrow + h2 { margin-top: 16px; max-width: 10em; text-wrap: balance }
 .split .links { row-gap: 0 }
 #hardware tbody th { text-wrap: balance }
+#hardware th a:not(:hover) { color: inherit }
+#hardware sup { margin-left: 2px; color: var(--action); font-size: 1em; line-height: 0; vertical-align: .2em }
 #hardware tr > :nth-child(2) { text-align: right; white-space: nowrap; padding-right: 24px; font-variant-numeric: tabular-nums }
 #hardware tbody td:nth-child(2) { color: var(--text) }
 .other-boards {
@@ -305,7 +317,7 @@ p + p { margin-top: 16px }
   .other-boards .text-link { grid-column: 2; justify-self: start }
 }
 #hardware td:last-child { white-space: nowrap }
-#display .revision { color: var(--muted); font-size: 15px }
+#display .revision { margin-top: 20px; color: var(--muted); font-size: 15px }
 .display-views {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -315,29 +327,26 @@ p + p { margin-top: 16px }
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle, var(--dots) .85px, transparent 1.15px) center / 20px 20px;
+  background:
+    radial-gradient(circle, var(--dots) .85px, transparent 1.15px) center / 20px 20px,
+    radial-gradient(ellipse, color-mix(in srgb, var(--blue) 15%, transparent), transparent 70%);
   mask-image: radial-gradient(ellipse, #000 42%, transparent 76%);
 }
-.display-views a { position: absolute; cursor: zoom-in; pointer-events: none }
-.display-views img { display: block; width: 100%; height: auto; pointer-events: auto }
-.lcd-rear { left: 2.67%; top: 7.56%; width: 51% }
-.lcd-front { left: 41.67%; top: 4.67%; width: 58% }
-/* Keep the transparent corners of one render from intercepting clicks on the other. */
-.lcd-rear img { clip-path: polygon(33% 14%, 96% 21%, 70% 94%, 0 81%) }
-.lcd-front img { clip-path: polygon(24% 8%, 92% 10%, 77% 95%, 7% 87%) }
-.display-views .labels { pointer-events: none }
-.processor { left: 4%; bottom: 89.11% }
-.lcd-size { right: 4.33%; bottom: 90.89% }
-.usb-c { left: 4%; bottom: 14.22% }
-.display-demo figcaption { flex-wrap: wrap }
-@media (max-width: 560px), (min-width: 801px) and (max-width: 960px) {
-  .display-views { aspect-ratio: 100 / 88 }
-  .display-views .labels { display: none }
-  .lcd-rear { width: 56%; left: -2%; top: 3% }
-  .lcd-front { width: 72%; left: 30%; top: 2% }
+.display-views :is(img, canvas) {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: auto;
+  height: 106%;
+  aspect-ratio: 5 / 6;
 }
-#picoforge .preview img { border: 0; box-shadow: none }
-#picoforge .preview figcaption { margin-top: 6px; padding-inline: 1.25% }
+.display-views img { pointer-events: none }
+@media (max-width: 560px), (min-width: 801px) and (max-width: 960px) {
+  .display-views { aspect-ratio: 100 / 109 }
+  .display-demo .modes button { padding-inline: 8px }
+}
+/* Hold lazy images until the saved dark preference has replaced the light fallback. */
+:root[data-theme="dark"] .preview img[data-dark]:not([data-light]) { display: none }
 
 .preview > a { display: block; cursor: zoom-in; border-radius: 10px }
 .preview img {
@@ -350,6 +359,9 @@ p + p { margin-top: 16px }
 }
 :is(.preview, .display-demo) figcaption { justify-content: space-between; margin-top: 16px; gap: 8px; font: 500 14px/1.5 Geist, sans-serif }
 :is(.preview, .display-demo) .text-link { margin: 0; min-height: 40px; gap: 4px }
+.display-demo figcaption { flex-direction: column; justify-content: center; gap: 6px }
+.display-links { display: flex; gap: 24px }
+.display-links svg { width: 16px; height: 16px }
 .preview .text-link { margin-left: auto }
 .modes { display: flex; margin: 0; min-width: 0; padding: 3px; background: var(--paper); border-radius: 8px; border: 1px solid var(--line) }
 .modes button { min-height: 36px; border: 1px solid transparent; padding-inline: 12px; border-radius: 6px }
@@ -480,9 +492,6 @@ footer .links { color: var(--text); font-size: 14px }
   .masthead .github { font-size: 0; gap: 0; width: 40px; padding: 0 }
 }
 @media (max-width: 560px) {
-  .display-demo figcaption { justify-content: center; gap: 12px }
-  .display-demo .text-link { order: 2 }
-
   .wrap { width: calc(100% - 40px) }
   .bar { min-height: 68px; gap: 8px }
   .utilities { gap: 4px }
@@ -503,6 +512,7 @@ footer .links { color: var(--text); font-size: 14px }
   .links { gap: 16px }
 }
 @media (max-width: 370px) {
+  .display-demo .modes button { padding-inline: 5px; font-size: 13px }
   .masthead .github { font-size: 0; gap: 0; width: 36px; padding: 0 }
   .masthead .bar { gap: 4px }
   .actions { gap: 8px }

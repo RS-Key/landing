@@ -21,6 +21,36 @@ Visit [localhost:4818](http://127.0.0.1:4818/). No build step is required.
 [GitHub Pages](.github/workflows/pages.yml) publishes only `public/`.
 The [design reference](design/index.html), original logo and Blender scenes live in [design/](design/).
 
+## Board motion and previews
+
+Drag either board horizontally to rotate it or press an edge to tilt it.
+Keyboard users can choose **Flip board** or **Back**. The touchscreen starts
+on **Boot**. Use **Full size** to enlarge the selected view and **Board photo**
+to see the physical device. PicoForge, the emulator and the code examples
+follow the site theme.
+
+[Board motion](public/motion.js) projects the WebP renders onto the meshes using the
+Blender cameras. The boards sway like the [playground](https://demo.rskey.dev/)
+and steady under the pointer. The callout dots follow their components. Idle
+motion runs at up to 30 fps and pauses outside the viewport, in a hidden tab or
+behind the image viewer. [Press feedback](public/press.js) checks the mesh
+on pointer down so the LCD and the space around each board stay inactive.
+The original renders work with reduced motion, data saving, a direct file
+preview or missing graphics support.
+
+The meshes are already included. After editing a Blender scene, regenerate the
+two compressed meshes from the repository root with Blender 5.1.
+
+```sh
+blender --background --factory-startup --python-exit-code 1 --python design/export.py
+```
+
+Keep the four screens in `design/screens/` packed into their matching scenes in
+`design/display-board.blend`. Regenerate the WebP for any screen that changes.
+The [exporter](design/export.py) uses the sign-in view for the shared geometry
+and copies the 240 × 320 screen images to `public/assets/`. The touchscreen
+switches between these textures without reloading the board.
+
 ## Pre-commit checks
 
 Install [Betterleaks 2.0.3](https://github.com/betterleaks/betterleaks/releases/tag/v2.0.3)
@@ -44,5 +74,6 @@ Scheduled and manual checks run independently of Pages deployment.
 
 The site is licensed under [AGPL-3.0-only](LICENSE).
 
-- [PicoForge screenshots](https://github.com/librekeys/picoforge/tree/9abee1bb10d424712e3ff050ec687259d59ec7f8/data/screenshots) © 2026 Suyog Tandel and PicoForge contributors, [AGPL-3.0](https://github.com/librekeys/picoforge/blob/9abee1bb10d424712e3ff050ec687259d59ec7f8/LICENSE).
+- [PicoForge](https://github.com/librekeys/picoforge/tree/92f9eab7e396071f7865e92e7b0302c1eaa2d91d) © 2026 Suyog Tandel and PicoForge contributors, [AGPL-3.0](https://github.com/librekeys/picoforge/blob/92f9eab7e396071f7865e92e7b0302c1eaa2d91d/LICENSE). Both themes were captured in version 0.11.0 using sample device data.
+- Emulator screenshots show the native desktop app with a disposable localhost test key.
 - [Geist](public/assets/fonts/geist-LICENSE.txt) and [Geist Mono](public/assets/fonts/geist-mono-LICENSE.txt) are distributed under the SIL Open Font License 1.1.

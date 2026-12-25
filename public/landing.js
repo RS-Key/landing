@@ -42,13 +42,54 @@ header.addEventListener('focusout', event => {
 })
 menu.hidden = false
 
+const motionAllowed = matchMedia('(prefers-reduced-motion: no-preference)')
+
+for (const illustration of document.querySelectorAll('.illustration')) {
+  const step = illustration.closest('li')
+  const play = () => {
+    if (motionAllowed.matches) illustration.classList.add('playing')
+  }
+  const reset = () => {
+    illustration.classList.remove('playing')
+    illustration.disabled = !motionAllowed.matches
+  }
+  reset()
+  motionAllowed.addEventListener('change', reset)
+  step.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') play()
+  })
+  step.addEventListener('focusin', event => {
+    if (event.target.matches(':focus-visible')) play()
+  })
+  illustration.addEventListener('click', play)
+  illustration.addEventListener('animationend', reset)
+}
+
 const imageSource = view => view.href || view.src
 
+// Keep the indicator inside the selected button so it follows font and layout changes.
+function slideIndicator(indicator, button) {
+  if (indicator.parentElement === button) return
+  const from = indicator.getBoundingClientRect()
+  const to = button.getBoundingClientRect()
+  for (const animation of indicator.getAnimations()) animation.cancel()
+  button.append(indicator)
+  if (!motionAllowed.matches) return
+  indicator.animate([
+    { transform: `translateX(${from.left - to.left}px)`, width: `${from.width}px` },
+    { transform: 'none', width: `${to.width}px` },
+  ], { duration: 230, easing: 'cubic-bezier(.22, .75, .25, 1)' })
+}
+
 for (const modes of document.querySelectorAll('.modes')) {
-  const fullSize = modes.closest('figure').querySelector('.text-link:not([data-caption])')
+  const fullSize = modes.closest('figure').querySelector('figcaption .text-link')
   const buttons = modes.querySelectorAll('button')
+  const indicator = document.createElement('span')
+  indicator.className = 'indicator'
+  modes.querySelector('[aria-pressed="true"]').append(indicator)
   for (const button of buttons) {
     button.addEventListener('click', () => {
+      slideIndicator(indicator, button)
       for (const option of buttons) {
         const active = option === button
         const view = document.getElementById(option.getAttribute('aria-controls'))
@@ -98,7 +139,7 @@ function showImage(index) {
   const link = gallery[current]
   setZoom(false)
   title.textContent = link.dataset.caption
-  photo.alt = link.alt || link.querySelector('img')?.alt || link.dataset.description
+  photo.alt = link.alt ?? link.querySelector('img').alt
   photo.src = imageSource(link)
   // Keep keyboard focus on the zoom button while the next screenshot loads.
   zoom.setAttribute('aria-disabled', String(!photo.complete || !photo.naturalWidth))

@@ -1,0 +1,114 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Copyright (C) 2026 RS-Key contributors */
+
+.illustration svg {
+  width: 100%;
+  height: auto;
+  color: var(--blue);
+  fill: var(--control);
+  stroke-width: 4;
+}
+.illustration text {
+  fill: var(--ink);
+  stroke: none;
+  text-anchor: middle;
+  font: 650 21px Geist, sans-serif;
+}
+.sheets, .detail { stroke: var(--edge-hover) }
+.sheets { fill: var(--paper) }
+.sheets rect:first-child { --slide: 23px }
+.sheets rect:last-child { --slide: -23px }
+.hold, .tap { fill: none }
+.plug { transform: translateX(30px) }
+.boot-key { fill: var(--blue) }
+.stamp, .firmware, .tap { transform-origin: center; transform-box: fill-box }
+.stamp circle { stroke: none; fill: #6cd69f }
+.stamp path { stroke: #162a24; fill: none }
+.tap, .scan { opacity: 0 }
+.chip { fill: transparent }
+.hand { transform-origin: 16px 18px }
+
+@media (prefers-reduced-motion: no-preference) {
+  .playing svg * { animation-duration: 1.6s }
+  .playing .sheets rect { animation-name: shuffle }
+  .playing .firmware { animation-name: select-file }
+  .playing .stamp { animation-name: confirm }
+  .playing .plug { animation-name: connect }
+  .playing .hold { animation-name: hold }
+  .playing .plug .boot-key { animation-name: press }
+  .playing .prompt { animation-name: request }
+  .playing .touch-key { animation-name: touch }
+  .playing .tap { animation-name: ripple }
+
+  .protocols a:is(:hover, :focus-visible) {
+    .scan { animation: scan 650ms }
+    .shackle { animation: lock 520ms }
+    .chip { animation: read-chip 620ms }
+    .hand { animation: count 650ms }
+    .keys { animation: type-code 260ms 2 }
+    .copy { animation: duplicate 480ms }
+    .entries { animation: write-log 580ms }
+    .tick { stroke-dasharray: 1; animation: verify 520ms }
+  }
+  #pqc:is(:hover, :focus-visible) svg { animation: orbit 700ms }
+}
+
+@keyframes shuffle {
+  21% { transform: translate(var(--slide), 3px) }
+  44% { transform: translateY(-5px) }
+}
+@keyframes select-file {
+  16% { transform: translateY(-9px) rotate(3deg) }
+  34% { transform: translateY(3px) }
+  48% { transform: none }
+}
+@keyframes confirm {
+  12%, 57% { transform: scale(0) }
+  74% { transform: scale(1.13) }
+  84% { transform: scale(1) }
+}
+@keyframes connect {
+  19%, 44% { transform: none }
+  66% { transform: translateX(30px) }
+}
+@keyframes hold {
+  20%, 90% { transform: none }
+  36%, 73% { transform: translateY(15px) }
+}
+@keyframes press {
+  30%, 80% { fill: var(--blue) }
+  36%, 73% { fill: var(--surface) }
+}
+@keyframes request {
+  10% { opacity: 0; transform: translateY(7px) }
+  35% { opacity: 1; transform: none }
+}
+@keyframes touch {
+  25%, 60% { transform: none }
+  44% { transform: translateY(3px) }
+}
+@keyframes ripple {
+  38% { opacity: 0; transform: scale(.65) }
+  44% { opacity: 1 }
+  67%, 100% { opacity: 0; transform: scale(2.4) }
+}
+
+@keyframes scan {
+  15%, 75% { opacity: 1 }
+  to { transform: translateY(22px) }
+}
+@keyframes lock {
+  35% { transform: translateY(-3px) }
+  70% { transform: translateY(1px) }
+}
+@keyframes read-chip {
+  45% { fill: var(--selection) }
+}
+@keyframes count { to { transform: rotate(360deg) } }
+@keyframes type-code { 50% { transform: translateY(1px); opacity: .45 } }
+@keyframes orbit { to { transform: rotate(180deg) } }
+@keyframes duplicate { 45% { transform: translate(-2px, 2px) } }
+@keyframes write-log {
+  from { opacity: .2; transform: translateY(-3px) }
+}
+@keyframes verify { from { stroke-dashoffset: 1 } }

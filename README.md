@@ -21,13 +21,19 @@ Visit [localhost:4818](http://127.0.0.1:4818/). No build step is required.
 [GitHub Pages](.github/workflows/pages.yml) publishes only `public/`.
 The [design reference](design/index.html), original logo and Blender scenes live in [design/](design/).
 
+## Quick start illustrations
+
+Hover over a step or tap its illustration to play it once. Use Tab to focus
+an illustration and Enter or Space to replay it. The [SVG animations](public/illustrations.css)
+and the sliding screenshot selectors respect reduced motion. All three steps
+remain readable without JavaScript.
+
 ## Board motion and previews
 
 Drag either board horizontally to rotate it or press an edge to tilt it.
 Keyboard users can choose **Flip board** or **Back**. The touchscreen starts
-on **Boot**. Use **Full size** to enlarge the selected view and **Board photo**
-to see the physical device. PicoForge, the emulator and the code examples
-follow the site theme.
+on **Boot**. Use **Full size** to enlarge the selected view. The LCD,
+PicoForge, the emulator and the code examples follow the site theme.
 
 [Board motion](public/motion.js) projects the WebP renders onto the meshes using the
 Blender cameras. The boards sway like the [playground](https://demo.rskey.dev/)
@@ -45,11 +51,18 @@ two compressed meshes from the repository root with Blender 5.1.
 blender --background --factory-startup --python-exit-code 1 --python design/export.py
 ```
 
-Keep the four screens in `design/screens/` packed into their matching scenes in
-`design/display-board.blend`. Regenerate the WebP for any screen that changes.
+Keep both themes of the four screens in `design/screens/` packed into their
+matching scenes in `design/display-board.blend`. Render the emulator’s
+`--screenshots` fixtures with `rsk_ui` in each theme. For the `-light` PNGs,
+wrap each draw call in `Theme::Light.with(...)` with the `std` feature enabled.
+Regenerate the WebP for any screen that changes.
+
 The [exporter](design/export.py) uses the sign-in view for the shared geometry
 and copies the 240 × 320 screen images to `public/assets/`. The touchscreen
 switches between these textures without reloading the board.
+
+When capturing the desktop emulator, match the window theme and the virtual
+key’s **Settings → Display → Theme**. The two settings are independent.
 
 ## Pre-commit checks
 

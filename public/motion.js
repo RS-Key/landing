@@ -110,10 +110,11 @@
     gl.enableVertexAttribArray(1)
 
     // Keep the full renders for zoom. The LCD pixels get their own native-resolution textures.
-    images.forEach((image, i) => {
+    const textures = images.map(() => gl.createTexture())
+    function upload(image, i) {
       gl.activeTexture(gl.TEXTURE0 + i)
-      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
-      const width = i === 0 && images.length > 2 ? 600 : 960
+      gl.bindTexture(gl.TEXTURE_2D, textures[i])
+      const width = i === 0 && textures.length > 2 ? 600 : 960
       if (image.naturalWidth > width) {
         const level = document.createElement('canvas')
         level.width = width
@@ -128,11 +129,16 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
       gl.generateMipmap(gl.TEXTURE_2D)
-    })
+    }
+    images.forEach(upload)
     const surface = boardSurface(canvas, data, indices)
     let view, offset, zoom
     return {
       hit: event => surface(event, view, offset, zoom),
+      updateDisplay(front, panels) {
+        upload(front, 0)
+        panels.forEach((image, i) => { upload(image, i + 2) })
+      },
       select(from, to) {
         gl.uniform1i(previous, 2 + from)
         gl.uniform1i(panel, 2 + to)
@@ -204,6 +210,7 @@
     let visible = false, started = false, gpu, frame = 0
     let yaw = 0, pitch = 0, roll = 0, lift = 0, mix = 1
     let seconds = 0, last = 0, near = 0, hover = false
+    let setup, revision = 0
     let drag, motion, callouts, press
 
     function measure() {
@@ -314,34 +321,49 @@
         callouts.place(callouts.camera, 0, false)
         callouts.place(callouts.camera.rotate(0, 180, 0), 0, true)
       }
-      gpu = null
+      gpu = setup = null
       canvas.remove()
       node.classList.remove('moving', 'interactive')
     }
     canvas.addEventListener('webglcontextlost', fallback)
 
-    async function enter() {
+    function enter() {
       if (started) return
       started = true
+      // Hidden faces may still be waiting for the browser's lazy loading threshold.
+      front.loading = 'eager'
+      rear.loading = 'eager'
+      setup = Promise.all([load(lcd ? 'lcd' : 'one'), import('./press.js'), rear.decode()])
+      refresh()
+    }
+
+    // A theme switch can interrupt decode(), even midway through the first load.
+    async function refresh() {
+      if (!setup && !gpu) return
+      const current = ++revision
       try {
-        const mesh = load(lcd ? 'lcd' : 'one')
+        const dark = document.documentElement.dataset.theme === 'dark'
         const panels = screens.map(button => {
           const image = new Image()
-          image.src = button.dataset.panel
+          image.src = dark ? button.dataset.panelDark : button.dataset.panel
           return image
         })
-        // A hidden face might still be waiting for the browser's lazy loading threshold.
-        front.loading = 'eager'
-        rear.loading = 'eager'
-        const images = [front, rear, ...panels]
-        const [model, { boardSurface, boardPress }] = await Promise.all([
-          mesh, import('./press.js'), ...images.map(img => img.decode()),
-        ])
+        const [initial] = await Promise.all([setup, front.decode(), ...panels.map(img => img.decode())])
+        if (current !== revision) return
+        if (!initial) {
+          if (gpu) {
+            gpu.updateDisplay(front, panels)
+            paint()
+          }
+          return
+        }
+        setup = null
+        const [model, { boardSurface, boardPress }] = initial
         if (document.hidden || reduced.matches) {
           started = false
           return
         }
-        gpu = renderer(canvas, model, images, boardSurface)
+        gpu = renderer(canvas, model, [front, rear, ...panels], boardSurface)
         if (!gpu) return
         press = boardPress()
         if (lcd) gpu.select(0, screens.indexOf(screen))
@@ -354,7 +376,7 @@
         request()
       } catch {
         // The linked stills and the CSS flip also work offline and without WebGL.
-        fallback()
+        if (current === revision) fallback()
       }
     }
 
@@ -381,6 +403,7 @@
     }).observe(node)
     // Prepare the display just ahead of a scroll. Only the viewport observer starts the loop.
     if (lcd) {
+      document.addEventListener('previewthemechange', refresh)
       new IntersectionObserver(([entry], observer) => {
         if (!entry.isIntersecting) return
         observer.disconnect()

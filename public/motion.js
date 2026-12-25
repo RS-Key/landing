@@ -392,11 +392,13 @@
     function enter() {
       if (started) return
       started = true
-      const maps = lcd ? ['lcd-rear'] : ['one-face', 'one-rear']
+      const maps = lcd
+        ? ['assets/lcd-rear.webp?v=2']
+        : ['assets/one-face.webp?v=2', 'assets/one-rear.webp?v=3']
       setup = Promise.all([
         load(lcd ? 'lcd' : 'one'),
         import('./press.js?v=3'),
-        Promise.all(maps.map(name => texture(`assets/${name}.webp?v=2`))),
+        Promise.all(maps.map(texture)),
       ])
       refresh()
     }

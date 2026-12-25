@@ -22,8 +22,6 @@ function applyTheme() {
     const src = dark ? image.dataset.dark : image.dataset.light
     if (image.getAttribute('src') !== src) image.src = src
     if (link) link.href = src
-    const fullSize = image.closest('figure')?.querySelector('figcaption .text-link')
-    if (fullSize && !(link || image).hidden) fullSize.href = src
   }
   document.dispatchEvent(new Event('previewthemechange'))
   const toggle = document.querySelector('.theme-toggle')

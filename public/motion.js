@@ -1,76 +1,140 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 RS-Key contributors
 
-// The still renders double as projective textures. The same transform places
-// the mesh and the ends of the callout lines on the moving components.
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   if (location.protocol === 'file:' || navigator.connection?.saveData ||
       !window.IntersectionObserver || !window.ResizeObserver ||
       !window.DecompressionStream || !window.WebGL2RenderingContext) return
 
+  // The relief texture stores the outermost surface on each side in millimetres.
+  const boardSpace = `
+    uniform bool capture;
+    uniform vec2 printScale;
+    uniform mat4 orientation;
+    const float depthRange = 8.;`
   const vertex = `#version 300 es
     layout(location=0) in vec3 position;
     layout(location=1) in vec4 paint;
-    uniform mat3 cameraA, cameraB;
-    uniform vec3 lensA, lensB;
+    uniform vec3 lens;
     uniform vec2 framing;
-    uniform mat4 orientation;
-    out vec3 local, eye, uvA, uvB;
+    ${boardSpace}
+    out vec3 local, eye;
     out vec4 base;
-
-    vec3 project(vec3 p, vec3 lens) {
-      float w = lens.x - p.z;
-      return vec3(0.5 * w + vec2(1., -1.) * p.xy * lens.yz, w);
-    }
 
     void main() {
       local = position / 500.0;
+      if (capture) {
+        gl_Position = vec4(2. * local.xy * printScale, 0., 1.);
+        return;
+      }
       base = paint;
-      uvA = project(cameraA * local, lensA);
-      uvB = project(cameraB * local, lensB);
       vec3 p = mat3(orientation) * local;
       eye = p;
-      float w = lensA.x - p.z;
-      vec2 xy = p.xy * lensA.yz * (2. * framing.y);
+      float w = lens.x - p.z;
+      vec2 xy = p.xy * lens.yz * (2. * framing.y);
       gl_Position = vec4(xy.x, xy.y + framing.x * w, -p.z * 3., w);
     }`
   const fragment = `#version 300 es
     precision highp float;
-    uniform sampler2D front, back, panel, previous;
+    uniform sampler2D front, back, panel, previous, relief;
     uniform float fade;
-    uniform float facing;
-    in vec3 local, eye, uvA, uvB;
+    uniform bool display;
+    uniform vec3 lens;
+    ${boardSpace}
+    in vec3 local, eye;
     in vec4 base;
     out vec4 color;
 
+    float shadow(vec2 uv, vec3 ray, float distance, float level) {
+      vec2 height = textureLod(relief, uv + ray.xy * printScale * distance, level).rg;
+      float blocker = (local.z > 0. ? height.r : height.g) * depthRange;
+      float gap = blocker - abs(local.z) - abs(ray.z) * distance;
+      return smoothstep(.05, .32 + .3 * distance, gap);
+    }
+
     void main() {
+      if (capture) {
+        color = vec4(local.z, -local.z, 0., 0.) / depthRange;
+        return;
+      }
       vec3 n = normalize(cross(dFdx(eye), dFdy(eye)));
       vec3 objectNormal = normalize(cross(dFdx(local), dFdy(local)));
-      float plane = smoothstep(.48, .96, abs(objectNormal.z));
-      bool rear = (plane > .5 ? local.z : facing) < 0.;
-      vec4 printColor = rear ? textureProj(back, uvB, -.35) : textureProj(front, uvA, -.35);
-      vec3 key = normalize(vec3(-0.45, 0.68, 0.8));
-      float side = max(0., dot(n, key));
-      vec3 edge = base.rgb * (0.62 + 0.53 * side) + vec3(0.19) * pow(side, 10.);
-      float wall = smoothstep(.68, .99, abs(facing)) * .8;
-      float face = max(plane, wall) * smoothstep(.1, .98, printColor.a);
-      vec3 surface = printColor.rgb * (0.95 + 0.07 * side);
-      vec3 reflected = reflect(normalize(vec3(eye.xy / 150., -1.)), n);
-      float glint = pow(max(0., dot(reflected, normalize(vec3(-.72,.24,.8)))), 25.);
-      float stripe = 1. - smoothstep(.015, .18, abs(reflected.x - .42 * reflected.y + .91));
-      float fresnel = 1. - max(n.z, 0.);
-      float sheen = (.095 * glint + .12 * stripe) * max(reflected.z, 0.) + .085 * fresnel * fresnel;
-      vec3 finish = mix(edge, surface, face);
+      vec3 view = normalize(vec3(0., 0., lens.x) - eye);
+      vec3 reflected = reflect(-view, n);
+      float rim = 1. - clamp(dot(view, n), 0., 1.);
       if (base.a > .5) {
         vec3 current = texture(panel, base.xy).rgb;
-        finish = fade < 1. ? mix(texture(previous, base.xy).rgb, current, fade) : current;
-        sheen *= .6;
+        vec3 pixels = fade < 1. ? mix(texture(previous, base.xy).rgb, current, fade) : current;
+        color = vec4(pixels + .04 * rim * rim, 1.);
+        return;
       }
-      color = vec4(finish + vec3(.9,.95,1.) * sheen, 1.);
+
+      // Face textures carry albedo and metallic. Vertical walls use vertex materials.
+      vec2 uv = .5 + local.xy * printScale;
+      bool rear = local.z < 0.;
+      vec4 ink = rear ? texture(back, vec2(1. - uv.x, uv.y), -.35) : texture(front, uv, -.35);
+      float plane = smoothstep(.78, .99, sign(local.z) * objectNormal.z);
+      float face = display && !rear ? 0. : plane * smoothstep(.05, .49, ink.a);
+      vec3 albedo = mix(base.rgb, ink.rgb, face);
+      float metal = mix(base.a * 2., clamp(2. - 2. * ink.a, 0., 1.), face);
+
+      // Intersect the reflection with a nearby studio surround in camera space.
+      vec3 studio = normalize(reflected + 3. * eye / lens.x);
+      vec3 key = normalize(vec3(-1., .62, .8));
+      vec3 fill = normalize(vec3(.58, -.92, .48));
+      float diffuse = .41 + .75 * max(dot(n, key), 0.) + .5 * max(dot(n, fill), 0.);
+      float stripe = 1. - smoothstep(.03, .32, abs(studio.x + .26 * studio.y + .69));
+      float softbox = 1. - smoothstep(.015, .35, abs(studio.x + .26 * studio.y + .22 * studio.z - .39));
+      float shine = stripe + softbox * smoothstep(-.65, .25, studio.z);
+      vec3 tint = mix(vec3(1.), albedo, .65 * metal);
+      vec3 finish = albedo * sqrt(diffuse) * (1. - .2 * metal);
+      finish += vec3(.005, .045, .06) * max(0., albedo.b - albedo.r);
+      finish += tint * (shine * (.075 + .35 * metal * metal) + .14 * rim * rim);
+      finish -= .75 * max(finish - .89, 0.);
+      if (face > .0) {
+        vec3 ray = transpose(mat3(orientation)) * mix(fill, key, smoothstep(-.35, .1, dot(n, key)));
+        float shade = .45 * shadow(uv, ray, .32, 1.)
+                    + .35 * shadow(uv, ray, .83, 2.)
+                    + .2 * shadow(uv, ray, 1.65, 3.);
+        finish *= 1. - .56 * shade * face;
+      }
+      if (display && !rear) {
+        float glass = smoothstep(.14, .52, -reflected.y) * (1. - smoothstep(.02, .17, abs(view.x + .025)));
+        finish += .15 * glass * plane;
+      }
+      color = vec4(finish, 1.);
     }`
 
-  function renderer(canvas, data, images, boardSurface) {
+  function captureRelief(gl, uniform, map, unit, count) {
+    // One top-down pass per mesh. MAX keeps the highest component on each face.
+    const relief = gl.createTexture()
+    const target = gl.createFramebuffer()
+    const width = map.naturalWidth / 2, height = map.naturalHeight / 2
+    gl.activeTexture(gl.TEXTURE0 + unit)
+    gl.bindTexture(gl.TEXTURE_2D, relief)
+    gl.texStorage2D(gl.TEXTURE_2D, 4, gl.RG8, width, height)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_NEAREST)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+    gl.bindFramebuffer(gl.FRAMEBUFFER, target)
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, relief, 0)
+    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) return false
+    gl.viewport(0, 0, width, height)
+    gl.uniform1i(uniform('capture'), 1)
+    gl.enable(gl.BLEND)
+    gl.blendEquation(gl.MAX)
+    gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0)
+    gl.disable(gl.BLEND)
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+    gl.deleteFramebuffer(target)
+    gl.generateMipmap(gl.TEXTURE_2D)
+    gl.uniform1i(uniform('capture'), 0)
+    gl.uniform1i(uniform('relief'), unit)
+    return true
+  }
+
+  function renderer(canvas, data, maps, panels, boardSurface) {
     const gl = canvas.getContext('webgl2', { powerPreference: 'low-power', antialias: true })
     if (!gl) return
     const program = gl.createProgram()
@@ -88,20 +152,20 @@
     const uniform = name => gl.getUniformLocation(program, name)
     const framing = uniform('framing')
     const orientation = uniform('orientation')
-    const facing = uniform('facing')
     const fade = uniform('fade')
     const panel = uniform('panel')
     const previous = uniform('previous')
-    gl.uniform1i(uniform('back'), 1)
-    // Two Blender cameras (rotation, distance, focal scales), then indexed millimetre geometry.
-    for (const [offset, side] of [[0, 'A'], [48, 'B']]) {
-      gl.uniformMatrix3fv(uniform(`camera${side}`), false, new Float32Array(data, offset, 9))
-      gl.uniform3fv(uniform(`lens${side}`), new Float32Array(data, offset + 36, 3))
-    }
-    const bytes = new DataView(data).getUint32(96, true) * 10
-    const indices = new Uint16Array(data, 100 + bytes)
+    gl.uniform1i(uniform('back'), maps.length - 1)
+    gl.uniform1i(uniform('display'), panels.length > 0 ? 1 : 0)
+    // Front camera (rotation, distance, focal scales), UV scales, then indexed geometry.
+    const lens = new Float32Array(data, 36, 3)
+    gl.uniform3fv(uniform('lens'), lens)
+    gl.uniform2fv(uniform('printScale'), new Float32Array(data, 48, 2))
+    const bytes = new DataView(data).getUint32(56, true) * 10
+    const vertices = new Int16Array(data, 60, bytes / 2)
+    const indices = new Uint16Array(data, 60 + bytes)
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
-    gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(data, 100, bytes), gl.STATIC_DRAW)
+    gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW)
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer())
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW)
     gl.vertexAttribPointer(0, 3, gl.SHORT, false, 10, 0)
@@ -109,41 +173,32 @@
     gl.enableVertexAttribArray(0)
     gl.enableVertexAttribArray(1)
 
-    // Keep the full renders for zoom. The LCD pixels get their own native-resolution textures.
+    const images = maps.concat(panels)
     const textures = images.map(() => gl.createTexture())
     function upload(image, i) {
       gl.activeTexture(gl.TEXTURE0 + i)
       gl.bindTexture(gl.TEXTURE_2D, textures[i])
-      const width = i === 0 && textures.length > 2 ? 600 : 960
-      if (image.naturalWidth > width) {
-        const level = document.createElement('canvas')
-        level.width = width
-        level.height = width * image.naturalHeight / image.naturalWidth
-        level.getContext('2d').drawImage(image, 0, 0, level.width, level.height)
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, level)
-        level.width = 0
-      } else {
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image)
-      }
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image)
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
       gl.generateMipmap(gl.TEXTURE_2D)
     }
     images.forEach(upload)
-    const surface = boardSurface(canvas, data, indices)
+
+    if (!captureRelief(gl, uniform, maps[0], images.length, indices.length)) return
+    const surface = boardSurface(canvas, lens, vertices, indices)
     let view, offset, zoom
     return {
       hit: event => surface(event, view, offset, zoom),
-      updateDisplay(front, panels) {
-        upload(front, 0)
-        panels.forEach((image, i) => { upload(image, i + 2) })
+      updateDisplay(screens) {
+        screens.forEach((image, i) => { upload(image, i + maps.length) })
       },
       select(from, to) {
-        gl.uniform1i(previous, 2 + from)
-        gl.uniform1i(panel, 2 + to)
+        gl.uniform1i(previous, maps.length + from)
+        gl.uniform1i(panel, maps.length + to)
       },
-      draw(matrix, yaw, lift, scale, mix) {
+      draw(matrix, lift, scale, mix) {
         view = matrix
         offset = lift
         zoom = scale
@@ -152,7 +207,6 @@
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
         gl.uniform2f(framing, lift, scale)
         gl.uniformMatrix4fv(orientation, false, matrix.toFloat32Array())
-        gl.uniform1f(facing, Math.cos(yaw))
         gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0)
       },
     }
@@ -191,9 +245,16 @@
   }
 
   async function load(name) {
-    const response = await fetch(`assets/${name}.mesh`, { priority: 'low' })
+    const response = await fetch(`assets/${name}.mesh?v=3`, { priority: 'low' })
     if (!response.ok) throw new Error('Model unavailable')
     return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+  }
+
+  async function texture(src) {
+    const image = new Image()
+    image.src = src
+    await image.decode()
+    return image
   }
 
   function stage(node, lcd) {
@@ -205,8 +266,6 @@
     const screens = [...figure.querySelectorAll('[data-panel]')]
     let screen = screens[0]
     const rest = () => (flip || back).getAttribute('aria-pressed') === 'true' ? Math.PI : 0
-    const front = node.querySelector('img')
-    const rear = node.querySelector(lcd ? '#display-back' : '.model img:last-child')
     let visible = false, started = false, gpu, frame = 0
     let yaw = 0, pitch = 0, roll = 0, lift = 0, mix = 1
     let seconds = 0, last = 0, near = 0, hover = false
@@ -246,7 +305,7 @@
       }
       const scale = press.scale - lift * (lcd ? 0.075 : 0.04) - (lcd ? 0 : Math.max(0, pitch + press.tilt) * 0.31)
       if (callouts && !motion && !drag?.active) callouts.place(matrix, bob, yaw !== 0, scale)
-      gpu.draw(matrix, yaw, bob + lift * (lcd ? 0.025 : 0.045), scale, mix)
+      gpu.draw(matrix, bob + lift * (lcd ? 0.025 : 0.045), scale, mix)
     }
 
     function settle() {
@@ -324,16 +383,21 @@
       gpu = setup = null
       canvas.remove()
       node.classList.remove('moving', 'interactive')
+      if (lcd) {
+        for (const image of node.querySelectorAll('img')) image.loading = 'eager'
+      }
     }
     canvas.addEventListener('webglcontextlost', fallback)
 
     function enter() {
       if (started) return
       started = true
-      // Hidden faces may still be waiting for the browser's lazy loading threshold.
-      front.loading = 'eager'
-      rear.loading = 'eager'
-      setup = Promise.all([load(lcd ? 'lcd' : 'one'), import('./press.js'), rear.decode()])
+      const maps = lcd ? ['lcd-rear'] : ['one-face', 'one-rear']
+      setup = Promise.all([
+        load(lcd ? 'lcd' : 'one'),
+        import('./press.js?v=3'),
+        Promise.all(maps.map(name => texture(`assets/${name}.webp?v=2`))),
+      ])
       refresh()
     }
 
@@ -343,28 +407,26 @@
       const current = ++revision
       try {
         const dark = document.documentElement.dataset.theme === 'dark'
-        const panels = screens.map(button => {
-          const image = new Image()
-          image.src = dark ? button.dataset.panelDark : button.dataset.panel
-          return image
-        })
-        const [initial] = await Promise.all([setup, front.decode(), ...panels.map(img => img.decode())])
+        const [initial, panels] = await Promise.all([
+          setup,
+          Promise.all(screens.map(button => texture(dark ? button.dataset.panelDark : button.dataset.panel))),
+        ])
         if (current !== revision) return
         if (!initial) {
           if (gpu) {
-            gpu.updateDisplay(front, panels)
+            gpu.updateDisplay(panels)
             paint()
           }
           return
         }
         setup = null
-        const [model, { boardSurface, boardPress }] = initial
+        const [model, { boardSurface, boardPress }, maps] = initial
         if (document.hidden || reduced.matches) {
           started = false
           return
         }
-        gpu = renderer(canvas, model, [front, rear, ...panels], boardSurface)
-        if (!gpu) return
+        gpu = renderer(canvas, model, maps, panels, boardSurface)
+        if (!gpu) return fallback()
         press = boardPress()
         if (lcd) gpu.select(0, screens.indexOf(screen))
         else callouts = boardLabels(node, model)
@@ -375,7 +437,7 @@
         paint()
         request()
       } catch {
-        // The linked stills and the CSS flip also work offline and without WebGL.
+        // The static renders and the CSS flip also work offline and without WebGL.
         if (current === revision) fallback()
       }
     }
@@ -419,9 +481,8 @@
     node.addEventListener('pointerenter', event => { hover = event.pointerType === 'mouse' })
 
     flip?.addEventListener('click', () => turn())
-    figure.querySelector('.modes')?.addEventListener('click', event => {
-      const button = event.target.closest('button')
-      if (!button) return
+    figure.querySelector('.modes')?.addEventListener('viewchange', event => {
+      const button = event.target
       if (button !== back && button !== screen) {
         gpu?.select(screens.indexOf(screen), screens.indexOf(button))
         screen = button

@@ -3,9 +3,7 @@
 
 // Project along the pointer ray only on press. The nearest triangle distinguishes
 // the case from the LCD, drilled holes and empty space without a GPU readback.
-export function boardSurface(canvas, data, indices) {
-  const [distance, fx, fy] = new Float32Array(data, 36, 3)
-  const vertices = new Int16Array(data, 100, (indices.byteOffset - 100) / 2)
+export function boardSurface(canvas, [distance, fx, fy], vertices, indices) {
   const points = new Float32Array(vertices.length / 5 * 3)
 
   return (event, matrix, lift, scale) => {
@@ -39,8 +37,8 @@ export function boardSurface(canvas, data, indices) {
       const depth = (wa * points[a + 2] + wb * points[b + 2] + wc * points[c + 2]) / area
       if (depth < nearest) {
         nearest = depth
-        // The high byte of the final word is the same panel flag used by the shader.
-        panel = (vertices[indices[i] * 5 + 4] >>> 8) !== 0
+        // Only the LCD sets the sign bit of this packed Int16 (255 vs metallic 0–127).
+        panel = vertices[indices[i] * 5 + 4] < 0
       }
     }
     if (panel || nearest === Infinity) return

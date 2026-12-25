@@ -32,11 +32,17 @@ remain readable without JavaScript.
 
 Drag either board horizontally to rotate it or press an edge to tilt it.
 Keyboard users can choose **Flip board** or **Back**. The touchscreen starts
-on **Boot**. Use **Full size** to enlarge the selected view. The LCD,
-PicoForge, the emulator and the code examples follow the site theme.
+on **Boot**. Click a PicoForge or emulator screenshot to zoom in and use
+the arrow keys to browse. The LCD, screenshots and code follow the site theme.
+Nearby previews load the other views in the current theme before selection.
+With data saving enabled, hidden views load on demand.
 
-[Board motion](public/motion.js) projects the WebP renders onto the meshes using the
-Blender cameras. The boards sway like the [playground](https://demo.rskey.dev/)
+[Board motion](public/motion.js) uses unlit orthographic textures for the board
+faces and vertex materials for the sides. The exporter packs the base colour
+and metallic value into each WebP. WebGL captures component heights on both
+sides once per board and shades the model under fixed lights as it rotates.
+
+The boards sway like the [playground](https://demo.rskey.dev/)
 and steady under the pointer. The callout dots follow their components. Idle
 motion runs at up to 30 fps and pauses outside the viewport, in a hidden tab or
 behind the image viewer. [Press feedback](public/press.js) checks the mesh
@@ -45,7 +51,7 @@ The original renders work with reduced motion, data saving, a direct file
 preview or missing graphics support.
 
 The meshes are already included. After editing a Blender scene, regenerate the
-two compressed meshes from the repository root with Blender 5.1.
+two compressed meshes and three WebP textures from the repository root with Blender 5.1.
 
 ```sh
 blender --background --factory-startup --python-exit-code 1 --python design/export.py

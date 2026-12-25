@@ -65,7 +65,35 @@ for (const illustration of document.querySelectorAll('.illustration')) {
   illustration.addEventListener('animationend', reset)
 }
 
-const imageSource = view => view.href || view.src
+// Fetch the current theme's hidden screenshots only as their section approaches.
+if (window.IntersectionObserver && !navigator.connection?.saveData) {
+  const preload = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      observer.unobserve(entry.target)
+      for (const image of entry.target.querySelectorAll('img')) image.loading = 'eager'
+    }
+  }, { rootMargin: '480px 0px' })
+  for (const figure of document.querySelectorAll('.preview')) preload.observe(figure)
+  // The 3D display loads all its native-resolution screens together in motion.js.
+  if (!motionAllowed.matches || location.protocol === 'file:' || !window.WebGL2RenderingContext) {
+    preload.observe(document.querySelector('.display-demo'))
+  }
+}
+
+async function decodeView(image) {
+  image.loading = 'eager'
+  for (;;) {
+    const src = image.src
+    try {
+      await image.decode()
+    } catch {
+      // Changing themes cancels a pending decode. Keep the last good view on failure.
+      if (src === image.src) return image.complete && image.naturalWidth > 0
+    }
+    if (src === image.src) return true
+  }
+}
 
 // Keep the indicator inside the selected button so it follows font and layout changes.
 function slideIndicator(indicator, button) {
@@ -82,25 +110,27 @@ function slideIndicator(indicator, button) {
 }
 
 for (const modes of document.querySelectorAll('.modes')) {
-  const fullSize = modes.closest('figure').querySelector('figcaption .text-link')
+  let requested
   const buttons = modes.querySelectorAll('button')
   const indicator = document.createElement('span')
   indicator.className = 'indicator'
   modes.querySelector('[aria-pressed="true"]').append(indicator)
   for (const button of buttons) {
-    button.addEventListener('click', () => {
+    button.addEventListener('click', async () => {
+      requested = button
+      const target = document.getElementById(button.getAttribute('aria-controls'))
+      const image = target.matches('img') ? target : target.querySelector('img')
+      if (target.hidden && image && !image.closest('.interactive')) {
+        if (!await decodeView(image) || requested !== button) return
+      }
       slideIndicator(indicator, button)
       for (const option of buttons) {
         const active = option === button
         const view = document.getElementById(option.getAttribute('aria-controls'))
         option.setAttribute('aria-pressed', String(active))
         view.hidden = !active
-        if (active && fullSize) {
-          const src = imageSource(view)
-          fullSize.hidden = !src
-          if (src) fullSize.href = src
-        }
       }
+      button.dispatchEvent(new Event('viewchange', { bubbles: true }))
     })
   }
   modes.hidden = false
@@ -119,7 +149,7 @@ frame.append(photo)
 // System appearance can change while the full-size view is open.
 document.addEventListener('previewthemechange', () => {
   if (!viewer.open) return
-  const src = imageSource(gallery[current])
+  const src = gallery[current].href
   if (photo.src !== src) photo.src = src
 })
 
@@ -139,21 +169,19 @@ function showImage(index) {
   const link = gallery[current]
   setZoom(false)
   title.textContent = link.dataset.caption
-  photo.alt = link.alt ?? link.querySelector('img').alt
-  photo.src = imageSource(link)
+  photo.alt = link.querySelector('img').alt
+  photo.src = link.href
   // Keep keyboard focus on the zoom button while the next screenshot loads.
   zoom.setAttribute('aria-disabled', String(!photo.complete || !photo.naturalWidth))
 }
 
 if (viewer.showModal) {
-  for (const figure of document.querySelectorAll('.display-demo, .preview')) {
-    const images = [...figure.querySelectorAll('[data-caption]')]
-    for (const link of figure.querySelectorAll('a[data-caption], a.text-link')) {
+  for (const figure of document.querySelectorAll('.preview')) {
+    const images = [...figure.querySelectorAll('a[data-caption]')]
+    for (const [index, link] of images.entries()) {
       link.setAttribute('aria-haspopup', 'dialog')
       link.addEventListener('click', event => {
         if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-        const index = images.findIndex(image => imageSource(image) === link.href)
-        if (index < 0) return
         event.preventDefault()
         gallery = images
         showImage(index)

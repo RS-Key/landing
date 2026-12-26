@@ -164,7 +164,7 @@ svg {
 .eyebrow { gap: 10px; font: 500 14px/20px var(--mono); color: var(--action) }
 .eyebrow svg { width: 18px; height: 18px }
 h1 {
-  font-size: clamp(50px, 5.8vw, 84px);
+  font-size: clamp(43px, 5.12vw, 74px);
   line-height: 1.025;
   letter-spacing: -.047em;
   font-weight: 580;
@@ -335,6 +335,27 @@ p + p { margin-top: 16px }
   background: var(--highlight);
   box-shadow: 0 0 0 4px var(--highlight);
 }
+#token2 {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line);
+  padding-block: clamp(32px, 4vw, 64px) 0;
+  margin-top: clamp(40px, 5vw, 72px);
+}
+#token2 h3 { margin-top: 12px; font-size: clamp(30px, 3.2vw, 44px); letter-spacing: -.045em }
+#token2 .drawing { width: 100%; max-width: 580px; margin: 0 auto }
+#token2 .stage { aspect-ratio: 5 / 3 }
+#token2 .stage::before {
+  content: "";
+  position: absolute;
+  inset: -5% 0;
+  background: radial-gradient(circle, var(--dots) .85px, transparent 1.15px) center / 20px 20px;
+  mask-image: radial-gradient(ellipse, #000 35%, transparent 72%);
+}
+#token2 .stage img { pointer-events: none }
+@media (max-width: 800px) {
+  #token2 { margin-top: 0 }
+}
+
 #display .revision { margin-top: 20px; color: var(--muted); font-size: 15px }
 .display-views {
   position: relative;
@@ -417,16 +438,12 @@ p + p { margin-top: 16px }
   .modes button { padding-inline: 5px; font-size: 13px }
 }
 
-#security .status { max-width: 31em; font-size: 15px; color: var(--muted); margin-top: 20px }
-.reading a { display: block; padding-block: 22px }
-.reading a:first-child { padding-top: 0 }
-.reading a:last-child { padding-bottom: 0 }
-.reading a + a { border-top: 1px solid var(--line) }
-.reading span { display: flex; align-items: center; gap: 8px; font-size: 20px; letter-spacing: -.02em; font-weight: 550 }
-.reading svg { width: 16px; height: 16px }
-.reading p { margin-top: 4px }
-.reading a:hover { text-decoration: none }
-.reading a:hover span { text-decoration: underline; text-underline-offset: 3px }
+:is(#security, #token2) .status { max-width: 31em; font-size: 15px; color: var(--muted); margin-top: 20px }
+.evidence { align-self: center }
+.evidence a { display: inline-flex; gap: 5px; align-items: center }
+.evidence svg { width: 14px; height: 14px }
+.evidence tbody tr:last-child > * { border-bottom: none }
+.evidence tbody tr:nth-last-child(-n+2) td { color: var(--muted) }
 
 #how { grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 3.5vw, 56px) }
 .setup-intro { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; column-gap: 24px }
@@ -529,7 +546,7 @@ footer .links a { white-space: nowrap }
   #navigation a { min-height: 48px }
   .hero-layout { grid-template-columns: 1fr; max-width: 580px; padding-block: 48px 32px }
   .hero::before { mask-image: linear-gradient(0deg,#0007, #000 25%, transparent 58%) }
-  h1 { font-size: clamp(40px, 11vw, 68px); margin: 16px 0 20px }
+  h1 { font-size: clamp(38px, 10.6vw, 64px); margin: 16px 0 20px }
   .lead { max-width: 24em; padding-right: 0; font-size: 18px }
   .actions { margin-top: 24px }
   .notice { margin-top: 16px; font-size: 13px }
@@ -540,10 +557,8 @@ footer .links a { white-space: nowrap }
   h3 { font-size: 20px }
   #security, .showcase { gap: 28px }
   .showcase .links { column-gap: 14px }
-  .reading a { padding-block: 18px }
-  .reading span { font-size: 18px }
   #navigation { font-size: 16px }
-  footer .bar { padding-block: 24px }
+  footer .bar { padding-block: 24px; row-gap: 16px }
 }
 @media (min-width: 801px) and (max-width: 880px) {
   .masthead .github { font-size: 0; gap: 0; width: 40px; padding: 0 }
@@ -555,7 +570,7 @@ footer .links a { white-space: nowrap }
   .utilities { gap: 4px }
   .hero-layout { padding-top: 40px; padding-bottom: 20px }
   .eyebrow { font-size: 13px; gap: 8px }
-  h1 { font-size: 12.25vw; line-height: 1.045 }
+  h1 { font-size: 10.5vw; line-height: 1.045 }
   .lead { font-size: 17px }
   .actions .button { padding-inline: 3vw; font-size: 14px; gap: 6px }
   .notice { font-size: 12px }
@@ -567,9 +582,10 @@ footer .links a { white-space: nowrap }
   .labels svg { stroke-width: 1.6 }
   th, td { font-size: 14px }
   .links { gap: 16px }
+  footer .links { width: 100%; gap: 12px 18px }
 }
 @media (max-width: 389px) {
-  footer .links { display: grid; grid-template-columns: 1fr 1fr; width: 100% }
+  footer .links { display: grid; grid-template-columns: 1fr 1fr }
 }
 @media (max-width: 370px) {
   .display-demo .modes button { padding-inline: 5px; font-size: 13px }
@@ -578,6 +594,7 @@ footer .links a { white-space: nowrap }
   .actions { gap: 8px }
   .actions .button { padding-inline: 10px }
   .actions svg { display: none }
+  .notice { font-size: 11px }
 }
 html:has(.viewer[open]) { overflow: hidden }
 .viewer:not([open]) { display: none }

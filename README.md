@@ -19,6 +19,7 @@ python3 -m http.server 4818 --bind 127.0.0.1 --directory public
 Visit [localhost:4818](http://127.0.0.1:4818/). No build step is required.
 
 [GitHub Pages](.github/workflows/pages.yml) publishes only `public/`.
+The [Trust Center](public/trust/index.html) is available at [localhost:4818/trust/](http://127.0.0.1:4818/trust/).
 The [design reference](design/index.html), original logo and Blender scenes live in [design/](design/).
 
 ## Quick start illustrations
@@ -28,9 +29,24 @@ an illustration and Enter or Space to replay it. The [SVG animations](public/ill
 and the sliding screenshot selectors respect reduced motion. All three steps
 remain readable without JavaScript.
 
+## Firmware architecture and security evidence
+
+Select **Authentication**, **Secure Boot** or **Key storage** in **Inside RS-Key**
+to trace a request, a boot check or a write to flash. **Play flow** repeats the
+animation. Reduced motion keeps the diagrams static. Without JavaScript, the
+page shows all three explanations and diagrams.
+
+The security table and Trust Center link to [GitHub Releases](https://github.com/TheMaxMur/RS-Key/releases)
+and the [verification guide](https://docs.rskey.dev/releases.html). Keep the
+firmware image, signed checksums, provenance and SBOMs together by directing
+readers to the release they use. For revision-specific evidence, match the
+source tag and CI run to that release. Review the
+[public advisories](https://github.com/TheMaxMur/RS-Key/security/advisories)
+and audit status separately.
+
 ## Board motion and previews
 
-Drag either board horizontally to rotate it or press an edge to tilt it.
+Drag any board horizontally to rotate it or press an edge to tilt it.
 Keyboard users can choose **Flip board** or **Back**. The touchscreen starts
 on **Boot**. Click a PicoForge or emulator screenshot to zoom in and use
 the arrow keys to browse. The LCD, screenshots and code follow the site theme.
@@ -51,7 +67,7 @@ The original renders work with reduced motion, data saving, a direct file
 preview or missing graphics support.
 
 The meshes are already included. After editing a Blender scene, regenerate the
-two compressed meshes and three WebP textures from the repository root with Blender 5.1.
+three compressed meshes and five WebP textures from the repository root with Blender 5.1.
 
 ```sh
 blender --background --factory-startup --python-exit-code 1 --python design/export.py
@@ -93,6 +109,7 @@ Scheduled and manual checks run independently of Pages deployment.
 
 The site is licensed under [AGPL-3.0-only](LICENSE).
 
+- The [Token2 Pico model](design/token2.blend) is an original illustration based on [Token2’s photos and component list](https://www.token2.com/pages/token2-pico-rp2350-based-fido2-security-keys). The geometry is illustrative. For the 1500 × 900 static renders, use the saved camera for the front and rotate it 180° around the board’s Y axis for the back.
 - [PicoForge](https://github.com/librekeys/picoforge/tree/92f9eab7e396071f7865e92e7b0302c1eaa2d91d) © 2026 Suyog Tandel and PicoForge contributors, [AGPL-3.0](https://github.com/librekeys/picoforge/blob/92f9eab7e396071f7865e92e7b0302c1eaa2d91d/LICENSE). Both themes were captured in version 0.11.0 using sample device data.
 - Emulator screenshots show the native desktop app with a disposable localhost test key.
 - [Geist](public/assets/fonts/geist-LICENSE.txt) and [Geist Mono](public/assets/fonts/geist-mono-LICENSE.txt) are distributed under the SIL Open Font License 1.1.

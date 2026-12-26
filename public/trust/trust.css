@@ -1,0 +1,79 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Copyright (C) 2026 RS-Key contributors */
+
+.hero { border-bottom: 1px solid var(--line) }
+.hero-layout { grid-template-columns: 51% 42%; justify-content: space-between }
+.timeline {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 44px;
+  max-width: 430px;
+}
+.timeline li { display: flex; align-items: center; gap: 22px; position: relative }
+.timeline li + li::before {
+  content: "";
+  position: absolute;
+  height: 44px;
+  bottom: 100%;
+  left: 24px;
+  width: 2px;
+  background: var(--blue);
+}
+.timeline li > svg {
+  color: var(--action);
+  background: var(--surface);
+  width: 50px;
+  height: 50px;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  padding: 10px;
+}
+.timeline a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: 12px;
+  color: var(--text);
+  min-height: 44px;
+}
+.timeline strong { font: 520 16px var(--mono); color: var(--action); display: inline-flex; gap: 6px; align-items: center }
+.timeline strong svg { width: 15px; height: 15px }
+.timeline a:hover strong { text-decoration: underline; text-underline-offset: 4px }
+.records > div + div { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 28px }
+.records .links { column-gap: 18px }
+.records .text-link { margin-top: 12px; font-size: 15px }
+.records p { max-width: 64ch }
+.records pre {
+  padding: 16px 20px;
+  margin: 16px 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  line-height: 1.75;
+}
+.records .affected { font-size: 14px; color: var(--muted); margin-top: 8px }
+#inventory, #audits { scroll-margin-top: 8px }
+@media (min-width: 801px) and (min-height: 610px) {
+  .split > :first-child { align-self: start; position: sticky; top: calc(var(--bar-height) + 52px) }
+}
+@media (min-width: 801px) and (max-width: 1040px), (max-width: 480px) {
+  .timeline li { gap: 14px }
+  .timeline a, .timeline strong { font-size: 14px }
+  .timeline a { flex-wrap: wrap; row-gap: 0 }
+}
+@media (max-width: 800px) {
+  .hero-layout { grid-template-columns: 1fr; gap: 40px }
+  .timeline { margin: 0; gap: 18px }
+  .timeline li + li::before { height: 20px; left: 20px }
+  .timeline li > svg { width: 42px; height: 42px; padding: 8px }
+}
+@media (max-width: 380px) {
+  .timeline a { flex-direction: column; align-items: flex-start }
+  .actions { gap: 8px }
+  .actions .button { font-size: 13px; padding-inline: 8px }
+  .records pre { font-size: 14px; padding: 12px }
+}

@@ -5,14 +5,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RS-Key · Build your own USB security key</title>
+  <title>RS-Key · Open-source firmware for USB security keys</title>
   <meta name="description" content="Turn an RP2350 or RP2354 board into a USB security key for passkeys, one-time codes and Git signing. RS-Key is experimental open-source firmware.">
   <script src="theme.js?v=3"></script>
   <link rel="icon" type="image/svg+xml" href="assets/rs-key.svg">
-  <link rel="stylesheet" href="styles.css?v=5">
-  <link rel="stylesheet" href="illustrations.css">
-  <script defer src="landing.js?v=2"></script>
-  <script defer src="motion.js?v=5"></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="illustrations.css?v=3">
+  <script defer src="navigation.js"></script>
+  <script defer src="landing.js?v=4"></script>
+  <script defer src="motion.js?v=6"></script>
 </head>
 <body id="top">
   <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -21,7 +22,6 @@
     <symbol id="play" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="9.5"/><path d="M10 8l6 4-6 4Z"/>
     </symbol>
-    <symbol id="flash" viewBox="0 0 24 24"><path d="M13.5 2 3 14h8l-.5 8L21 10h-8z"/></symbol>
     <symbol id="github" viewBox="0 0 24 24">
       <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.16c-3.24.71-3.92-1.37-3.92-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.79 2.71 1.27 3.37.97.1-.76.4-1.27.74-1.56-2.58-.3-5.3-1.3-5.3-5.75 0-1.27.45-2.32 1.2-3.13-.12-.29-.52-1.47.11-3.08 0 0 .99-.31 3.2 1.19a11.2 11.2 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.61.24 2.79.12 3.08.75.81 1.2 1.86 1.2 3.13 0 4.46-2.72 5.45-5.31 5.74.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
     </symbol>
@@ -37,7 +37,7 @@
         <a href="#hardware">Hardware</a>
         <a href="#how">Quick start</a>
         <a href="#picoforge">PicoForge</a>
-        <a href="#emulator">Emulator</a>
+        <a href="#emulator">Developers</a>
         <a href="#security">Security</a>
         <a href="https://demo.rskey.dev/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Demo <svg aria-hidden="true"><use href="#out"/></svg></a>
         <a href="https://docs.rskey.dev/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Docs <svg aria-hidden="true"><use href="#out"/></svg></a>
@@ -64,17 +64,17 @@
       <div class="wrap hero-layout">
         <div class="intro">
           <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>Open-source firmware</div>
-          <h1 id="headline">Build your own<br><span>security key</span></h1>
-          <p class="lead">RS-Key turns an RP2350 or RP2354 board into a USB key for passkeys, one-time codes and Git signing.</p>
+          <h1 id="headline">USB security keys<br><span>built with Rust</span></h1>
+          <p class="lead">Turn an RP2350 or RP2354 board into a key for passkeys, one-time codes and Git signing. Integrate <span class="part">RS-Key</span> into your hardware or try it in your browser.</p>
           <div class="actions">
-            <a class="button primary" href="https://flash.rskey.dev/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">
-              <svg aria-hidden="true"><use href="#flash"/></svg>Flash firmware
+            <a class="button primary" href="#hardware">
+              Get started <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>
             </a>
             <a class="button" href="https://demo.rskey.dev/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab"><svg aria-hidden="true"><use href="#play"/></svg>Try the demo</a>
           </div>
           <a class="notice" href="#security">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4m0-4h.01"/></svg>
-            Security guides for real accounts
+            Experimental firmware · Review security limits
           </a>
         </div>
 
@@ -242,6 +242,31 @@
           <a class="text-link" href="https://docs.rskey.dev/build.html#environment-variables" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Build options <svg aria-hidden="true"><use href="#out"/></svg></a>
         </div>
       </div>
+
+      <article id="token2" class="split showcase" aria-labelledby="token2-title">
+        <div>
+          <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>Hardware integration</div>
+          <h3 id="token2-title">Token2 Pico</h3>
+          <p>Token2 ships its current batch of Pico keys with a custom build of RS-Key. The company also contributed its PIN+ rules, so other boards can check PIN complexity in firmware.</p>
+          <p class="status">Token2 offers the Pico for development and research. For a custom build, use the <code>token2-pico</code> <a href="https://docs.rskey.dev/hardware.html#tested-boards" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">board preset</a>.</p>
+          <a class="text-link" href="https://www.token2.com/pages/token2-pico-rp2350-based-fido2-security-keys" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Explore Token2 Pico <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <figure class="drawing" aria-label="Token2 Pico">
+          <div class="stage">
+            <div class="model">
+              <img src="assets/token2-front.webp" width="1500" height="900" alt="Token2 Pico with BOOT and MODE buttons and gold USB contacts" loading="lazy">
+              <img src="assets/token2-back.webp" width="1500" height="900" alt="Back of the Token2 Pico with LED pin labels" loading="lazy" aria-hidden="true">
+            </div>
+          </div>
+          <figcaption>
+            <span>Token2 Pico · 16 MB</span>
+            <button type="button" class="flip" hidden aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11c0-3 3.8-5.5 9-5.5s9 2.5 9 5.5-3.8 5.5-9 5.5H6m3.5-4-4 4 4 4"/></svg>
+              Flip board
+            </button>
+          </figcaption>
+        </figure>
+      </article>
     </section>
 
     <section id="how" class="wrap split" aria-labelledby="setup-title">
@@ -397,13 +422,13 @@
 
     <section id="emulator" class="wrap split showcase" aria-labelledby="emulator-title">
       <div>
-        <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>RS-Key Emulator</div>
+        <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>Developer tools</div>
         <h2 id="emulator-title">Try it without a board</h2>
-        <p>Run a virtual USB security key on Linux, macOS or Windows. Inspect browser requests in the desktop app or automate sign-ins with the <a href="https://github.com/TheMaxMur/RS-Key/blob/b08346f0633d5587ef282d40286be7867f41e336/docs/emulator/control.md" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">CLI</a> and <a href="https://github.com/TheMaxMur/RS-Key/blob/b08346f0633d5587ef282d40286be7867f41e336/docs/emulator/sdk.md" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">SDKs for Python and TypeScript</a>.</p>
-        <p><a href="https://github.com/TheMaxMur/RS-Key/blob/b08346f0633d5587ef282d40286be7867f41e336/docs/emulator/ci.md" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Run pytest or Playwright in CI</a> with a fresh key for each test. Deny a sign-in, approve the retry, then simulate unplugging the key. Save a trace if the test fails.</p>
-        <p><a href="https://github.com/TheMaxMur/RS-Key/blob/b08346f0633d5587ef282d40286be7867f41e336/docs/emulator/install/source.md" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Build the emulator from source</a>. Use test credentials only.</p>
+        <p>RS-Key Emulator gives your app a virtual USB key on Linux, macOS or Windows. Inspect requests in the desktop app or automate sign-ins with the <a href="https://docs.rskey.dev/emulator/control.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">CLI</a> and <a href="https://docs.rskey.dev/emulator/sdk.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">SDKs for Python and TypeScript</a>.</p>
+        <p><a href="https://docs.rskey.dev/emulator/ci.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Run pytest or Playwright in CI</a> with a fresh key for each test. Deny a sign-in, approve the retry or simulate unplugging the key. Your app uses its usual USB interface.</p>
+        <p><a href="https://docs.rskey.dev/emulator/install/source.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Build the emulator from source</a>. Use test credentials only.</p>
         <div class="links">
-          <a class="text-link" href="https://github.com/TheMaxMur/RS-Key/blob/b08346f0633d5587ef282d40286be7867f41e336/docs/emulator/overview.md" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Emulator guide <svg aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="text-link" href="https://docs.rskey.dev/emulator/overview.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Emulator guide <svg aria-hidden="true"><use href="#out"/></svg></a>
           <a class="text-link" href="https://demo.rskey.dev/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Open WebAuthn demo <svg aria-hidden="true"><use href="#out"/></svg></a>
         </div>
       </div>
@@ -427,7 +452,7 @@
           <p>Start a temporary key with local USB/IP.</p>
           <pre><code>rsk-emu <b>start</b> --name alice
 rsk-emu <b>status</b> alice</code></pre>
-          <p>Click Register on the <a href="https://github.com/TheMaxMur/RS-Key/blob/b08346f0633d5587ef282d40286be7867f41e336/docs/emulator/first-key.md" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">test site</a> and check the prompt.</p>
+          <p>Click Register on the <a href="https://docs.rskey.dev/emulator/first-key.html#start-the-sample-site" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">test site</a> and check the prompt.</p>
           <pre><code>rsk-emu <b>prompt</b> alice</code></pre>
           <p>Confirm the request if you recognize it.</p>
           <pre><code>rsk-emu <b>touch</b> alice</code></pre>
@@ -436,37 +461,218 @@ rsk-emu <b>status</b> alice</code></pre>
         <div class="example" id="sdk-preview" hidden>
           <h3>Deny a sign-in, then approve the retry</h3>
           <p>Use a button key with the Native backend in an isolated test. Trigger a new sign-in for each call.</p>
-          <p>Python · <a href="https://github.com/TheMaxMur/RS-Key/blob/b08346f0633d5587ef282d40286be7867f41e336/docs/emulator/sdk/pytest.md" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">pytest guide</a></p>
+          <p>Python · <a href="https://docs.rskey.dev/emulator/sdk/pytest.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">pytest guide</a></p>
           <pre><code>rskey.presence().<b>deny</b>()
 rskey.presence().<b>touch</b>()</code></pre>
-          <p>TypeScript · <a href="https://github.com/TheMaxMur/RS-Key/blob/b08346f0633d5587ef282d40286be7867f41e336/docs/emulator/sdk/playwright.md" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Playwright test</a></p>
+          <p>TypeScript · <a href="https://docs.rskey.dev/emulator/sdk/playwright.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Playwright test</a></p>
           <pre><code>await key.presence().<b>deny</b>()
 await key.presence().<b>touch</b>()</code></pre>
         </div>
       </figure>
     </section>
 
+    <section id="inside" class="wrap split" aria-labelledby="inside-title">
+      <div class="inside-heading">
+        <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>Firmware architecture</div>
+        <h2 id="inside-title">Inside RS-Key</h2>
+      </div>
+      <fieldset class="modes" aria-label="Firmware scenarios" hidden>
+        <button type="button" aria-controls="authentication" aria-pressed="true">Authentication</button>
+        <button type="button" aria-controls="secure-boot" aria-pressed="false">Secure Boot</button>
+        <button type="button" aria-controls="key-storage" aria-pressed="false">Key storage</button>
+      </fieldset>
+      <svg class="icons" aria-hidden="true">
+        <symbol id="part-usb" viewBox="0 0 24 24"><path d="M12 22V2l-3 4m3-4 3 4M6 9v4l6 4m0-4 6-4V6"/><circle cx="6" cy="8" r="1.5"/><rect x="16.5" y="3" width="3" height="3"/></symbol>
+        <symbol id="part-packets" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="6" rx="1"/><rect x="2" y="14" width="20" height="6" rx="1"/><path d="M6 7h1m-1 10h1"/></symbol>
+        <symbol id="part-file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol>
+        <symbol id="part-key" viewBox="0 0 24 24"><circle cx="8" cy="11" r="6"/><path d="M14 11h8v4m-4-4v3M6 11h.1"/></symbol>
+        <symbol id="part-check" viewBox="0 0 24 24"><path d="m8 12 3 3 5-6M12 2l9 4v6q-1 7-9 10-8-3-9-10V6z"/></symbol>
+        <symbol id="part-chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></symbol>
+        <symbol id="part-power" viewBox="0 0 24 24"><path d="M12 2v10M7 5a9 9 0 1 0 10 0"/></symbol>
+        <symbol id="part-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 1 1 10 0v3M12 15v2"/></symbol>
+        <symbol id="part-flash" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="9" ry="4"/><path d="M3 6v12a9 4 0 0 0 18 0V6M3 12a9 4 0 0 0 18 0"/></symbol>
+        <g id="chip-frame">
+          <path class="leads" d="M17 60v193M443 60v193"/>
+          <rect class="package" x="22" y="12" width="416" height="286" rx="20"/>
+          <circle cx="45" cy="36" r="4" fill="currentColor" stroke="none"/>
+          <text x="58" y="42" class="part-number">RP2350</text>
+          <path class="separator" d="M23 58h414"/>
+        </g>
+      </svg>
+      <div class="scenario" id="authentication">
+        <div class="story">
+          <h3>How a passkey signs you in</h3>
+          <p>The Secure side controls USB. Non-secure code assembles the packets into a request and passes it through a TrustZone gateway. In this example, the FIDO applet waits for your touch, then sends a signed response back to the browser.</p>
+          <div class="links">
+            <a class="text-link" href="https://docs.rskey.dev/architecture.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Architecture <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <button type="button" class="replay" hidden>
+              <svg aria-hidden="true"><use href="#play"/></svg>Play flow
+            </button>
+          </div>
+        </div>
+        <svg class="circuit" viewBox="0 0 460 310" role="img" aria-label="USB controller, then HID framing, then FIDO request, then Sign on touch">
+          <use href="#chip-frame"/>
+          <text x="411" y="42" text-anchor="end" class="part-number">TrustZone</text>
+          <text class="zone" x="129" y="92">Secure</text>
+          <text class="zone" x="331" y="92">Non-secure</text>
+          <path class="boundary" d="M230 68v210"/>
+          <g class="station" style="--step: 0">
+            <rect x="50" y="110" width="158" height="68" rx="10"/>
+            <use href="#part-usb" x="117" y="119" width="24" height="24"/>
+            <text x="129" y="165">USB controller</text>
+          </g>
+          <g style="--step: 0">
+            <path class="wire" d="M208 144h44m-8-8 8 8-8 8"/>
+            <path class="signal" pathLength="1" d="M208 144h44"/>
+          </g>
+          <g class="station" style="--step: 1">
+            <rect x="252" y="110" width="158" height="68" rx="10"/>
+            <use href="#part-packets" x="319" y="119" width="24" height="24"/>
+            <text x="331" y="165">HID framing</text>
+          </g>
+          <g style="--step: 1">
+            <path class="wire" d="M331 178v28m-8-8 8 8 8-8"/>
+            <path class="signal" pathLength="1" d="M331 178v28"/>
+          </g>
+          <g class="station" style="--step: 2">
+            <rect x="252" y="206" width="158" height="68" rx="10"/>
+            <use href="#part-file" x="319" y="215" width="24" height="24"/>
+            <text x="331" y="261">FIDO request</text>
+          </g>
+          <g style="--step: 2">
+            <path class="wire" d="M252 240h-44m8-8-8 8 8 8"/>
+            <path class="signal" pathLength="1" d="M252 240h-44"/>
+          </g>
+          <g class="station" style="--step: 3">
+            <rect x="50" y="206" width="158" height="68" rx="10"/>
+            <use href="#part-key" x="117" y="215" width="24" height="24"/>
+            <text x="129" y="261">Sign on touch</text>
+          </g>
+        </svg>
+      </div>
+      <div class="scenario" id="secure-boot">
+        <div class="story">
+          <h3>Who can update your key?</h3>
+          <p>You choose the signing key. With Secure Boot enforced, the chip checks the signer’s key fingerprint and verifies the firmware signature before it starts RS-Key. If either check fails, the image cannot run. Enabling Secure Boot is irreversible.</p>
+          <div class="links">
+            <a class="text-link" href="https://docs.rskey.dev/production.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Production setup <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <button type="button" class="replay" hidden>
+              <svg aria-hidden="true"><use href="#play"/></svg>Play flow
+            </button>
+          </div>
+        </div>
+        <svg class="circuit" viewBox="0 0 460 310" role="img" aria-label="Signed image, then Read image, then Check signature, then Start firmware">
+          <use href="#chip-frame"/>
+          <text x="411" y="42" text-anchor="end" class="part-number">Secure Boot</text>
+          <text class="zone" x="129" y="92">Firmware</text>
+          <text class="zone" x="331" y="92">Boot ROM</text>
+          <path class="boundary" d="M230 68v210"/>
+          <g class="station" style="--step: 0">
+            <rect x="50" y="110" width="158" height="68" rx="10"/>
+            <use href="#part-file" x="117" y="119" width="24" height="24"/>
+            <text x="129" y="165">Signed image</text>
+          </g>
+          <g style="--step: 0">
+            <path class="wire" d="M208 144h44m-8-8 8 8-8 8"/>
+            <path class="signal" pathLength="1" d="M208 144h44"/>
+          </g>
+          <g class="station" style="--step: 1">
+            <rect x="252" y="110" width="158" height="68" rx="10"/>
+            <use href="#part-chip" x="319" y="119" width="24" height="24"/>
+            <text x="331" y="165">Read image</text>
+          </g>
+          <g style="--step: 1">
+            <path class="wire" d="M331 178v28m-8-8 8 8 8-8"/>
+            <path class="signal" pathLength="1" d="M331 178v28"/>
+          </g>
+          <g class="station" style="--step: 2">
+            <rect x="252" y="206" width="158" height="68" rx="10"/>
+            <use href="#part-check" x="319" y="215" width="24" height="24"/>
+            <text x="331" y="261">Check signature</text>
+          </g>
+          <g style="--step: 2">
+            <path class="wire" d="M252 240h-44m8-8-8 8 8 8"/>
+            <path class="signal" pathLength="1" d="M252 240h-44"/>
+          </g>
+          <g class="station" style="--step: 3">
+            <rect x="50" y="206" width="158" height="68" rx="10"/>
+            <use href="#part-power" x="117" y="215" width="24" height="24"/>
+            <text x="129" y="261">Start firmware</text>
+          </g>
+        </svg>
+      </div>
+      <div class="scenario" id="key-storage">
+        <div class="story">
+          <h3>What protects a stored key?</h3>
+          <p>During setup you can provision a master key in one-time programmable (OTP) memory. RS-Key uses it to protect secrets stored in flash. Once setup is complete, someone with a copy of the flash still needs the key to read sealed records.</p>
+          <div class="links">
+            <a class="text-link" href="https://docs.rskey.dev/threat-model.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Threat model <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <button type="button" class="replay" hidden>
+              <svg aria-hidden="true"><use href="#play"/></svg>Play flow
+            </button>
+          </div>
+        </div>
+        <svg class="circuit" viewBox="0 0 460 310" role="img" aria-label="OTP master key, then Seal record, then Sealed record, then Write to flash">
+          <use href="#chip-frame"/>
+          <text x="411" y="42" text-anchor="end" class="part-number">Storage</text>
+          <text class="zone" x="129" y="92">On the chip</text>
+          <text class="zone" x="331" y="92">Flash storage</text>
+          <path class="boundary" d="M230 68v210"/>
+          <g class="station" style="--step: 0">
+            <rect x="50" y="110" width="158" height="68" rx="10"/>
+            <use href="#part-key" x="117" y="119" width="24" height="24"/>
+            <text x="129" y="165">OTP master key</text>
+          </g>
+          <g style="--step: 0">
+            <path class="wire" d="M129 178v28m-8-8 8 8 8-8"/>
+            <path class="signal" pathLength="1" d="M129 178v28"/>
+          </g>
+          <g class="station" style="--step: 1">
+            <rect x="50" y="206" width="158" height="68" rx="10"/>
+            <use href="#part-lock" x="117" y="215" width="24" height="24"/>
+            <text x="129" y="261">Seal record</text>
+          </g>
+          <g style="--step: 1">
+            <path class="wire" d="M208 240h44m-8-8 8 8-8 8"/>
+            <path class="signal" pathLength="1" d="M208 240h44"/>
+          </g>
+          <g class="station" style="--step: 2">
+            <rect x="252" y="206" width="158" height="68" rx="10"/>
+            <use href="#part-file" x="319" y="215" width="24" height="24"/>
+            <text x="331" y="261">Sealed record</text>
+          </g>
+          <g style="--step: 2">
+            <path class="wire" d="M331 206v-28m-8 8 8-8 8 8"/>
+            <path class="signal" pathLength="1" d="M331 206v-28"/>
+          </g>
+          <g class="station" style="--step: 3">
+            <rect x="252" y="110" width="158" height="68" rx="10"/>
+            <use href="#part-flash" x="319" y="119" width="24" height="24"/>
+            <text x="331" y="165">Write to flash</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
     <section id="security" class="wrap split" aria-labelledby="security-title">
       <div>
-        <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>Production use</div>
-        <h2 id="security-title">Security guides</h2>
-        <p>Before storing real credentials on your key, we recommend reading these guides. Keep another way to sign in.</p>
-        <p class="status">RS-Key is experimental and hasn’t had an independent security audit. The RP2350 family has no dedicated secure element.</p>
+        <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>Security &amp; verification</div>
+        <h2 id="security-title">Before you use a real account</h2>
+        <p>Keep another way to sign in. Read the <a href="https://docs.rskey.dev/threat-model.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">threat model</a> and <a href="https://docs.rskey.dev/limitations.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">known limitations</a> before you store credentials on a key.</p>
+        <p class="status">RS-Key is experimental. The RP2350 family has no dedicated secure element. Review the irreversible steps in the <a href="https://docs.rskey.dev/production.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">production setup guide</a> before enabling Secure Boot.</p>
+        <a class="text-link" href="trust/">Explore security evidence <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
       </div>
-      <div class="reading">
-        <a href="https://docs.rskey.dev/threat-model.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">
-          <span>Threat model <svg aria-hidden="true"><use href="#out"/></svg></span>
-          <p>Which attacks RS-Key is designed to resist and what it assumes about your computer and board.</p>
-        </a>
-        <a href="https://docs.rskey.dev/production.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">
-          <span>Production setup <svg aria-hidden="true"><use href="#out"/></svg></span>
-          <p>How to prepare for Secure Boot and protect stored keys. Review the irreversible steps before you start.</p>
-        </a>
-        <a href="https://docs.rskey.dev/limitations.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">
-          <span>Known limitations <svg aria-hidden="true"><use href="#out"/></svg></span>
-          <p>Hardware constraints and compatibility issues that could affect your setup.</p>
-        </a>
-      </div>
+      <table class="evidence" aria-label="RS-Key security and verification">
+        <thead><tr><th scope="col">Firmware</th><th scope="col"><a class="part" href="https://github.com/TheMaxMur/RS-Key/releases/latest" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Latest release <svg aria-hidden="true"><use href="#out"/></svg></a></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Reproducible builds</th><td><a href="https://docs.rskey.dev/supply-chain.html#1-reproducible-build" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Build guide <svg aria-hidden="true"><use href="#out"/></svg></a></td></tr>
+          <tr><th scope="row">Release signatures</th><td><a href="https://docs.rskey.dev/supply-chain.html#2-checksum-signature-keyless-cosign" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Sigstore <svg aria-hidden="true"><use href="#out"/></svg></a></td></tr>
+          <tr><th scope="row">Software bill of materials</th><td><a href="https://docs.rskey.dev/supply-chain.html#what-every-release-carries" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">CycloneDX <svg aria-hidden="true"><use href="#out"/></svg></a></td></tr>
+          <tr><th scope="row">Formal verification</th><td><a href="https://docs.rskey.dev/testing.html#formal-claims--what-is-and-is-not-verified" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Scope <svg aria-hidden="true"><use href="#out"/></svg></a></td></tr>
+          <tr><th scope="row">Independent audit</th><td>Not audited</td></tr>
+          <tr><th scope="row">FIDO certification</th><td>Not certified</td></tr>
+        </tbody>
+      </table>
     </section>
   </main>
   <footer>
@@ -475,6 +681,7 @@ await key.presence().<b>touch</b>()</code></pre>
       <div class="links">
         <a href="https://github.com/TheMaxMur/RS-Key" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">GitHub</a>
         <a href="https://docs.rskey.dev/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Documentation</a>
+        <a href="trust/">Trust Center</a>
         <a href="https://github.com/RS-Key/landing" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Source code</a>
         <a href="https://github.com/TheMaxMur/RS-Key/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">AGPL-3.0</a>
       </div>

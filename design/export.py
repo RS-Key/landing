@@ -180,6 +180,15 @@ def export(name):
                 view = camera(scene, local)
             render_face(scene, local, name, reverse, size, height)
             parts(scene, local, vertices, indices, reverse)
+    elif name == 'token2':
+        size, height = (416, 1408), 44
+        for reverse in (False, True):
+            load('token2')
+            scene = bpy.context.scene
+            if not reverse:
+                view = camera(scene, IDENTITY)
+                parts(scene, IDENTITY, vertices, indices, False)
+            render_face(scene, IDENTITY, name, reverse, size, height)
     else:
         load('display-board')
         local = BACK @ Matrix.Translation((0, 0, 1.7))
@@ -200,6 +209,7 @@ def export(name):
 
 
 export('one')
+export('token2')
 export('lcd')
 for screen in (DESIGN / 'screens').glob('display-*.png'):
     copyfile(screen, ASSETS / screen.name)

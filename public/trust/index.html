@@ -1,0 +1,236 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Copyright (C) 2026 RS-Key contributors -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trust Center · RS-Key</title>
+  <meta name="description" content="Verify an RS-Key firmware download, review the security model and test evidence, or report a vulnerability privately.">
+  <script src="../theme.js?v=3"></script>
+  <link rel="icon" type="image/svg+xml" href="../assets/rs-key.svg">
+  <link rel="stylesheet" href="../styles.css?v=6">
+  <link rel="stylesheet" href="trust.css?v=2">
+  <script defer src="../navigation.js"></script>
+</head>
+<body id="top">
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arcs" viewBox="0 0 24 24"><path d="M9 4a12 12 0 0 0-2 16M20 4a12 12 0 0 0-2 16" stroke-width="5"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.16c-3.24.71-3.92-1.37-3.92-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.79 2.71 1.27 3.37.97.1-.76.4-1.27.74-1.56-2.58-.3-5.3-1.3-5.3-5.75 0-1.27.45-2.32 1.2-3.13-.12-.29-.52-1.47.11-3.08 0 0 .99-.31 3.2 1.19a11.2 11.2 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.61.24 2.79.12 3.08.75.81 1.2 1.86 1.2 3.13 0 4.46-2.72 5.45-5.31 5.74.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+  </svg>
+  <span id="new-tab" hidden>Opens in a new tab</span>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="wordmark" href="../" aria-label="RS-Key home">
+        <img src="../assets/rs-key.svg" width="48" height="48" alt="">RS-Key
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="../">Home</a>
+        <a href="#release">Release</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#verification">Verification</a>
+        <a href="#disclosure">Disclosure</a>
+        <a href="https://docs.rskey.dev/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Docs <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </nav>
+      <div class="utilities">
+        <button class="theme-toggle" type="button" hidden>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14a9 9 0 0 1-10.8-11 9.2 9.2 0 1 0 10.8 11Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41m0-14.14-1.41 1.41M6.34 17.66l-1.41 1.41"/>
+          </svg>
+        </button>
+        <a class="button github" aria-label="GitHub" href="https://github.com/TheMaxMur/RS-Key" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">
+          <svg aria-hidden="true"><use href="#github"/></svg>GitHub
+        </a>
+      </div>
+      <button class="menu" type="button" hidden aria-controls="navigation" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap hero-layout">
+        <div class="intro">
+          <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>RS-Key security</div>
+          <h1 id="headline">Trust <span>Center</span></h1>
+          <p class="lead">Verify a firmware download, see which security properties we test and check what your board can protect.</p>
+          <div class="actions">
+            <a class="button primary" href="#release">Verify a release <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+            <a class="button" href="#disclosure">Report privately</a>
+          </div>
+          <a class="notice" href="#audits">Experimental firmware · No independent audit</a>
+        </div>
+        <ol class="timeline" aria-label="Firmware source, builds and releases">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5m10 0h5"/><circle cx="12" cy="12" r="5"/></svg>
+            <a href="https://github.com/TheMaxMur/RS-Key/tags" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab"><span>Source code</span> <strong>Git tags <svg aria-hidden="true"><use href="#out"/></svg></strong></a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6l1 4 4 1 2 5-3 3v4l-5 3-3-2-4 1-4-4 1-4-2-3 3-5 4 1z"/><circle cx="12" cy="12" r="3"/></svg>
+            <a href="https://github.com/TheMaxMur/RS-Key/actions/workflows/release.yml" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab"><span>Release builds</span> <strong>Run history <svg aria-hidden="true"><use href="#out"/></svg></strong></a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v8l9 9 9-9-9-9H4z"/><circle cx="8" cy="8" r="1.5"/></svg>
+            <a href="https://github.com/TheMaxMur/RS-Key/releases/latest" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab"><span>Firmware</span> <strong>Latest release <svg aria-hidden="true"><use href="#out"/></svg></strong></a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="release" class="wrap split" aria-labelledby="release-title">
+      <div>
+        <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>Supply chain</div>
+        <h2 id="release-title">Verify a release</h2>
+        <p>Find your version in <a href="https://github.com/TheMaxMur/RS-Key/releases" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">GitHub Releases</a>. Download the firmware image, <code>SHA256SUMS</code> and its signature from the same release.</p>
+        <p>Release signatures identify the build workflow. To enforce Secure Boot on a device, the board owner must sign the firmware separately.</p>
+        <a class="text-link" href="https://docs.rskey.dev/releases.html#verify-a-download" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Verification commands <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <div class="records">
+        <div>
+          <h3>Check the signature</h3>
+          <p>Use the Sigstore bundle to verify that the RS-Key release workflow signed <code>SHA256SUMS</code> for your tag. Then compare your file’s SHA-256 digest with the entry for its exact filename.</p>
+          <div class="links">
+            <a class="text-link" href="https://docs.rskey.dev/supply-chain.html#2-checksum-signature-keyless-cosign" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Signature guide <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="text-link" href="https://docs.rskey.dev/supply-chain.html#3-build-provenance-github-attestation" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Build provenance <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h3>Rebuild the firmware</h3>
+          <p>To reproduce the default image, check out the matching release tag. On Linux with Nix installed, run these commands from the repository root.</p>
+          <pre><code>nix build .#firmware
+sha256sum result/firmware.uf2</code></pre>
+          <p>Compare the result with the <code class="part">-default.uf2</code> entry in the verified <code>SHA256SUMS</code> for that release.</p>
+        </div>
+        <div id="inventory">
+          <h3>Inspect the dependencies</h3>
+          <p>The release assets include separate CycloneDX software bills of materials (SBOMs) for the Secure and Non-secure firmware. Look for files ending in <code>.cdx.json</code>.</p>
+          <div class="links">
+            <a class="text-link" href="https://docs.rskey.dev/releases.html#what-a-release-contains" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Release files <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="text-link" href="https://docs.rskey.dev/supply-chain.html#dependency-review--cargo-vet" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Dependency reviews <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="wrap split" aria-labelledby="architecture-title">
+      <div>
+        <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>Security architecture</div>
+        <h2 id="architecture-title">What the key protects</h2>
+        <p>RS-Key runs on a general-purpose microcontroller without a dedicated secure element. Invasive physical attacks fall outside the threat model.</p>
+        <div class="links">
+          <a class="text-link" href="https://docs.rskey.dev/threat-model.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Threat model <svg aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="text-link" href="https://docs.rskey.dev/limitations.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Known limitations <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </div>
+      <div class="records">
+        <div>
+          <h3>USB requests</h3>
+          <p>The Secure firmware controls USB hardware and decides when a credential can be used. Non-secure code handles USB classes and message framing. Secure gateways check what crosses the TrustZone boundary.</p>
+          <div class="links">
+            <a class="text-link" href="https://docs.rskey.dev/architecture.html#trustzone" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Trust boundaries <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="text-link" href="https://docs.rskey.dev/testing.html#trustzone-on-hardware" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Boundary checks <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h3>Boot and storage</h3>
+          <p>Secure Boot lets the owner control which images the chip will accept. Protecting sealed records against a flash dump also requires a master key in one-time programmable memory. Provisioning is irreversible. Keep a recovery plan.</p>
+          <div class="links">
+            <a class="text-link" href="https://docs.rskey.dev/production.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Production setup <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="text-link" href="https://docs.rskey.dev/otp-fuses.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">OTP guide <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h3>Credential recovery</h3>
+          <p>An owner can export the FIDO seed through the backup flow. Restoring it recovers non-resident credentials. Resident passkeys and other applications need separate recovery or re-enrolment.</p>
+          <div class="links">
+            <a class="text-link" href="https://docs.rskey.dev/guides/seed-backup.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Seed backup <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="verification" class="wrap split" aria-labelledby="verification-title">
+      <div>
+        <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>Verification</div>
+        <h2 id="verification-title">What the checks cover</h2>
+        <p>The assurance case connects each claim to its assumptions, tests and remaining risks. Evidence varies by firmware configuration.</p>
+        <div class="links">
+          <a class="text-link" href="https://docs.rskey.dev/assurance-case.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Assurance case <svg aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="text-link" href="https://docs.rskey.dev/reproducing.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Reproduce the checks <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </div>
+      <div class="records">
+        <div>
+          <h3>Formal methods</h3>
+          <p>TLA+ models describe selected state transitions. Kani checks specific Rust properties within documented bounds. RS-Key as a whole has no formal proof of correctness.</p>
+          <div class="links">
+            <a class="text-link" href="https://docs.rskey.dev/assurance-matrix.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Coverage by build <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="text-link" href="https://docs.rskey.dev/assurance-bounds.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Proof bounds <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="text-link" href="https://docs.rskey.dev/formal.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Formal model <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h3>Tests and hardware</h3>
+          <p>Find the CI run for your commit to review its test results. The interoperability report lists the clients and operations tested on real hosts.</p>
+          <div class="links">
+            <a class="text-link" href="https://github.com/TheMaxMur/RS-Key/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">CI results <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="text-link" href="https://docs.rskey.dev/testing.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Test methods <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="text-link" href="https://docs.rskey.dev/testing.html#real-world-interop" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Interoperability <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </div>
+        <div id="audits">
+          <h3>Audits and certification</h3>
+          <p>RS-Key is experimental. It has had no independent security audit and has no FIDO certification. The project lists each use of Rust’s <code>unsafe</code> keyword and explains its safety assumptions.</p>
+          <div class="links">
+            <a class="text-link" href="https://docs.rskey.dev/unsafe.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Unsafe code inventory <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="text-link" href="https://docs.rskey.dev/guides/aaguid-metadata.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">FIDO metadata <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="disclosure" class="wrap split" aria-labelledby="disclosure-title">
+      <div>
+        <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>Responsible disclosure</div>
+        <h2 id="disclosure-title">Report a vulnerability</h2>
+        <p>Send security issues privately through GitHub. Include the firmware version, board model and steps to reproduce the problem. Keep sensitive details out of public issues.</p>
+        <a class="text-link" href="https://github.com/TheMaxMur/RS-Key/security/advisories/new" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Report privately on GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <div class="records">
+        <div>
+          <h3>Security advisories</h3>
+          <p>Read published advisories for affected versions and fixes. Check the release notes before upgrading an existing key.</p>
+          <div class="links">
+            <a class="text-link" href="https://github.com/TheMaxMur/RS-Key/security/advisories" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">All advisories <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="text-link" href="https://github.com/TheMaxMur/RS-Key/security/policy" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Reporting policy <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h3>Authenticator configuration permissions</h3>
+          <p>On affected firmware, a PIN authorization token could retain permission to change authenticator settings after an operation requiring user presence.</p>
+          <p class="affected">Affects versions before 0.4.0 · Patched in 0.4.1</p>
+          <a class="text-link" href="https://github.com/TheMaxMur/RS-Key/security/advisories/GHSA-wqjm-653g-hgw3" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">GHSA-wqjm-653g-hgw3 <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap bar">
+      <a class="wordmark" href="#top"><img src="../assets/rs-key.svg" width="48" height="48" alt="">RS-Key</a>
+      <div class="links">
+        <a href="https://github.com/TheMaxMur/RS-Key" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">GitHub</a>
+        <a href="https://docs.rskey.dev/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Documentation</a>
+        <a href="../">Home</a>
+        <a href="https://github.com/RS-Key/landing" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Source code</a>
+        <a href="https://github.com/TheMaxMur/RS-Key/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">AGPL-3.0</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

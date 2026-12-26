@@ -239,7 +239,7 @@
     return {
       camera,
       place(matrix, lift, rear, scale = 1) {
-        for (const pin of sides[rear ? 1 : 0]) pin(matrix, lift, scale)
+        for (const pin of sides[rear ? 1 : 0] ?? []) pin(matrix, lift, scale)
       },
     }
   }
@@ -257,7 +257,8 @@
     return image
   }
 
-  function stage(node, lcd) {
+  function stage(node, name, textures) {
+    const lcd = name === 'lcd'
     const figure = node.closest('figure')
     const flip = figure.querySelector('.flip')
     const back = figure.querySelector('[aria-controls="display-back"]')
@@ -392,13 +393,10 @@
     function enter() {
       if (started) return
       started = true
-      const maps = lcd
-        ? ['assets/lcd-rear.webp?v=2']
-        : ['assets/one-face.webp?v=2', 'assets/one-rear.webp?v=3']
       setup = Promise.all([
-        load(lcd ? 'lcd' : 'one'),
+        load(name),
         import('./press.js?v=3'),
-        Promise.all(maps.map(texture)),
+        Promise.all(textures.map(texture)),
       ])
       refresh()
     }
@@ -554,6 +552,7 @@
     })
   }
 
-  stage(document.querySelector('.stage'), false)
-  stage(document.querySelector('.display-views'), true)
+  stage(document.querySelector('.hero .stage'), 'one', ['assets/one-face.webp?v=2', 'assets/one-rear.webp?v=3'])
+  stage(document.querySelector('#token2 .stage'), 'token2', ['assets/token2-face.webp', 'assets/token2-rear.webp'])
+  stage(document.querySelector('.display-views'), 'lcd', ['assets/lcd-rear.webp?v=2'])
 })()

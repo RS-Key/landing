@@ -1,46 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 RS-Key contributors
 
-const drawing = document.querySelector('.drawing')
-const flip = drawing.querySelector('.flip')
-const front = drawing.querySelectorAll('.front, .model img:first-child')
-const rear = drawing.querySelectorAll('.rear, .model img:last-child')
+for (const drawing of document.querySelectorAll('.drawing')) {
+  const flip = drawing.querySelector('.flip')
+  const front = drawing.querySelectorAll('.front, .model img:first-child')
+  const rear = drawing.querySelectorAll('.rear, .model img:last-child')
 
-flip.addEventListener('click', () => {
-  const flipped = drawing.classList.toggle('flipped')
-  flip.setAttribute('aria-pressed', String(flipped))
-  for (const node of front) node.setAttribute('aria-hidden', String(flipped))
-  for (const node of rear) node.setAttribute('aria-hidden', String(!flipped))
-})
-flip.hidden = false
-
-const menu = document.querySelector('.menu')
-const header = document.querySelector('.masthead')
-const navigation = document.querySelector('#navigation')
-
-function setMenu(open) {
-  menu.setAttribute('aria-expanded', String(open))
-  menu.querySelector('path').setAttribute('d', open ? 'M5 5l14 14M5 19 19 5' : 'M3 8h18M3 16h18')
+  flip.addEventListener('click', () => {
+    const flipped = drawing.classList.toggle('flipped')
+    flip.setAttribute('aria-pressed', String(flipped))
+    for (const node of front) node.setAttribute('aria-hidden', String(flipped))
+    for (const node of rear) node.setAttribute('aria-hidden', String(!flipped))
+  })
+  flip.hidden = false
 }
-
-menu.addEventListener('click', () => {
-  const open = menu.getAttribute('aria-expanded') === 'false'
-  setMenu(open)
-  if (open) navigation.querySelector('a').focus({ preventScroll: true })
-})
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-    setMenu(false)
-    menu.focus()
-  }
-})
-document.addEventListener('click', event => {
-  if (menu.getAttribute('aria-expanded') === 'true' && !menu.contains(event.target)) setMenu(false)
-})
-header.addEventListener('focusout', event => {
-  if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false)
-})
-menu.hidden = false
 
 const motionAllowed = matchMedia('(prefers-reduced-motion: no-preference)')
 
@@ -116,9 +89,10 @@ for (const modes of document.querySelectorAll('.modes')) {
   indicator.className = 'indicator'
   modes.querySelector('[aria-pressed="true"]').append(indicator)
   for (const button of buttons) {
+    const target = document.getElementById(button.getAttribute('aria-controls'))
+    target.hidden = button.getAttribute('aria-pressed') !== 'true'
     button.addEventListener('click', async () => {
       requested = button
-      const target = document.getElementById(button.getAttribute('aria-controls'))
       const image = target.matches('img') ? target : target.querySelector('img')
       if (target.hidden && image && !image.closest('.interactive')) {
         if (!await decodeView(image) || requested !== button) return
@@ -134,6 +108,27 @@ for (const modes of document.querySelectorAll('.modes')) {
     })
   }
   modes.hidden = false
+}
+
+const inside = document.getElementById('inside')
+for (const panel of inside.querySelectorAll('.scenario')) {
+  const replay = panel.querySelector('.replay')
+  const diagram = panel.querySelector('.circuit')
+  const reset = () => {
+    diagram.classList.remove('tracing')
+    replay.hidden = !motionAllowed.matches
+  }
+  function trace() {
+    if (!motionAllowed.matches) return
+    // Finished steps drop out of getAnimations(). Restart the whole sequence together.
+    diagram.classList.remove('tracing')
+    diagram.getBoundingClientRect()
+    diagram.classList.add('tracing')
+  }
+  reset()
+  motionAllowed.addEventListener('change', reset)
+  replay.addEventListener('click', trace)
+  inside.querySelector(`[aria-controls="${panel.id}"]`).addEventListener('viewchange', trace)
 }
 
 const viewer = document.querySelector('.viewer')

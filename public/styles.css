@@ -116,7 +116,7 @@ svg {
   letter-spacing: -.05em;
 }
 .wordmark:hover { color: var(--ink) }
-#navigation { gap: clamp(18px, 2.35vw, 40px) }
+#navigation { gap: clamp(16px, 8vw - 80px, 40px) }
 #navigation a { min-height: 44px; gap: 4px }
 #navigation svg, .text-link svg { width: 14px; height: 14px; stroke-width: 2 }
 .button {
@@ -294,10 +294,10 @@ h3 { font-weight: 550; letter-spacing: -.025em; font-size: 22px; line-height: 1.
 h2 + p { max-width: 23em; font-size: 18px; margin-top: 20px }
 h3 + p { margin-top: 8px }
 p + p { margin-top: 16px }
-.split a { color: var(--action) }
+.split a:not(.button) { color: var(--action) }
 .split p a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--underline) }
 .text-link { display: inline-flex; gap: 8px; align-items: center; margin-top: 20px; font-weight: 520 }
-.split a:hover { color: var(--hover); text-decoration: underline; text-underline-offset: 3px }
+.split a:not(.button):hover { color: var(--hover); text-decoration: underline; text-underline-offset: 3px }
 .showcase { align-items: center }
 .eyebrow + h2 { margin-top: 16px; max-width: 10em; text-wrap: balance }
 .split .links { row-gap: 0 }
@@ -446,8 +446,10 @@ p + p { margin-top: 16px }
 .evidence tbody tr:nth-last-child(-n+2) td { color: var(--muted) }
 
 #how { grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 3.5vw, 56px) }
-.setup-intro { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; column-gap: 24px }
-.setup-intro h2 + p { max-width: none }
+.setup-intro { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 24px }
+.setup-intro > :first-child { flex: 1 1 24em }
+.setup-intro .text-link { margin-top: 0 }
+.setup-intro h2 + p { max-width: none; text-wrap: balance }
 .steps {
   --gutter: clamp(20px, 3vw, 44px);
   display: grid;
@@ -481,6 +483,8 @@ p + p { margin-top: 16px }
   .illustration { margin-bottom: 0 }
 }
 @media (max-width: 560px) {
+  .setup-intro .links { width: 100%; justify-content: center; row-gap: 16px; font-size: 15px }
+  .setup-intro .button { width: 100% }
   .steps li { grid-template-columns: 1fr; gap: 18px }
   .illustration { width: 184px }
 }
@@ -501,33 +505,32 @@ footer .links a { white-space: nowrap }
   :root:has(.masthead) { --bar-height: 72px }
   .hero-layout { padding-block: 36px }
 }
+@media (max-width: 1180px) {
+  #navigation { gap: 1.4vw; font-size: 14px }
+  .utilities { gap: 6px }
+  .wordmark { font-size: 23px }
+  .wordmark img { width: 40px; height: 40px }
+}
 @media (max-width: 1120px) {
   .wrap { width: 90% }
-  #navigation { gap: 1.5vw }
   .drawing { width: 106% }
   .actions .button { padding-inline: 20px }
 }
 @media (max-width: 960px) {
   :root { --bar-height: 72px }
-  #navigation { gap: 1.4vw; font-size: 14px }
-  .utilities { gap: 6px }
-  .wordmark { font-size: 23px }
-  .wordmark img { width: 40px; height: 40px }
   .hero-layout { padding-block: 56px; grid-template-columns: 50% 50% }
   .lead { max-width: 20em; padding-right: 8px }
   .actions .button { padding-inline: 13px; font-size: 15px; min-height: 48px; gap: 8px }
   .notice { font-size: 12px; gap: 6px }
   .split { grid-template-columns: 38% 56% }
-}
-@media (max-width: 800px) {
-  .bar { flex-wrap: wrap; gap: 16px }
+  .masthead .bar { flex-wrap: wrap; gap: 16px }
   .utilities { margin-left: auto }
   .github { font-size: 14px; min-height: 36px; padding-inline: 12px }
   .menu { display: grid; place-items: center; width: 44px; height: 44px; margin-inline: -8px }
   .menu svg { width: 24px; height: 24px }
   :root:has(.menu[hidden]) { --bar-height: 104px }
   .bar:has(.menu[hidden]) { row-gap: 0 }
-  #navigation { order: 4; width: 100%; gap: 16px; overflow-x: auto; white-space: nowrap }
+  #navigation { order: 4; width: 100%; gap: 16px; font-size: 16px; overflow-x: auto; white-space: nowrap }
   .bar:has(.menu:not([hidden])) #navigation {
     display: grid;
     gap: 0;
@@ -544,6 +547,8 @@ footer .links a { white-space: nowrap }
   }
   .bar:has(.menu[aria-expanded="false"]:not([hidden])) #navigation { display: none }
   #navigation a { min-height: 48px }
+}
+@media (max-width: 800px) {
   .hero-layout { grid-template-columns: 1fr; max-width: 580px; padding-block: 48px 32px }
   .hero::before { mask-image: linear-gradient(0deg,#0007, #000 25%, transparent 58%) }
   h1 { font-size: clamp(38px, 10.6vw, 64px); margin: 16px 0 20px }
@@ -557,16 +562,15 @@ footer .links a { white-space: nowrap }
   h3 { font-size: 20px }
   #security, .showcase { gap: 28px }
   .showcase .links { column-gap: 14px }
-  #navigation { font-size: 16px }
-  footer .bar { padding-block: 24px; row-gap: 16px }
+  footer .bar { flex-wrap: wrap; gap: 16px; padding-block: 24px }
 }
-@media (min-width: 801px) and (max-width: 880px) {
+@media (min-width: 961px) and (max-width: 1080px) {
   .masthead .github { font-size: 0; gap: 0; width: 40px; padding: 0 }
 }
 @media (max-width: 560px) {
   .wrap { width: calc(100% - 40px) }
   :root { --bar-height: 68px }
-  .bar { gap: 8px }
+  .masthead .bar { gap: 8px }
   .utilities { gap: 4px }
   .hero-layout { padding-top: 40px; padding-bottom: 20px }
   .eyebrow { font-size: 13px; gap: 8px }

@@ -1,0 +1,428 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Copyright (C) 2026 RS-Key contributors -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brand book · RS-Key</title>
+  <meta name="description" content="RS-Key logo, color tokens, typography, UI components and examples from the web, desktop emulator and touchscreen.">
+  <meta property="og:site_name" content="RS-Key">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rskey.dev/brand/">
+  <meta property="og:title" content="Brand book · RS-Key">
+  <meta property="og:description" content="RS-Key logo, color tokens, typography, UI components and examples from the web, desktop emulator and touchscreen.">
+  <meta property="og:image" content="https://rskey.dev/brand/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RS-Key brand book with the blue three-part logo.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Brand book · RS-Key">
+  <meta name="twitter:description" content="RS-Key logo, color tokens, typography, UI components and examples from the web, desktop emulator and touchscreen.">
+  <meta name="twitter:image" content="https://rskey.dev/brand/og.png">
+  <meta name="twitter:image:alt" content="RS-Key brand book with the blue three-part logo.">
+  <script src="../theme.js?v=3"></script>
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="../favicon.ico?v=2">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/rs-key.svg?v=2">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="../styles.css?v=8">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="brand.css">
+  <script defer src="brand.js"></script>
+  <script defer src="../navigation.js"></script>
+</head>
+<body id="top">
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arcs" viewBox="0 0 24 24"><path d="M9 4a12 12 0 0 0-2 16M20 4a12 12 0 0 0-2 16" stroke-width="5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M10 13.8a5 5 0 0 0 7-.1l3-3a5 5 0 0 0-7-7L11 5.6m3 4.6a5 5 0 0 0-7 .1l-3 3a5 5 0 0 0 7 7l2-1.9"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.16c-3.24.71-3.92-1.37-3.92-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.79 2.71 1.27 3.37.97.1-.76.4-1.27.74-1.56-2.58-.3-5.3-1.3-5.3-5.75 0-1.27.45-2.32 1.2-3.13-.12-.29-.52-1.47.11-3.08 0 0 .99-.31 3.2 1.19a11.2 11.2 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.61.24 2.79.12 3.08.75.81 1.2 1.86 1.2 3.13 0 4.46-2.72 5.45-5.31 5.74.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+  </svg>
+  <span id="new-tab" hidden>Opens in a new tab</span>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="wordmark" href="../" aria-label="RS-Key home">
+        <img src="../assets/rs-key.svg" width="48" height="48" alt="">RS-Key
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#identity">Identity</a>
+        <a href="#colors">Colors</a>
+        <a href="#type">Type</a>
+        <a href="#layout">Layout</a>
+        <a href="#components">Components</a>
+        <a href="#platforms">Platforms</a>
+        <a href="#resources">UI kit</a>
+      </nav>
+      <div class="utilities">
+        <button class="theme-toggle" type="button" hidden>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14a9 9 0 0 1-10.8-11 9.2 9.2 0 1 0 10.8 11Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41m0-14.14-1.41 1.41M6.34 17.66l-1.41 1.41"/>
+          </svg>
+        </button>
+        <a class="button github" aria-label="GitHub" href="https://github.com/RS-Key/landing" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">
+          <svg aria-hidden="true"><use href="#github"/></svg>GitHub
+        </a>
+      </div>
+      <button class="menu" type="button" hidden aria-controls="navigation" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap hero-layout">
+        <div class="intro">
+          <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>RS-Key design system</div>
+          <h1 id="headline">Brand <span>book</span></h1>
+          <p class="lead">Build an RS-Key interface with shared colors, type and controls. See how they fit a browser, a desktop window and a 2.8-inch display.</p>
+          <div class="actions">
+            <a class="button primary" href="rs-key-ui.zip" download><svg aria-hidden="true"><use href="#download"/></svg>Download UI kit</a>
+            <a class="button" href="starter.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Open starter <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </div>
+        <div class="construction" aria-hidden="true">
+          <img src="../assets/rs-key.svg" width="1254" height="1254" alt="">
+          <svg aria-hidden="true" viewBox="0 0 520 360">
+            <path d="M40 57.5h440M40 283h440M141 0v322M379 0v322M260 0v322M40 170h440"/>
+            <g stroke-dasharray="3 5">
+              <path d="M110 20h300v300H110ZM40 202h440M70 282 260 57.5 450 282"/>
+              <circle cx="260" cy="170" r="150"/>
+            </g>
+            <path class="ticks" d="M102 20h16m-8-8v16M402 20h16m-8-8v16M102 320h16m-8-8v16M402 320h16m-8-8v16"/>
+            <path d="M110 330v16m300-16v16m-300-8h104m92 0h104"/>
+            <text x="260" y="343" text-anchor="middle">1254 px</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+    <section class="chapter wrap" id="identity" aria-labelledby="identity-title">
+      <div class="summary">
+        <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>01 / Identity</div>
+        <h2 id="identity-title">Logo &amp; name <a class="permalink" href="#identity"><span class="sr-only">Link to Logo &amp; name</span><svg aria-hidden="true"><use href="#link"/></svg></a></h2>
+        <p>Write <strong>RS-Key</strong> with capital R, S and K. Keep the two arcs white and the three shapes in the original blue (<code>#0076FB</code>) in both themes.</p>
+        <p>The SVG includes clear space on its square canvas. Keep that padding when you place it next to text.</p>
+        <div class="downloads">
+          <a href="../assets/rs-key.svg" download><svg aria-hidden="true"><use href="#download"/></svg>Logo SVG</a>
+          <a href="../favicon.ico" download><svg aria-hidden="true"><use href="#download"/></svg>Favicon ICO</a>
+        </div>
+      </div>
+      <div class="examples">
+        <div class="lockups">
+          <div data-theme="light"><span><img src="../assets/rs-key.svg" width="96" height="96" alt="">RS-Key</span></div>
+          <div data-theme="dark"><span><img src="../assets/rs-key.svg" width="96" height="96" alt="">RS-Key</span></div>
+        </div>
+        <div class="facts">
+          <div><h3>Header</h3><p>Pair a 48 px mark with Geist at 26 px, weight 650 and −0.05 em tracking. Leave 4 px between them.</p></div>
+          <div><h3>Icons</h3><p>Draw on a 24 × 24 grid. Use 1.8-unit strokes with rounded ends. Place the two arcs before section labels.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="chapter wrap" id="colors" aria-labelledby="colors-title">
+      <div class="summary">
+        <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>02 / Color</div>
+        <h2 id="colors-title">Palette <a class="permalink" href="#colors"><span class="sr-only">Link to Palette</span><svg aria-hidden="true"><use href="#link"/></svg></a></h2>
+        <p>Choose colors by their job. Pair <code>--action</code> with <code>--on-action</code>. Use <code>--blue</code> for focus rings and graphics.</p>
+        <p class="js-only" hidden>Click a variable to copy its CSS reference, or a color to copy its hex value.</p>
+        <div class="downloads"><a href="tokens.css" download><svg aria-hidden="true"><use href="#download"/></svg>tokens.css</a></div>
+      </div>
+      <div class="examples">
+        <table class="palette" aria-label="Web color tokens in both themes">
+          <thead><tr><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>--brand</code> <small>Fixed accent</small></th><td><i data-theme="light" style="--swatch:var(--brand)"></i></td><td><i data-theme="dark" style="--swatch:var(--brand)"></i></td></tr>
+            <tr><th scope="row"><code>--action</code> <small>Links &amp; actions</small></th><td><i data-theme="light" style="--swatch:var(--action)"></i></td><td><i data-theme="dark" style="--swatch:var(--action)"></i></td></tr>
+            <tr><th scope="row"><code>--on-action</code> <small>Text on actions</small></th><td><i data-theme="light" style="--swatch:var(--on-action)"></i></td><td><i data-theme="dark" style="--swatch:var(--on-action)"></i></td></tr>
+            <tr><th scope="row"><code>--blue</code> <small>Focus &amp; diagrams</small></th><td><i data-theme="light" style="--swatch:var(--blue)"></i></td><td><i data-theme="dark" style="--swatch:var(--blue)"></i></td></tr>
+            <tr><th scope="row"><code>--ink</code> <small>Headings</small></th><td><i data-theme="light" style="--swatch:var(--ink)"></i></td><td><i data-theme="dark" style="--swatch:var(--ink)"></i></td></tr>
+            <tr><th scope="row"><code>--text</code> <small>Body</small></th><td><i data-theme="light" style="--swatch:var(--text)"></i></td><td><i data-theme="dark" style="--swatch:var(--text)"></i></td></tr>
+            <tr><th scope="row"><code>--muted</code> <small>Hints</small></th><td><i data-theme="light" style="--swatch:var(--muted)"></i></td><td><i data-theme="dark" style="--swatch:var(--muted)"></i></td></tr>
+            <tr><th scope="row"><code>--surface</code> <small>Canvas</small></th><td><i data-theme="light" style="--swatch:var(--surface)"></i></td><td><i data-theme="dark" style="--swatch:var(--surface)"></i></td></tr>
+            <tr><th scope="row"><code>--paper</code> <small>Panels</small></th><td><i data-theme="light" style="--swatch:var(--paper)"></i></td><td><i data-theme="dark" style="--swatch:var(--paper)"></i></td></tr>
+            <tr><th scope="row"><code>--control</code> <small>Controls</small></th><td><i data-theme="light" style="--swatch:var(--control)"></i></td><td><i data-theme="dark" style="--swatch:var(--control)"></i></td></tr>
+            <tr><th scope="row"><code>--edge</code> <small>Borders</small></th><td><i data-theme="light" style="--swatch:var(--edge)"></i></td><td><i data-theme="dark" style="--swatch:var(--edge)"></i></td></tr>
+            <tr><th scope="row"><code>--line</code> <small>Dividers</small></th><td><i data-theme="light" style="--swatch:var(--line)"></i></td><td><i data-theme="dark" style="--swatch:var(--line)"></i></td></tr>
+            <tr><th scope="row"><code>--success</code> <small>Success</small></th><td><i data-theme="light" style="--swatch:var(--success)"></i></td><td><i data-theme="dark" style="--swatch:var(--success)"></i></td></tr>
+            <tr><th scope="row"><code>--warn</code> <small>Warning</small></th><td><i data-theme="light" style="--swatch:var(--warn)"></i></td><td><i data-theme="dark" style="--swatch:var(--warn)"></i></td></tr>
+            <tr><th scope="row"><code>--danger</code> <small>Error</small></th><td><i data-theme="light" style="--swatch:var(--danger)"></i></td><td><i data-theme="dark" style="--swatch:var(--danger)"></i></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="chapter wrap" id="type" aria-labelledby="type-title">
+      <div class="summary">
+        <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>03 / Typography</div>
+        <h2 id="type-title">Type scale <a class="permalink" href="#type"><span class="sr-only">Link to Type scale</span><svg aria-hidden="true"><use href="#link"/></svg></a></h2>
+        <p>Use Geist for headings, instructions and controls. Set commands, identifiers and technical labels in Geist Mono.</p>
+        <p>The <a href="#display">touchscreen</a> uses IBM Plex at fixed pixel sizes.</p>
+        <div class="downloads">
+          <a href="../assets/fonts/geist.woff2" download><svg aria-hidden="true"><use href="#download"/></svg>Geist</a>
+          <a href="../assets/fonts/geist-mono.woff2" download><svg aria-hidden="true"><use href="#download"/></svg>Geist Mono</a>
+        </div>
+      </div>
+      <div class="examples">
+        <dl class="type-spec">
+          <div><dt>Tool title <code>44 / 580</code></dt><dd class="rsk-title">Flash RS-Key</dd></div>
+          <div><dt>Section <code>22 / 550</code></dt><dd class="section-type">Choose firmware</dd></div>
+          <div><dt>Body <code>16 / 400</code></dt><dd class="rsk-text">Select the board you want to use.</dd></div>
+          <div><dt>Label <code>14 / 500</code></dt><dd class="rsk-label"><svg aria-hidden="true"><use href="#arcs"/></svg>Web Flasher</dd></div>
+          <div><dt>Code <code>13 / 400</code></dt><dd><code>rsk-emu status alice</code></dd></div>
+        </dl>
+        <p class="caption">Values show size in CSS pixels and font weight. Tool titles scale down to 34 px on small screens.</p>
+      </div>
+    </section>
+    <section class="chapter wrap" id="layout" aria-labelledby="layout-title">
+      <div class="summary">
+        <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>04 / Layout</div>
+        <h2 id="layout-title">Spacing <a class="permalink" href="#layout"><span class="sr-only">Link to Spacing</span><svg aria-hidden="true"><use href="#link"/></svg></a></h2>
+        <p>Start on a 4 px grid. Keep related fields together with 12–16 px gaps. Use 24–32 px between groups and a thin rule between steps.</p>
+        <p>Keep the main web layout within 1248 px. At phone widths, use 20 px side margins and stack columns in reading order.</p>
+      </div>
+      <div class="examples">
+        <div class="ruler" role="img" aria-label="Spacing scale in pixels">
+          <code style="--step:var(--space-1)">4</code>
+          <code style="--step:var(--space-2)">8</code>
+          <code style="--step:var(--space-3)">12</code>
+          <code style="--step:var(--space-4)">16</code>
+          <code style="--step:var(--space-5)">20</code>
+          <code style="--step:var(--space-6)">24</code>
+          <code style="--step:var(--space-8)">32</code>
+          <code style="--step:var(--space-12)">48</code>
+        </div>
+        <div class="facts">
+          <div><h3>Shape</h3><p>Use a 6 px radius for a selected segment, 8 px for an input and 10 px for a button. Keep borders 1 px wide.</p></div>
+          <div><h3>Motion</h3><p>Ease hover changes out over 160 ms. Keep labels still while a board moves. Honor reduced motion and pause offscreen animations.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="chapter wrap" id="components" aria-labelledby="components-title">
+      <div class="summary">
+        <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>05 / Components</div>
+        <h2 id="components-title">Web UI <a class="permalink" href="#components"><span class="sr-only">Link to Web UI</span><svg aria-hidden="true"><use href="#link"/></svg></a></h2>
+        <p>Use one primary action per task. Lead with a verb, keep labels visible and put the reason for an error next to the affected field.</p>
+        <p>The examples use <a href="tokens.css">tokens.css</a> and <a href="ui.css">ui.css</a>. Use the keyboard to try focus and selection.</p>
+        <div class="downloads"><a href="starter.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Open starter <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+      </div>
+      <div class="examples">
+        <article class="example-ui" id="buttons">
+          <h3>Buttons <a class="permalink" href="#buttons"><span class="sr-only">Link to Buttons</span><svg aria-hidden="true"><use href="#link"/></svg></a></h3>
+          <p>Use links for navigation and buttons for actions. The tool size is 46 px high. The landing page uses 52 px for its main action.</p>
+          <div class="sample">
+            <div class="rsk-row">
+              <a class="rsk-button rsk-primary" href="https://flash.rskey.dev/" target="_blank" rel="noopener noreferrer">
+                <svg class="rsk-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M13.5 2 3 14h8l-.5 8L21 10h-8z"/></svg>
+                Flash firmware
+              </a>
+              <a class="rsk-button" href="https://demo.rskey.dev/" target="_blank" rel="noopener noreferrer">Try the demo</a>
+              <button class="rsk-button" type="button" disabled>Connect</button>
+            </div>
+          </div>
+        </article>
+        <article class="example-ui" id="fields">
+          <h3>Form fields <a class="permalink" href="#fields"><span class="sr-only">Link to Form fields</span><svg aria-hidden="true"><use href="#link"/></svg></a></h3>
+          <p>Place the label above the control so it stays visible after typing.</p>
+          <div class="sample">
+            <div class="rsk-row">
+              <label class="rsk-field">Key name
+                <input class="rsk-input" value="Desk key" maxlength="40">
+              </label>
+              <label class="rsk-field">Interface
+                <select class="rsk-input"><option>Button</option><option>Touchscreen</option></select>
+              </label>
+            </div>
+          </div>
+        </article>
+        <article class="example-ui" id="choices">
+          <h3>Segmented choices <a class="permalink" href="#choices"><span class="sr-only">Link to Segmented choices</span><svg aria-hidden="true"><use href="#link"/></svg></a></h3>
+          <p>Use a small set of mutually exclusive options. Arrow keys move the selection.</p>
+          <div class="sample">
+            <fieldset class="rsk-options" aria-label="Firmware source">
+              <label><input type="radio" name="source" value="release" checked>Release</label>
+              <label><input type="radio" name="source" value="local">Local file</label>
+            </fieldset>
+          </div>
+        </article>
+        <article class="example-ui" id="feedback">
+          <h3>Feedback <a class="permalink" href="#feedback"><span class="sr-only">Link to Feedback</span><svg aria-hidden="true"><use href="#link"/></svg></a></h3>
+          <p>Pair color with a symbol and a specific message. For errors, say what happened and how to recover.</p>
+          <div class="sample">
+            <p class="rsk-message rsk-success">
+              <svg class="rsk-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+              File downloaded.
+            </p>
+            <p class="rsk-message rsk-warning">
+              <svg class="rsk-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 21h20ZM12 10v4m0 3v.2"/></svg>
+              Check the board revision before flashing.
+            </p>
+            <p class="rsk-message rsk-error">
+              <svg class="rsk-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg>
+              USB connection lost. Reconnect the board.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="chapter wrap" id="platforms" aria-labelledby="platforms-title">
+      <div class="summary">
+        <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>06 / Platforms</div>
+        <h2 id="platforms-title">In practice <a class="permalink" href="#platforms"><span class="sr-only">Link to In practice</span><svg aria-hidden="true"><use href="#link"/></svg></a></h2>
+        <p>Follow the same visual hierarchy across devices. Adapt text, color and target sizes to the screen and input method.</p>
+        <p>Switch the page theme to compare the light and dark examples. Open any screenshot at its original size. The <a href="DESIGN.md">platform notes</a> map colors to native roles.</p>
+      </div>
+      <div class="examples">
+        <div class="gallery">
+          <nav class="switcher" aria-label="Interface examples">
+            <a href="#landing">Landing</a>
+            <a href="#demo">Demo</a>
+            <a href="#flasher">Flasher</a>
+            <a href="#docs">Docs</a>
+            <a href="#display">Display</a>
+            <a href="#emulator">Emulator</a>
+          </nav>
+          <article class="platform" id="landing">
+            <div class="screens">
+              <a href="landing-light.webp" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab"><img src="landing-light.webp" data-dark="landing-dark.webp" width="1360" height="840" alt="RS-Key landing page with callouts pointing to the USB contacts and BOOT button" loading="lazy"></a>
+            </div>
+            <h3>Landing page <a class="permalink" href="#landing"><span class="sr-only">Link to Landing page</span><svg aria-hidden="true"><use href="#link"/></svg></a></h3>
+            <p>Introduce one task at a time. Pair the headline with an uncropped board on a 20 px dot grid. Label the BOOT button on the front and anchor callouts to real parts.</p>
+            <p>Keep the logo and PCB colors fixed across themes. Stop idle motion when the board leaves the viewport.</p>
+            <a class="text-link" href="https://rskey.dev/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Open landing page <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </article>
+          <article class="platform" id="demo">
+            <div class="screens">
+              <a href="demo-light.webp" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab"><img src="demo-light.webp" data-dark="demo-dark.webp" width="1360" height="840" alt="Playground with Register and Sign in steps" loading="lazy"></a>
+            </div>
+            <h3>WebAuthn Playground <a class="permalink" href="#demo"><span class="sr-only">Link to WebAuthn Playground</span><svg aria-hidden="true"><use href="#link"/></svg></a></h3>
+            <p>Keep registration and sign-in in reading order. Show advanced parameters on request. Explain unfamiliar terms beside the fields that use them.</p>
+            <p>Use 46 px controls. On narrow screens, put the next action below the field it depends on.</p>
+            <a class="text-link" href="https://demo.rskey.dev/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Open demo <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </article>
+          <article class="platform" id="flasher">
+            <div class="screens">
+              <a href="flasher-light.webp" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab"><img src="flasher-light.webp" data-dark="flasher-dark.webp" width="1360" height="840" alt="Web Flasher with the Local file source selected" loading="lazy"></a>
+            </div>
+            <h3>Web Flasher <a class="permalink" href="#flasher"><span class="sr-only">Link to Web Flasher</span><svg aria-hidden="true"><use href="#link"/></svg></a></h3>
+            <p>Use numbered steps for firmware, board and connection. Align the illustrations and separate steps with rules. Put incompatible browser or file warnings before the action.</p>
+            <p>Use the same labels for the file source, selected board and confirmation. Explain what enables a disabled action.</p>
+            <a class="text-link" href="https://flash.rskey.dev/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Open Web Flasher <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </article>
+          <article class="platform" id="docs">
+            <div class="screens">
+              <a href="docs-light.webp" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab"><img src="docs-light.webp" data-dark="docs-dark.webp" width="1360" height="840" alt="Quick start in mdBook with chapter navigation, a test account notice and a flow diagram" loading="lazy"></a>
+            </div>
+            <h3>Documentation <a class="permalink" href="#docs"><span class="sr-only">Link to Documentation</span><svg aria-hidden="true"><use href="#link"/></svg></a></h3>
+            <p>Keep chapters on the left, the article in the center and the page outline on the right. Collapse the outline first, then move chapters into the menu.</p>
+            <p>Set article text at 16 px with 1.72 line height. Use Geist Mono for commands. Keep version selection and search in the 72 px desktop header. Hide the outline at 1140 px and move chapters into the menu below 960 px.</p>
+            <details>
+              <summary>Documentation colors</summary>
+              <p>The mdBook themes are light and ayu. The hover color here matches the web kit’s control hover surface.</p>
+              <table class="palette" aria-label="Documentation colors">
+                <thead><tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><code>--active</code></th><td><i data-theme="light" style="--swatch:#EAF3FF"></i></td><td><i data-theme="dark" style="--swatch:#253441"></i></td></tr>
+                  <tr><th scope="row"><code>--hover</code></th><td><i data-theme="light" style="--swatch:#F2F7FD"></i></td><td><i data-theme="dark" style="--swatch:#343737"></i></td></tr>
+                </tbody>
+              </table>
+            </details>
+            <a class="text-link" href="https://docs.rskey.dev/quickstart.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Read Quick start <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </article>
+          <article class="platform" id="display">
+            <div class="screens lcd">
+              <a href="../assets/display-splash-light.png" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab"><img src="../assets/display-splash-light.png" data-dark="../assets/display-splash.png" width="240" height="320" alt="Boot logo" loading="lazy"></a>
+              <a href="../assets/display-approve-light.png" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab"><img src="../assets/display-approve-light.png" data-dark="../assets/display-approve.png" width="240" height="320" alt="Sign-in with the site and account" loading="lazy"></a>
+              <a href="../assets/display-pin-light.png" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab"><img src="../assets/display-pin-light.png" data-dark="../assets/display-pin.png" width="240" height="320" alt="Device PIN keypad" loading="lazy"></a>
+              <a href="../assets/display-service-light.png" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab"><img src="../assets/display-service-light.png" data-dark="../assets/display-service.png" width="240" height="320" alt="Saved passkeys" loading="lazy"></a>
+            </div>
+            <h3>Touchscreen <a class="permalink" href="#display"><span class="sr-only">Link to Touchscreen</span><svg aria-hidden="true"><use href="#link"/></svg></a></h3>
+            <p>Design for 240 × 320 pixels. Use IBM Plex Sans at 19 px for headings and 13 px for body text. Set identifiers in IBM Plex Mono at 11–12 px. Check contrast on the RGB565 panel.</p>
+            <p>On sign-in, keep the site and account above the action row. Deny is 72 × 56 px on the left. Hold to approve is 128 × 56 px on the right, with a 12 px gap.</p>
+            <details>
+              <summary>Touchscreen colors</summary>
+              <p>Use these RGB values before the renderer converts them to RGB565.</p>
+              <table class="palette" aria-label="Touchscreen colors">
+                <thead><tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><code>BG</code></th><td><i data-theme="light" style="--swatch:#F0F8FF"></i></td><td><i data-theme="dark" style="--swatch:#181818"></i></td></tr>
+                  <tr><th scope="row"><code>SURFACE</code></th><td><i data-theme="light" style="--swatch:#FFFFFF"></i></td><td><i data-theme="dark" style="--swatch:#202121"></i></td></tr>
+                  <tr><th scope="row"><code>TEXT</code></th><td><i data-theme="light" style="--swatch:#0F2239"></i></td><td><i data-theme="dark" style="--swatch:#E7E8E5"></i></td></tr>
+                  <tr><th scope="row"><code>ACCENT</code></th><td><i data-theme="light" style="--swatch:#0561C5"></i></td><td><i data-theme="dark" style="--swatch:#8DB9DC"></i></td></tr>
+                  <tr><th scope="row"><code>ON_ACTION</code></th><td><i data-theme="light" style="--swatch:#FFFFFF"></i></td><td><i data-theme="dark" style="--swatch:#101010"></i></td></tr>
+                  <tr><th scope="row"><code>SUCCESS</code></th><td><i data-theme="light" style="--swatch:#0B704E"></i></td><td><i data-theme="dark" style="--swatch:#8BC29E"></i></td></tr>
+                  <tr><th scope="row"><code>WARN</code></th><td><i data-theme="light" style="--swatch:#874D09"></i></td><td><i data-theme="dark" style="--swatch:#DFB46B"></i></td></tr>
+                  <tr><th scope="row"><code>DANGER</code></th><td><i data-theme="light" style="--swatch:#B62633"></i></td><td><i data-theme="dark" style="--swatch:#E29B99"></i></td></tr>
+                </tbody>
+              </table>
+            </details>
+            <a class="text-link" href="https://docs.rskey.dev/guides/display.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Display guide <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </article>
+          <article class="platform" id="emulator">
+            <div class="screens">
+              <a href="../assets/emulator-screen-light.webp" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab"><img src="../assets/emulator-screen-light.webp" data-dark="../assets/emulator-screen-dark.webp" width="2880" height="1800" alt="Desktop emulator with a touchscreen key and host controls" loading="lazy"></a>
+            </div>
+            <h3>Desktop emulator <a class="permalink" href="#emulator"><span class="sr-only">Link to Desktop emulator</span><svg aria-hidden="true"><use href="#link"/></svg></a></h3>
+            <p>Keep the device preview separate from host controls and logs. Use the firmware renderer for the LCD. The desktop window and the virtual display have independent theme settings.</p>
+            <p>Use Geist at 24 pt for titles and 14 pt for body text. Set logs in Geist Mono at 13 pt. The egui layout uses 8 pt gaps and a 26 pt base interaction height.</p>
+            <details>
+              <summary>Emulator window colors</summary>
+              <p>Use these egui roles for the host controls. The embedded screen uses the touchscreen palette.</p>
+              <table class="palette" aria-label="Emulator window colors">
+                <thead><tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><code>BG</code></th><td><i data-theme="light" style="--swatch:#FAFCFE"></i></td><td><i data-theme="dark" style="--swatch:#1B1C1C"></i></td></tr>
+                  <tr><th scope="row"><code>RAISED</code></th><td><i data-theme="light" style="--swatch:#F7F9FC"></i></td><td><i data-theme="dark" style="--swatch:#282929"></i></td></tr>
+                  <tr><th scope="row"><code>INK</code></th><td><i data-theme="light" style="--swatch:#172636"></i></td><td><i data-theme="dark" style="--swatch:#E7E8E5"></i></td></tr>
+                  <tr><th scope="row"><code>PRIMARY</code></th><td><i data-theme="light" style="--swatch:#1168C5"></i></td><td><i data-theme="dark" style="--swatch:#8EBADD"></i></td></tr>
+                  <tr><th scope="row"><code>ON_ACTION</code></th><td><i data-theme="light" style="--swatch:#FFFFFF"></i></td><td><i data-theme="dark" style="--swatch:#13202B"></i></td></tr>
+                  <tr><th scope="row"><code>GOOD</code></th><td><i data-theme="light" style="--swatch:#167153"></i></td><td><i data-theme="dark" style="--swatch:#86C9A7"></i></td></tr>
+                  <tr><th scope="row"><code>AMBER</code></th><td><i data-theme="light" style="--swatch:#88510E"></i></td><td><i data-theme="dark" style="--swatch:#E8B56C"></i></td></tr>
+                  <tr><th scope="row"><code>BAD</code></th><td><i data-theme="light" style="--swatch:#A33841"></i></td><td><i data-theme="dark" style="--swatch:#EB9A96"></i></td></tr>
+                </tbody>
+              </table>
+            </details>
+            <a class="text-link" href="https://docs.rskey.dev/emulator/overview.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Emulator guide <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="chapter wrap" id="resources" aria-labelledby="resources-title">
+      <div class="summary">
+        <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>07 / Resources</div>
+        <h2 id="resources-title">UI kit <a class="permalink" href="#resources"><span class="sr-only">Link to UI kit</span><svg aria-hidden="true"><use href="#link"/></svg></a></h2>
+        <p>Open <code>brand/starter.html</code> from the ZIP. Keep the <code>assets</code> and <code>brand</code> folders together so the fonts and logo load offline.</p>
+        <p>Share <a href="DESIGN.md">DESIGN.md</a> with a developer or coding assistant for the rules behind the examples.</p>
+        <div class="downloads"><a href="rs-key-ui.zip" download><svg aria-hidden="true"><use href="#download"/></svg>Download UI kit</a></div>
+      </div>
+      <div class="examples">
+        <div class="files">
+          <div><a href="DESIGN.md"><code>DESIGN.md</code></a><span>Design rules for all six interfaces</span><a href="DESIGN.md" download><span class="sr-only">Download DESIGN.md</span><svg aria-hidden="true"><use href="#download"/></svg></a></div>
+          <div><a href="tokens.css"><code>tokens.css</code></a><span>Colors, fonts, spacing and radii</span><a href="tokens.css" download><span class="sr-only">Download tokens.css</span><svg aria-hidden="true"><use href="#download"/></svg></a></div>
+          <div><a href="ui.css"><code>ui.css</code></a><span>Reusable web components</span><a href="ui.css" download><span class="sr-only">Download ui.css</span><svg aria-hidden="true"><use href="#download"/></svg></a></div>
+          <div><a href="starter.html"><code>starter.html</code></a><span>Working HTML example</span><a href="starter.html" download><span class="sr-only">Download starter.html</span><svg aria-hidden="true"><use href="#download"/></svg></a></div>
+        </div>
+        <p class="caption">Code and artwork are licensed under <a href="https://github.com/RS-Key/landing/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">AGPL-3.0</a>. <a href="../assets/fonts/geist-LICENSE.txt">Geist</a> and <a href="../assets/fonts/geist-mono-LICENSE.txt">Geist Mono</a> ship under the SIL Open Font License.</p>
+      </div>
+    </section>
+  </main>
+  <div class="copy-result" role="status"></div>
+  <footer>
+    <div class="wrap bar">
+      <a class="wordmark" href="#top"><img src="../assets/rs-key.svg" width="48" height="48" alt="">RS-Key</a>
+      <div class="links">
+        <a href="https://github.com/TheMaxMur/RS-Key" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">GitHub</a>
+        <a href="https://docs.rskey.dev/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Documentation</a>
+        <a href="../">Home</a>
+        <a href="../trust/">Trust Center</a>
+        <a href="https://github.com/RS-Key/landing" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Source code</a>
+        <a href="https://github.com/TheMaxMur/RS-Key/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">AGPL-3.0</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

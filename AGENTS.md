@@ -11,9 +11,11 @@ are separate projects.
 
 - Edit [public/index.html](public/index.html) for content, links and inline icons.
   Keep the main instructions and links usable without JavaScript.
-- Use the existing color and type variables in [public/styles.css](public/styles.css).
-  Check the [design reference](design/index.html) for the section labels, board
-  illustrations and callout placement.
+- Follow the [brand book](public/brand/index.html) and its
+  [interface guidelines](public/brand/DESIGN.md). Load the shared
+  [tokens](public/brand/tokens.css) before [public/styles.css](public/styles.css).
+  Regenerate the [offline kit](README.md#brand-book) when its contents change.
+  Check the [design reference](design/index.html) for board illustrations and callouts.
 - [public/theme.js](public/theme.js) applies the theme before the stylesheet loads.
   [public/landing.js](public/landing.js) handles the menu, board flip, view
   selectors and image viewer.

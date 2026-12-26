@@ -1,0 +1,147 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Copyright (C) 2026 RS-Key contributors -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Link previews · RS-Key</title>
+  <link rel="stylesheet" href="../public/brand/tokens.css">
+  <link rel="stylesheet" href="../public/brand/ui.css">
+  <style>
+    body { margin: 0; background: var(--line); font-family: var(--sans); color: var(--ink) }
+    article {
+      width: 1200px;
+      height: 630px;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      margin-bottom: 32px;
+      background: var(--paper);
+    }
+    article::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(var(--dots) 1.4px, transparent 1.5px) 10px 5px / 20px 20px;
+      mask-image: linear-gradient(90deg, transparent 35%, black 70%);
+      z-index: -1;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      position: absolute;
+      top: 64px;
+      left: 64px;
+      font: 650 44px/1 var(--sans);
+      letter-spacing: -.05em;
+    }
+    header img { width: 80px }
+    h1 { position: absolute; top: 229px; left: 70px; margin: 0; font: 560 92px/1.03 var(--sans); letter-spacing: -.05em }
+    h1 span { color: var(--blue); display: block }
+    .long { font-size: 80px; line-height: 1.1; top: 240px }
+    p { position: absolute; top: 448px; left: 73px; margin: 0; font: 400 30px/1.35 var(--sans); letter-spacing: -.02em; color: var(--text) }
+    .art {
+      position: absolute;
+      left: 865px;
+      top: 315px;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      filter: drop-shadow(0 22px 14px #15293838);
+    }
+    .one { width: 760px; left: 884px; top: 320px }
+    .lcd { width: 510px }
+    .pico { width: 700px }
+    .mark { width: 454px; filter: none }
+    .example {
+      box-sizing: border-box;
+      width: 445px;
+      padding: 32px;
+      background: var(--surface);
+      border: 1px solid var(--edge);
+      border-radius: 12px;
+      transform: translate(-50%, -50%) scale(1.18);
+      filter: drop-shadow(0 14px 14px #15293812);
+    }
+    .example .rsk-row { margin-top: 24px }
+    .example .rsk-field { flex-basis: 145px }
+    pre { margin: 0; font: 24px/1.7 var(--mono) }
+    pre b { color: var(--action); font-weight: 500 }
+  </style>
+</head>
+<body>
+  <article id="landing">
+    <h1 class="long">USB security<span>keys</span></h1>
+    <p>Use an RP2350 or RP2354 board<br>for passkeys and Git signing.</p>
+    <img class="art one" src="../public/assets/board-front.webp" alt="">
+  </article>
+  <article id="trust">
+    <h1>Trust<span>Center</span></h1>
+    <p>Verify a firmware download and<br>review what your key protects.</p>
+    <img class="art one" src="../public/assets/board-back.webp" alt="">
+  </article>
+  <article id="brand">
+    <h1>Brand<span>book</span></h1>
+    <p>Use the RS-Key colors, fonts and<br>controls in your own interface.</p>
+    <img class="art mark" src="../public/assets/rs-key.svg" alt="">
+  </article>
+  <article id="starter">
+    <h1>UI<span>starter</span></h1>
+    <p>Start with a working HTML form.<br>Try both themes offline.</p>
+    <div class="art example">
+      <strong class="rsk-title" style="font-size:30px">Label a test key</strong>
+      <div class="rsk-row">
+        <label class="rsk-field">Key name<input class="rsk-input" value="Desk key"></label>
+        <label class="rsk-field">Interface<select class="rsk-input"><option>Button</option></select></label>
+      </div>
+      <div class="rsk-row">
+        <button class="rsk-button rsk-primary" type="button">Update preview</button>
+        <button class="rsk-button" type="button">Reset</button>
+      </div>
+    </div>
+  </article>
+  <article id="playground">
+    <h1 class="long">WebAuthn<span>Playground</span></h1>
+    <p>Create a test passkey and inspect<br>the response in your browser.</p>
+    <img class="art lcd" src="../public/assets/touch-lcd-approve.webp" alt="">
+  </article>
+  <article id="preview">
+    <h1>Preview<span>builds</span></h1>
+    <p>Try firmware from a pull request<br>or the main branch.</p>
+    <img class="art pico" src="../public/assets/token2-front.webp" alt="">
+  </article>
+  <article id="api">
+    <h1>Flasher<span>API</span></h1>
+    <p>List releases and download<br>firmware for your board.</p>
+    <img class="art one" src="../public/assets/board-back.webp" alt="">
+  </article>
+  <article id="docs">
+    <h1>Firmware<span>docs</span></h1>
+    <p>Choose a board, install RS-Key<br>and register your first passkey.</p>
+    <img class="art one" src="../public/assets/board-front.webp" alt="">
+  </article>
+  <article id="emulator">
+    <h1>Emulator<span>guide</span></h1>
+    <p>Test your app with a virtual<br>USB security key.</p>
+    <img class="art lcd" src="../public/assets/touch-lcd-splash.webp" alt="">
+  </article>
+  <article id="sdk">
+    <h1>SDK<span>reference</span></h1>
+    <p>Control a virtual key from<br>Python or TypeScript.</p>
+    <pre class="art example">rskey.presence().<b>deny</b>()
+rskey.presence().<b>touch</b>()</pre>
+  </article>
+  <article id="display">
+    <h1>Trusted<span>display</span></h1>
+    <p>Check the site and account<br>before you approve a sign-in.</p>
+    <img class="art lcd" src="../public/assets/touch-lcd-approve-light.webp" alt="">
+  </article>
+  <template>
+    <header><img src="../public/assets/rs-key.svg" alt="">RS-Key</header>
+  </template>
+  <script>
+    const template = document.querySelector('template')
+    for (const card of document.querySelectorAll('article')) card.prepend(template.content.cloneNode(true))
+  </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Copyright (C) 2026 RS-Key contributors */
+
+@font-face {
+  font-family: Geist;
+  src: url("../assets/fonts/geist.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: Geist Mono;
+  src: url("../assets/fonts/geist-mono.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+}
+
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --surface: #fff;
+  --control: #fff;
+  --control-hover: #f2f7fd;
+  --edge: #cdd7e3;
+  --edge-hover: #b6c4d6;
+  --on-action: #fff;
+  --label: #233e5d;
+  --dots: #c8d8ea;
+  --selection: #cce5ff;
+  --underline: #9dc9fd;
+  --shadow: #15293820;
+  --ink: #101a2b;
+  --text: #455369;
+  --muted: #596980;
+  --blue: #0079fa;
+  --action: #0069e5;
+  --hover: #004fb9;
+  --line: #dce4ed;
+  --paper: #f8fbff;
+  --success: #13734c;
+  --warn: #905100;
+  --danger: #b3322a;
+  --brand: #0079fa;
+  --sans: Geist, Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, monospace;
+  --ease: 160ms ease-out;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+}
+
+/* Keep the mark blue when the interface switches to pale blue actions. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #1b1c1c;
+  --paper: #202121;
+  --control: #282929;
+  --control-hover: #343737;
+  --edge: #444745;
+  --edge-hover: #909590;
+  --on-action: #171818;
+  --ink: #e7e8e5;
+  --text: #c5c9c6;
+  --muted: #a9adaa;
+  --blue: #8db9dc;
+  --action: var(--blue);
+  --hover: #b4dbfa;
+  --label: #dce1dc;
+  --line: #343535;
+  --dots: #444745;
+  --selection: #35526a;
+  --underline: #557891;
+  --shadow: #0006;
+  --success: #88d8aa;
+  --warn: #efb962;
+  --danger: #ff9790;
+}

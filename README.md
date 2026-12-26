@@ -22,6 +22,41 @@ Visit [localhost:4818](http://127.0.0.1:4818/). No build step is required.
 The [Trust Center](public/trust/index.html) is available at [localhost:4818/trust/](http://127.0.0.1:4818/trust/).
 The [design reference](design/index.html), original logo and Blender scenes live in [design/](design/).
 
+## Brand book
+
+Link to [rskey.dev/brand/](https://rskey.dev/brand/) or a specific example such as
+[the touchscreen](https://rskey.dev/brand/#display). Open the
+[local preview](http://127.0.0.1:4818/brand/) to check both themes.
+[DESIGN.md](public/brand/DESIGN.md) covers the web tools, docs, device and emulator.
+
+Load [tokens.css](public/brand/tokens.css) before the site stylesheet. This file
+supplies the site and the downloadable kit with the same fonts and colors.
+The [starter](public/brand/starter.html) pairs these tokens with
+[ui.css](public/brand/ui.css). After editing any included files, regenerate
+[the offline kit](public/brand/rs-key-ui.zip) from the repository root.
+
+```sh
+python3 design/kit.py
+```
+
+For the web examples, capture the same 1360 × 840 viewport in each theme.
+Use a test account in the Playground, **Local file** in the flasher and
+**Quick start** in the docs. The device and emulator examples reuse the
+landing page assets described below.
+
+## Link previews
+
+[Social artwork](design/social.html) contains the 1200 × 630 layouts for the
+sites. Open the file in Chrome, inspect the corresponding `article` and use
+**Capture node screenshot** at device scale 1. Keep the original Web Flasher
+image in the flasher repository.
+
+Serve each PNG from the site that owns the page. The landing page, Trust Center
+and brand book use `og.png` next to their HTML. The starter uses `og-starter.png`.
+The Playground uses `static/og.png`. The flasher serves `og-api.png` and
+`og-preview.png` from `public/`. The docs use the four files in `assets/social/`.
+Check the absolute URLs in the exported HTML with JavaScript disabled.
+
 ## Quick start illustrations
 
 Hover over a step or tap its illustration to play it once. Use Tab to focus

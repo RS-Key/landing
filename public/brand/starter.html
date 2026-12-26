@@ -1,0 +1,116 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Copyright (C) 2026 RS-Key contributors -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI starter · RS-Key</title>
+  <meta name="description" content="Use the RS-Key web components in a working HTML form. The example runs offline and includes both themes.">
+  <meta property="og:site_name" content="RS-Key">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rskey.dev/brand/starter.html">
+  <meta property="og:title" content="UI starter · RS-Key">
+  <meta property="og:description" content="Use the RS-Key web components in a working HTML form. The example runs offline and includes both themes.">
+  <meta property="og:image" content="https://rskey.dev/brand/og-starter.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RS-Key UI starter with a form for naming a test key.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="UI starter · RS-Key">
+  <meta name="twitter:description" content="Use the RS-Key web components in a working HTML form. The example runs offline and includes both themes.">
+  <meta name="twitter:image" content="https://rskey.dev/brand/og-starter.png">
+  <meta name="twitter:image:alt" content="RS-Key UI starter with a form for naming a test key.">
+  <link rel="icon" type="image/svg+xml" href="../assets/rs-key.svg">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="ui.css">
+  <script>
+    const root = document.documentElement
+    const key = 'rskey-starter.theme'
+    root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    try {
+      const saved = localStorage.getItem(key)
+      if (saved === 'dark' || saved === 'light') root.dataset.theme = saved
+    } catch {
+      // The offline demo also works when storage is disabled.
+    }
+  </script>
+  <style>
+    header { border-bottom: 1px solid var(--line) }
+    header > div, main { width: min(660px, 100% - 40px); margin-inline: auto }
+    header > div { min-height: 84px; justify-content: space-between; padding-block: 8px; box-sizing: border-box }
+    strong { display: flex; align-items: center; gap: 4px; font-size: 26px; font-weight: 650; line-height: 1; letter-spacing: -.05em }
+    main { padding-block: clamp(40px, 8vw, 88px) }
+    form { display: grid; gap: var(--space-6); margin-top: var(--space-8) }
+    output { background: var(--paper); padding: 20px; border-block: 1px solid var(--line); overflow-wrap: anywhere }
+    output small { display: block; color: var(--muted); font: 13px/1.6 var(--mono) }
+    #name { display: block; font-size: 22px; font-weight: 550; letter-spacing: -.025em }
+    @media (max-width: 480px) {
+      strong { font-size: 23px }
+      strong img { width: 40px; height: 40px }
+      .rsk-options label { padding-inline: 8px }
+    }
+  </style>
+</head>
+<body class="rsk-page">
+  <header>
+    <div class="rsk-row">
+      <strong><img src="../assets/rs-key.svg" width="48" height="48" alt="">RS-Key</strong>
+      <fieldset class="rsk-options" aria-label="Theme">
+        <label><input type="radio" name="theme" value="light" checked>Light</label>
+        <label><input type="radio" name="theme" value="dark">Dark</label>
+      </fieldset>
+    </div>
+  </header>
+  <main>
+    <div class="rsk-label">
+      <svg class="rsk-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4a12 12 0 0 0-2 16M20 4a12 12 0 0 0-2 16"/></svg>
+      UI starter
+    </div>
+    <h1 class="rsk-title">Label a test key</h1>
+    <p class="rsk-text">Choose a name you can recognize later. This example only updates the preview on this page.</p>
+    <form>
+      <div class="rsk-row">
+        <label class="rsk-field">Key name
+          <input class="rsk-input" id="nickname" value="Desk key" maxlength="40" pattern=".*\S.*" required>
+        </label>
+        <label class="rsk-field">Interface
+          <select class="rsk-input" id="interface"><option>Button</option><option>Touchscreen</option></select>
+        </label>
+      </div>
+      <div class="rsk-row">
+        <button class="rsk-button rsk-primary" type="submit">Update preview</button>
+        <button class="rsk-button" type="reset">Reset</button>
+      </div>
+      <output for="nickname interface">
+        <small id="kind">Button</small>
+        <span id="name">Desk key</span>
+      </output>
+    </form>
+  </main>
+  <script>
+    for (const radio of document.querySelectorAll('[name="theme"]')) {
+      radio.checked = radio.value === root.dataset.theme
+      radio.addEventListener('change', () => {
+        root.dataset.theme = radio.value
+        try {
+          localStorage.setItem(key, radio.value)
+        } catch {
+          // Keep the choice for this page only.
+        }
+      })
+    }
+    const form = document.querySelector('form')
+    function preview() {
+      document.querySelector('#name').textContent = document.querySelector('#nickname').value.trim()
+      document.querySelector('#kind').textContent = document.querySelector('#interface').value
+    }
+    form.addEventListener('submit', event => {
+      event.preventDefault()
+      preview()
+    })
+    form.addEventListener('reset', () => requestAnimationFrame(preview))
+  </script>
+</body>
+</html>

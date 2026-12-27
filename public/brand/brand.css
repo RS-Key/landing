@@ -39,16 +39,6 @@
 .downloads { flex-wrap: wrap; gap: 0 22px; margin-top: 16px }
 .downloads a { min-height: 40px; font-size: 15px; font-weight: 520; gap: 7px }
 .downloads svg, .files svg, .copy svg { width: 17px; height: 17px }
-.lockups { display: grid; grid-template-columns: 1fr 1fr; border-radius: 10px; overflow: hidden; border: 1px solid var(--line) }
-.lockups div { background: var(--surface); color: var(--ink); display: grid; place-items: center; padding: 14% 0 }
-.lockups span {
-  display: flex;
-  align-items: center;
-  gap: .154em;
-  font: 650 clamp(25px, 3.2vw, 48px)/1 var(--sans);
-  letter-spacing: -.05em;
-}
-.lockups img { width: 1.846em; height: auto }
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 32px }
 .facts h3 { font-size: 19px }
 .facts p, .example-ui > p, .platform p { font-size: 15px }
@@ -167,7 +157,6 @@
   .construction { width: min(94%, 390px) }
   .chapter { grid-template-columns: 100%; gap: 28px }
   .summary h2 + p { margin-top: 14px; font-size: 16px }
-  .lockups span { font-size: clamp(24px, 6vw, 44px) }
   .facts { gap: 20px }
 }
 @media (max-width: 560px) {
@@ -177,9 +166,6 @@
   .actions { flex-direction: column; align-items: stretch }
   .actions .button { font-size: 15px; gap: 8px }
   .actions .button svg { display: block }
-  .lockups { grid-template-columns: 1fr }
-  .lockups div { padding: 24px 0 }
-  .lockups span { font-size: 36px }
   .facts { grid-template-columns: 1fr }
   .palette th:first-child { width: 36% }
   .palette i { width: 22px; height: 28px }

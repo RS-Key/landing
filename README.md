@@ -43,6 +43,26 @@ After editing any included files, regenerate
 python3 design/kit.py
 ```
 
+The [logo preview](https://rskey.dev/brand/#identity) and
+[product badges](https://rskey.dev/brand/#badges) serve static SVG and PNG
+files. The [artwork ZIP](public/brand/rs-key-artwork.zip) bundles them with
+the original mark, favicon and licenses. The same packaging command refreshes
+the board and USB examples from [the landing page](public/index.html).
+Run it after changing the callouts or the BOOT illustration.
+
+To redraw the artwork, run these commands from the repository root.
+The temporary tools unpack Geist (wawoff2), convert glyphs to paths (fontkit)
+and render the PNGs (resvg). The site and UI kit have no runtime dependency
+on these packages.
+
+```sh
+tools=$(mktemp -d)
+cp design/artwork.mjs "$tools/"
+npm install --prefix "$tools" --no-save --ignore-scripts fontkit@2.0.4 wawoff2@2.0.1 @resvg/resvg-js@2.6.2
+node "$tools/artwork.mjs"
+python3 design/kit.py
+```
+
 For the web examples, capture the same 1360 × 840 viewport in each theme.
 Use a test account in the Playground, **Local file** in the flasher and
 **Quick start** in the docs. The device and emulator examples reuse the

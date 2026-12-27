@@ -2,9 +2,12 @@
 // Copyright (C) 2026 RS-Key contributors
 
 (() => {
+  const preview = document.querySelector('.board-study .stage')
+  const overlay = typeof viewer === 'undefined' ? null : viewer
+  const base = document.currentScript.src
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   if (location.protocol === 'file:' || navigator.connection?.saveData ||
-      typeof viewer === 'undefined' || !window.IntersectionObserver || !window.ResizeObserver ||
+      (!preview && !overlay) || !window.IntersectionObserver || !window.ResizeObserver ||
       !window.DecompressionStream || !window.WebGL2RenderingContext) return
 
   // The relief texture stores the outermost surface on each side in millimetres.
@@ -260,14 +263,14 @@
   }
 
   async function load(name) {
-    const response = await fetch(`assets/${name}.mesh?v=4`, { priority: name === 'one' ? 'high' : 'low' })
+    const response = await fetch(new URL(`assets/${name}.mesh?v=4`, base), { priority: name === 'one' ? 'high' : 'low' })
     if (!response.ok) throw new Error('Model unavailable')
     return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   }
 
   async function texture(src) {
     const image = new Image()
-    image.src = src
+    image.src = new URL(src, base).href
     await image.decode()
     return image
   }
@@ -301,7 +304,7 @@
       return true
     }
 
-    const active = () => visible && !document.hidden && !viewer.open && !reduced.matches
+    const active = () => visible && !document.hidden && !overlay?.open && !reduced.matches
 
     function paint() {
       // The playground's rest pose uses different periods for sway, pitch and height.
@@ -502,7 +505,7 @@
     }
     reduced.addEventListener('change', update)
     document.addEventListener('visibilitychange', update)
-    new MutationObserver(update).observe(viewer, { attributes: true, attributeFilter: ['open'] })
+    if (overlay) new MutationObserver(update).observe(overlay, { attributes: true, attributeFilter: ['open'] })
     new ResizeObserver(() => {
       if (gpu && measure()) paint()
     }).observe(node)
@@ -587,7 +590,8 @@
     })
   }
 
-  stage(document.querySelector('.hero .stage'), 'one', ['assets/one-face.webp?v=2', 'assets/one-rear.webp?v=3'])
+  stage(preview || document.querySelector('.hero .stage'), 'one', ['assets/one-face.webp?v=2', 'assets/one-rear.webp?v=3'])
+  if (preview) return
   stage(document.querySelector('#token2 .stage'), 'token2', ['assets/token2-face.webp', 'assets/token2-rear.webp'])
   stage(document.querySelector('.display-views'), 'lcd', ['assets/lcd-rear.webp?v=2'])
 })()

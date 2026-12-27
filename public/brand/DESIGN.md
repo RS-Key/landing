@@ -41,20 +41,83 @@ theme variables before introducing another set of global names.
 
 For native surfaces, use the platform measurements below. CSS applies to the web UI.
 
-## Identity and language
+## [Logo](https://rskey.dev/brand/#identity)
 
-- Write **RS-Key**. Set the browser title to the page name followed by ` · RS-Key`.
-- Use the supplied [SVG](../assets/rs-key.svg) with its square viewBox and transparent margins.
-  The artwork has its own blue fill (`#0076FB`). Keep the original mark in both themes.
-  Use the supplied ICO at favicon sizes.
-- Pair a 48 px mark with the name in Geist 650, 26 px, line height 1, tracking −0.05 em.
-  The gap is 4 px. Compact headers use a 40 px mark with 23 px text.
-- Use sentence case. Label a task with its verb and object, such as **Create passkey**.
-  Describe the outcome of an irreversible action before asking for confirmation.
-  State the cause of an error when known and give the next action.
-- Keep the two arcs and a short blue mono label above major headings. Use simple
-  line icons on a 24-unit grid, a 1.8-unit stroke, round caps and joins. Render
-  icons at 20 px, outbound arrows at 14 px. Give icon-only buttons accessible names.
+Write **RS-Key**. Keep the three shapes upright, with both white arcs in the
+original blue mark (`#0076FB`) on light and dark screens. Keep the transparent
+margins of the [square SVG](../assets/rs-key.svg). Avoid stretching, rotation,
+shadows, outlines, new colors and gradients.
+
+The [artwork kit](https://rskey.dev/brand/rs-key-artwork.zip) contains SVGs
+with outlined lettering and high-resolution PNGs. Choose the horizontal logo
+for wide spaces, the stacked logo for narrow spaces and the mark for an avatar.
+`light` and `dark` refer to the background. The blue mark works on either.
+The black and white files have transparent arcs for one-color production.
+
+Keep a clear area around the whole logo at least one tenth as wide as the
+mark’s square canvas. A horizontal file 140 px wide contains a 48 px mark,
+so leave at least 5 px on each side. At 96 px wide the stacked file has
+a 72 px mark and needs at least 8 px.
+
+| Full file width | Mark | Horizontal | Stacked |
+| --- | --- | --- | --- |
+| Screen | 24 px | 112 px | 84 px |
+| Print | 6 mm | 28 mm | 21 mm |
+
+Use the supplied ICO in browser tabs. For PCB silkscreen, start at 4 mm
+with the one-color mark. Print and PCB minimums are recommendations. Test the
+actual material and enlarge until both arcs and all three gaps stay open.
+
+For a live header, pair a 48 px mark with the name in Geist 650, 26 px, line
+height 1, tracking −0.05 em. Leave 4 px between the mark and name. Compact
+headers use a 40 px mark with 23 px text.
+
+## [Product names](https://rskey.dev/brand/#naming)
+
+Use the full name on first mention and the short form in context. Keep the
+same mark across products. Use the page name followed by ` · RS-Key` for a
+browser title, as in **Web Flasher · RS-Key**. Keep commands such as `rsk-emu` literal.
+
+| First mention | Short label |
+| --- | --- |
+| RS-Key Firmware | Firmware |
+| RS-Key WebAuthn Playground | Playground |
+| RS-Key Web Flasher | Web Flasher |
+| RS-Key Emulator | Emulator |
+| RS-Key SDK for Python | Python SDK |
+| RS-Key SDK for TypeScript | TypeScript SDK |
+| RS-Key Docs | Docs |
+| RS-Key Blog | Blog |
+| RS-Key Trust Center | Trust Center |
+
+## [Product badges](https://rskey.dev/brand/#badges)
+
+Keep the manufacturer’s name and logo first. Set one badge apart from the
+manufacturer’s mark, beside the specifications or on the next line. A badge
+expresses a technical relationship only. Avoid suggesting endorsement,
+certification, a security review or an official partnership.
+
+- **Powered by RS-Key** for hardware shipped with RS-Key. For example, identify
+  Token2 as the manufacturer of Token2 Pico and specify its custom build.
+- **Compatible with RS-Key** for tested interoperability. Name the features and
+  versions tested. Keep third-party names and credits, such as PicoForge by LibreKeys.
+- **Based on RS-Key** for a fork under its own name. Describe its changes and
+  link to the upstream source.
+
+## [Writing](https://rskey.dev/brand/#voice)
+
+Use sentence case and address the reader directly.
+
+- Describe an outcome. “Turn an RP2350 board into a USB security key.”
+- Use the physical label and a visible result. “Hold BOOT while you plug in the
+  board. Release it and look for the RP2350 drive.”
+- Label a task with its verb and object. “Create passkey.”
+- Explain the consequence before confirmation. “Delete this passkey? You’ll
+  need another way to sign in to this account.”
+- Limit a security claim to the check performed. “Release signature verified.”
+  Link to evidence and limitations in the [Trust Center](https://rskey.dev/trust/).
+- State the known problem and a recovery step. “The key disconnected. Plug it
+  back in and try again.”
 
 ## Web foundations
 
@@ -104,14 +167,28 @@ the controls in task order.
 - Pair status colors (`--success`, `--warn`, `--danger`) with text and a symbol.
   Label warnings and errors explicitly so the message also works in grayscale.
   Announce asynchronous results and keep entered values available after a failure.
+
+## [Motion](https://rskey.dev/brand/#motion) and [illustration](https://rskey.dev/brand/#illustrations)
+
 - Mark the current section with `aria-current` and a 2 px line in `--action` at
-  the bottom of the header. Slide the line between labels in about 240 ms.
-  On narrow screens, underline the current label in the open menu.
-- Reveal the new theme from the theme control in 460 ms. Apply saved and
+  the bottom of the header. Slide the line between labels in 230 ms. On narrow
+  screens, underline the current label in the open menu.
+- Reveal the new theme from the header switch in 460 ms. Apply saved and
   system preferences immediately, including on the first paint.
-- Use 160 ms ease-out for hover transitions. Honor reduced motion, keep text
-  stationary and pause continuous motion offscreen. With reduced motion, use still
-  images and make state changes immediate.
+- Use 160 ms ease-out for hover feedback. Keep text still. Pause motion
+  offscreen. With reduced motion, show still images and apply changes immediately.
+- Play a 1.6 s physical sequence once on hover, focus or activation. Keep the
+  instructions readable at rest. In a signal diagram, start each stage 820 ms
+  after the previous one. On a 460-unit grid, leave 7 units between each end of
+  a horizontal arrow and the adjacent box.
+- Keep the two arcs and a short blue mono label above major headings. Use simple
+  line icons on a 24-unit grid, a 1.8-unit stroke, round caps and joins. Render
+  icons at 20 px, outbound arrows at 14 px. Give icon-only buttons accessible names.
+- Use a 600 × 450 grid for board callouts. Use a radius of 4.5 units for each
+  dot, a stroke of 1.2 units and one anchor per component. Hide callouts while turning.
+  Keep reflections out of textures so highlights move with the lighting.
+- Make link previews at 1200 × 630 px. Place the product name left and one
+  illustration right. Check readability at chat size.
 
 ## Platforms
 
@@ -163,7 +240,7 @@ below. Keep touch rectangles aligned with the drawn controls.
 
 ### [Desktop emulator](https://rskey.dev/brand/#emulator)
 
-Use the egui roles in `tools/emu/src/app/ui/style.rs`. The host window uses
+The `rsk-emu` project defines egui roles in `src/app/ui/style.rs`. Its window uses
 Geist at 24 pt for titles, 14 pt for body text and 13 pt for secondary text.
 Use Geist Mono at 13 pt for logs and identifiers. Default gaps are 8 pt
 with a 26 pt base interaction height and 10 × 5 pt button padding.

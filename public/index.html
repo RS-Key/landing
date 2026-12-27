@@ -22,14 +22,14 @@
   <meta name="twitter:description" content="Turn an RP2350 or RP2354 board into a USB security key for passkeys, one-time codes and Git signing. RS-Key is experimental open-source firmware.">
   <meta name="twitter:image" content="https://rskey.dev/og.png">
   <meta name="twitter:image:alt" content="RS-Key USB security key firmware and the Waveshare RP2350-One board.">
-  <script src="theme.js?v=3"></script>
+  <script src="theme.js?v=4"></script>
   <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="favicon.ico?v=2">
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/rs-key.svg?v=2">
   <link rel="stylesheet" href="brand/tokens.css">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
   <link rel="stylesheet" href="illustrations.css?v=3">
-  <script defer src="navigation.js"></script>
-  <script defer src="landing.js?v=4"></script>
+  <script defer src="navigation.js?v=2"></script>
+  <script defer src="landing.js?v=5"></script>
   <script defer src="motion.js?v=7"></script>
 </head>
 <body id="top">
@@ -287,6 +287,39 @@
       </article>
     </section>
 
+    <section id="display" class="wrap split showcase" aria-labelledby="display-title">
+      <div>
+        <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>Trusted display</div>
+        <h2 id="display-title">Check the site on your key</h2>
+        <p>The Waveshare <span class="part">RP2350-Touch-LCD-2.8</span> shows the domain and account on its <span class="part">2.8-inch</span> touchscreen. Hold to approve a sign-in or tap Deny.</p>
+        <p>You can enter your PIN and review saved passkeys directly on the device.</p>
+        <a class="text-link" href="https://demo.rskey.dev/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Try the touchscreen demo <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <p class="revision">This feature is experimental. Check your board revision before flashing. V1 (CST328) uses the <code>display</code> image. V2 (CST3530) needs a separate build.</p>
+        <div class="links">
+          <a class="text-link" href="https://docs.rskey.dev/guides/display.html#building-and-flashing" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Choose a build <svg aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="text-link" href="https://docs.rskey.dev/guides/display.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Display guide <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </div>
+      <figure class="display-demo">
+        <div class="display-views">
+          <img id="display-splash" src="assets/touch-lcd-splash-light.webp" data-dark="assets/touch-lcd-splash.webp" width="1200" height="1440" loading="lazy" alt="The RS-Key logo on the touchscreen at startup">
+          <img id="display-approve" src="assets/touch-lcd-approve-light.webp" data-dark="assets/touch-lcd-approve.webp" width="1200" height="1440" loading="lazy" alt="Touchscreen with a sign-in request for github.com, Deny and Hold to approve" hidden>
+          <img id="display-pin" src="assets/touch-lcd-pin-light.webp" data-dark="assets/touch-lcd-pin.webp" width="1200" height="1440" loading="lazy" alt="PIN entry keypad on the touchscreen" hidden>
+          <img id="display-service" src="assets/touch-lcd-service-light.webp" data-dark="assets/touch-lcd-service.webp" width="1200" height="1440" loading="lazy" alt="Two saved accounts for github.com in the Passkeys tab" hidden>
+          <img id="display-back" src="assets/touch-lcd-back.webp" width="1200" height="1440" loading="lazy" alt="Rear of the Waveshare RP2350-Touch-LCD-2.8 with the RP2350A chip, USB-C port and display cables" hidden>
+        </div>
+        <figcaption>
+          <fieldset class="modes" aria-label="RS-Key touchscreen views" hidden>
+            <button type="button" aria-controls="display-splash" data-panel="assets/display-splash-light.png" data-panel-dark="assets/display-splash.png" aria-pressed="true">Boot</button>
+            <button type="button" aria-controls="display-approve" data-panel="assets/display-approve-light.png" data-panel-dark="assets/display-approve.png" aria-pressed="false">Sign-in</button>
+            <button type="button" aria-controls="display-pin" data-panel="assets/display-pin-light.png" data-panel-dark="assets/display-pin.png" aria-pressed="false">PIN</button>
+            <button type="button" aria-controls="display-service" data-panel="assets/display-service-light.png" data-panel-dark="assets/display-service.png" aria-pressed="false">Passkeys</button>
+            <button type="button" aria-controls="display-back" aria-pressed="false">Back</button>
+          </fieldset>
+        </figcaption>
+      </figure>
+    </section>
+
     <section id="how" class="wrap split" aria-labelledby="setup-title">
       <div class="setup-intro">
         <div>
@@ -403,39 +436,6 @@
           <fieldset class="modes" aria-label="PicoForge screenshots" hidden>
             <button type="button" aria-controls="picoforge-overview" aria-pressed="true">Overview</button>
             <button type="button" aria-controls="picoforge-passkeys" aria-pressed="false">Passkeys</button>
-          </fieldset>
-        </figcaption>
-      </figure>
-    </section>
-
-    <section id="display" class="wrap split showcase" aria-labelledby="display-title">
-      <div>
-        <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>Trusted display</div>
-        <h2 id="display-title">Check the site on your key</h2>
-        <p>The Waveshare <span class="part">RP2350-Touch-LCD-2.8</span> shows the domain and account on its <span class="part">2.8-inch</span> touchscreen. Hold to approve a sign-in or tap Deny.</p>
-        <p>You can enter your PIN and review saved passkeys directly on the device.</p>
-        <a class="text-link" href="https://demo.rskey.dev/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Try the touchscreen demo <svg aria-hidden="true"><use href="#out"/></svg></a>
-        <p class="revision">This feature is experimental. Check your board revision before flashing. V1 (CST328) uses the <code>display</code> image. V2 (CST3530) needs a separate build.</p>
-        <div class="links">
-          <a class="text-link" href="https://docs.rskey.dev/guides/display.html#building-and-flashing" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Choose a build <svg aria-hidden="true"><use href="#out"/></svg></a>
-          <a class="text-link" href="https://docs.rskey.dev/guides/display.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Display guide <svg aria-hidden="true"><use href="#out"/></svg></a>
-        </div>
-      </div>
-      <figure class="display-demo">
-        <div class="display-views">
-          <img id="display-splash" src="assets/touch-lcd-splash-light.webp" data-dark="assets/touch-lcd-splash.webp" width="1200" height="1440" loading="lazy" alt="The RS-Key logo on the touchscreen at startup">
-          <img id="display-approve" src="assets/touch-lcd-approve-light.webp" data-dark="assets/touch-lcd-approve.webp" width="1200" height="1440" loading="lazy" alt="Touchscreen with a sign-in request for github.com, Deny and Hold to approve" hidden>
-          <img id="display-pin" src="assets/touch-lcd-pin-light.webp" data-dark="assets/touch-lcd-pin.webp" width="1200" height="1440" loading="lazy" alt="PIN entry keypad on the touchscreen" hidden>
-          <img id="display-service" src="assets/touch-lcd-service-light.webp" data-dark="assets/touch-lcd-service.webp" width="1200" height="1440" loading="lazy" alt="Two saved accounts for github.com in the Passkeys tab" hidden>
-          <img id="display-back" src="assets/touch-lcd-back.webp" width="1200" height="1440" loading="lazy" alt="Rear of the Waveshare RP2350-Touch-LCD-2.8 with the RP2350A chip, USB-C port and display cables" hidden>
-        </div>
-        <figcaption>
-          <fieldset class="modes" aria-label="RS-Key touchscreen views" hidden>
-            <button type="button" aria-controls="display-splash" data-panel="assets/display-splash-light.png" data-panel-dark="assets/display-splash.png" aria-pressed="true">Boot</button>
-            <button type="button" aria-controls="display-approve" data-panel="assets/display-approve-light.png" data-panel-dark="assets/display-approve.png" aria-pressed="false">Sign-in</button>
-            <button type="button" aria-controls="display-pin" data-panel="assets/display-pin-light.png" data-panel-dark="assets/display-pin.png" aria-pressed="false">PIN</button>
-            <button type="button" aria-controls="display-service" data-panel="assets/display-service-light.png" data-panel-dark="assets/display-service.png" aria-pressed="false">Passkeys</button>
-            <button type="button" aria-controls="display-back" aria-pressed="false">Back</button>
           </fieldset>
         </figcaption>
       </figure>

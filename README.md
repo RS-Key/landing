@@ -17,6 +17,8 @@ python3 -m http.server 4818 --bind 127.0.0.1 --directory public
 ```
 
 Visit [localhost:4818](http://127.0.0.1:4818/). No build step is required.
+Load `navigation.js` before `landing.js`. They share the sliding indicator for
+the current section and the preview controls.
 
 [GitHub Pages](.github/workflows/pages.yml) publishes only `public/`.
 The [Trust Center](public/trust/index.html) is available at [localhost:4818/trust/](http://127.0.0.1:4818/trust/).

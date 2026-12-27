@@ -93,6 +93,11 @@ the controls in task order.
   with a 1 px offset on fields. Check tab order and keyboard dismissal of overlays.
 - Pair status colors (`--success`, `--warn`, `--danger`) with text and a symbol.
   Announce asynchronous results and keep entered values available after a failure.
+- Mark the current section with `aria-current` and a 2 px line in `--action` at
+  the bottom of the header. Slide the line between labels in about 240 ms.
+  On narrow screens, underline the current label in the open menu.
+- Reveal the new theme from the theme control in 460 ms. Apply saved and
+  system preferences immediately, including on the first paint.
 - Use 160 ms ease-out for hover transitions. Honor reduced motion, keep text
   stationary and pause continuous motion offscreen. With reduced motion, use still
   images and make state changes immediate.

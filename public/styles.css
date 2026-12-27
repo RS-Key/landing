@@ -58,7 +58,17 @@ svg {
 }
 .wordmark:hover { color: var(--ink) }
 #navigation { gap: clamp(16px, 8vw - 80px, 40px) }
-#navigation a { min-height: 44px; gap: 4px }
+#navigation a { position: relative; min-height: 44px; gap: 4px }
+#navigation a[aria-current] { color: var(--action) }
+.nav-line {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -20px;
+  height: 2px;
+  background: var(--action);
+  transform-origin: left;
+  pointer-events: none;
+}
 #navigation svg, .text-link svg { width: 14px; height: 14px; stroke-width: 2 }
 .button {
   gap: 10px;
@@ -81,6 +91,19 @@ svg {
 .utilities, .theme-toggle { display: flex; align-items: center }
 .utilities { gap: 12px }
 .theme-toggle { justify-content: center; width: 40px; height: 40px; border-radius: 8px; color: var(--text) }
+/* The diagonal of the viewport is 141.42% of the reference radius for circle(). */
+::view-transition-old(root), ::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: reveal-theme 460ms cubic-bezier(.25, .65, .25, 1) both;
+}
+@keyframes reveal-theme {
+  from { clip-path: circle(0 at var(--theme-origin)) }
+  to { clip-path: circle(142% at var(--theme-origin)) }
+}
+
 .theme-toggle:hover { background: var(--control-hover); color: var(--ink) }
 [data-theme="light"] .sun, [data-theme="dark"] .moon { display: none }
 .menu { display: none }
@@ -500,6 +523,8 @@ footer .links a { white-space: nowrap }
   }
   .bar:has(.menu[aria-expanded="false"]:not([hidden])) #navigation { display: none }
   #navigation a { min-height: 48px }
+  .nav-line { display: none }
+  #navigation a[aria-current] { text-decoration: underline 2px; text-underline-offset: 7px }
 }
 @media (max-width: 800px) {
   .hero-layout { grid-template-columns: 1fr; max-width: 580px; padding-block: 48px 32px }

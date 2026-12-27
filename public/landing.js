@@ -15,8 +15,6 @@ for (const drawing of document.querySelectorAll('.drawing')) {
   flip.hidden = false
 }
 
-const motionAllowed = matchMedia('(prefers-reduced-motion: no-preference)')
-
 for (const illustration of document.querySelectorAll('.illustration')) {
   const step = illustration.closest('li')
   const play = () => {
@@ -66,20 +64,6 @@ async function decodeView(image) {
     }
     if (src === image.src) return true
   }
-}
-
-// Keep the indicator inside the selected button so it follows font and layout changes.
-function slideIndicator(indicator, button) {
-  if (indicator.parentElement === button) return
-  const from = indicator.getBoundingClientRect()
-  const to = button.getBoundingClientRect()
-  for (const animation of indicator.getAnimations()) animation.cancel()
-  button.append(indicator)
-  if (!motionAllowed.matches) return
-  indicator.animate([
-    { transform: `translateX(${from.left - to.left}px)`, width: `${from.width}px` },
-    { transform: 'none', width: `${to.width}px` },
-  ], { duration: 230, easing: 'cubic-bezier(.22, .75, .25, 1)' })
 }
 
 for (const modes of document.querySelectorAll('.modes')) {

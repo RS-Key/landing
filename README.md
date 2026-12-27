@@ -3,10 +3,10 @@
 
 # RS-Key landing page
 
-This repository hosts the static website for [RS-Key](https://github.com/TheMaxMur/RS-Key),
+This repository hosts the static website for [RS-Key](https://github.com/RS-Key/RS-Key),
 open-source firmware that turns an RP2350 or RP2354 board into a USB security key.
 
-[Documentation](https://docs.rskey.dev/) · [Web flasher](https://flash.rskey.dev/) · [Firmware releases](https://github.com/TheMaxMur/RS-Key/releases/latest)
+[Documentation](https://docs.rskey.dev/) · [Web flasher](https://flash.rskey.dev/) · [Firmware releases](https://github.com/RS-Key/RS-Key/releases/latest)
 
 ## Local preview
 
@@ -97,12 +97,12 @@ Hover, focus or tap a step for an explanation. Press Escape to dismiss it.
 Reduced motion keeps the diagrams static. Without JavaScript, the page shows
 all three scenarios.
 
-The security table and Trust Center link to [GitHub Releases](https://github.com/TheMaxMur/RS-Key/releases)
+The security table and Trust Center link to [GitHub Releases](https://github.com/RS-Key/RS-Key/releases)
 and the [verification guide](https://docs.rskey.dev/releases.html). Keep the
 firmware image, signed checksums, provenance and SBOMs together by directing
 readers to the release they use. For revision-specific evidence, match the
 source tag and CI run to that release. Review the
-[public advisories](https://github.com/TheMaxMur/RS-Key/security/advisories)
+[public advisories](https://github.com/RS-Key/RS-Key/security/advisories)
 and audit status separately.
 
 The path from source to release in **Security** and the **Trust Center**

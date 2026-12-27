@@ -3,7 +3,7 @@
 
 # RS-Key landing page
 
-This repository contains the static website. The [firmware](https://github.com/TheMaxMur/RS-Key),
+This repository contains the static website. The [firmware](https://github.com/RS-Key/RS-Key),
 [documentation](https://docs.rskey.dev/) and [web flasher](https://flash.rskey.dev/)
 are separate projects.
 

@@ -378,7 +378,7 @@ p + p { margin-top: 16px }
 /* Hold lazy images until the saved dark preference has replaced the light fallback. */
 :root[data-theme="dark"] img[data-dark]:not([data-light]) { display: none }
 
-.preview > a { display: block; cursor: zoom-in; border-radius: 10px }
+.preview a[data-caption] { display: block; cursor: zoom-in; border-radius: 10px }
 .preview img {
   display: block;
   width: 100%;
@@ -404,23 +404,6 @@ p + p { margin-top: 16px }
 
 #emulator .preview { container: emulator / inline-size; display: flex; flex-direction: column }
 #emulator figcaption { order: 1 }
-.example {
-  display: grid;
-  align-content: center;
-  /* Match the 8:5 screenshots while allowing wrapped examples to grow in WebKit. */
-  min-height: 62.5cqw;
-  padding: clamp(16px, 5cqw, 40px);
-  border: 1px solid var(--edge);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: 0 12px 30px -8px var(--shadow);
-}
-.example h3 { font-size: clamp(18px, 3.65cqw, 24px) }
-.example p { margin-top: clamp(10px, 2.5cqw, 18px); font-size: clamp(14px, 2.45cqw, 16px); line-height: 1.5 }
-.example pre { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere }
-.example pre code { font: 460 clamp(13px, 2.52cqw, 16px)/1.6 var(--mono) }
-.example b { color: var(--action); font-weight: 500 }
 @container emulator (max-width: 460px) {
   #emulator figcaption { order: -1; margin: 0 0 16px }
   .modes button { padding-inline: 8px }

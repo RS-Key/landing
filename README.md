@@ -71,9 +71,11 @@ remain readable without JavaScript.
 ## Firmware architecture and security evidence
 
 Select **Authentication**, **Secure Boot** or **Key storage** in **Inside RS-Key**
-to trace a request, a boot check or a write to flash. **Play flow** repeats the
-animation. Reduced motion keeps the diagrams static. Without JavaScript, the
-page shows all three explanations and diagrams.
+to trace a request, a boot check or a write to flash. Each diagram plays once
+when most of it comes into view. Hover over the diagram again or tap to replay.
+Hover, focus or tap a step for an explanation. Press Escape to dismiss it.
+Reduced motion keeps the diagrams static. Without JavaScript, the page shows
+all three scenarios.
 
 The security table and Trust Center link to [GitHub Releases](https://github.com/TheMaxMur/RS-Key/releases)
 and the [verification guide](https://docs.rskey.dev/releases.html). Keep the
@@ -89,8 +91,18 @@ Drag a board sideways to rotate it or vertically to tilt it. On a phone,
 swipe beside the board to scroll the page. Pinch with two fingers to zoom.
 Tap an edge to rock the board.
 Keyboard users can choose **Flip board** or **Back**. The touchscreen starts
-on **Boot**. Click a PicoForge or emulator screenshot to zoom in and use
-the arrow keys to browse. The LCD, screenshots and code follow the site theme.
+on **Boot**. Choose a PicoForge view in the sidebar or the selector below.
+The sidebar hit areas use row centers as percentages of the 3072 × 2022
+capture. Click outside the controls in either app screenshot to zoom in and
+use the arrow keys to browse. The viewer shows the original screenshots.
+
+The [emulator examples](public/examples.js) simulate a sign-in or registration.
+Use the pictured buttons or the controls below the preview. Hold to approve
+with a pointer, Enter or Space. Release early to cancel. The CLI shows sample
+results and copies individual commands. The SDK shows separate sign-in attempts
+in Python or TypeScript. No example starts a process or contacts a device.
+
+The LCD, screenshots and code follow the site theme.
 Nearby previews load the other views in the current theme before selection.
 With data saving enabled, hidden views load on demand.
 

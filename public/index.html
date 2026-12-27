@@ -26,10 +26,12 @@
   <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="favicon.ico?v=2">
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/rs-key.svg?v=2">
   <link rel="stylesheet" href="brand/tokens.css">
-  <link rel="stylesheet" href="styles.css?v=10">
-  <link rel="stylesheet" href="illustrations.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="illustrations.css?v=4">
+  <link rel="stylesheet" href="previews.css?v=1">
   <script defer src="navigation.js?v=2"></script>
-  <script defer src="landing.js?v=5"></script>
+  <script defer src="landing.js?v=6"></script>
+  <script defer src="examples.js?v=1"></script>
   <script defer src="motion.js?v=8"></script>
 </head>
 <body id="top">
@@ -39,6 +41,10 @@
     <symbol id="play" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="9.5"/><path d="M10 8l6 4-6 4Z"/>
     </symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.1 7"/></symbol>
+    <symbol id="yes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></symbol>
     <symbol id="github" viewBox="0 0 24 24">
       <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.16c-3.24.71-3.92-1.37-3.92-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.79 2.71 1.27 3.37.97.1-.76.4-1.27.74-1.56-2.58-.3-5.3-1.3-5.3-5.75 0-1.27.45-2.32 1.2-3.13-.12-.29-.52-1.47.11-3.08 0 0 .99-.31 3.2 1.19a11.2 11.2 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.61.24 2.79.12 3.08.75.81 1.2 1.86 1.2 3.13 0 4.46-2.72 5.45-5.31 5.74.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
     </symbol>
@@ -420,23 +426,33 @@
         <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>Desktop app</div>
         <h2 id="picoforge-title">Manage your key with PicoForge</h2>
         <p>Plug in your RS-Key to check the firmware version, storage and security settings. Open Passkeys to change your FIDO2 PIN or manage saved credentials.</p>
-        <p>PicoForge is a third-party app from LibreKeys. The screenshots show version 0.11.0 with a sample key.</p>
+        <p>Try the highlighted sidebar items on a sample key. This preview uses PicoForge 0.11.0 by LibreKeys. Its Security controls are disabled.</p>
         <div class="links">
           <a class="text-link" href="https://github.com/librekeys/picoforge/wiki/Installation" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Install PicoForge <svg aria-hidden="true"><use href="#out"/></svg></a>
           <a class="text-link" href="https://github.com/librekeys/picoforge" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">View on GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
         </div>
       </div>
       <figure class="preview">
-        <a data-caption="PicoForge · Overview" href="assets/picoforge-overview-light.webp" id="picoforge-overview">
-          <img src="assets/picoforge-overview-light.webp" data-dark="assets/picoforge-overview-dark.webp" width="3072" height="2022" loading="lazy" alt="PicoForge Device Overview with RS-Key firmware, storage, FIDO2 capabilities and security status">
-        </a>
-        <a data-caption="PicoForge · Passkeys" href="assets/picoforge-passkeys-light.webp" id="picoforge-passkeys" hidden>
-          <img src="assets/picoforge-passkeys-light.webp" data-dark="assets/picoforge-passkeys-dark.webp" width="3072" height="2022" loading="lazy" alt="PicoForge Passkeys with PIN management and an option to unlock stored credentials">
-        </a>
+        <div class="tour">
+          <a data-caption="PicoForge · Overview" href="assets/picoforge-overview-light.webp" id="picoforge-overview">
+            <img src="assets/picoforge-overview-light.webp" data-dark="assets/picoforge-overview-dark.webp" width="3072" height="2022" loading="lazy" alt="PicoForge Device Overview with RS-Key firmware, storage and security status">
+          </a>
+          <a data-caption="PicoForge · Passkeys" href="assets/picoforge-passkeys-light.webp" id="picoforge-passkeys" hidden>
+            <img src="assets/picoforge-passkeys-light.webp" data-dark="assets/picoforge-passkeys-dark.webp" width="3072" height="2022" loading="lazy" alt="PicoForge Passkeys with PIN management and an option to unlock stored credentials">
+          </a>
+          <a data-caption="PicoForge · Configuration" href="assets/picoforge-configuration-light.webp" id="picoforge-configuration" hidden>
+            <img src="assets/picoforge-configuration-light.webp" data-dark="assets/picoforge-configuration-dark.webp" width="3072" height="2022" loading="lazy" alt="PicoForge Configuration showing the sample key’s USB identity and enabled applications">
+          </a>
+          <a data-caption="PicoForge · Security" href="assets/picoforge-security-light.webp" id="picoforge-security" hidden>
+            <img src="assets/picoforge-security-light.webp" data-dark="assets/picoforge-security-dark.webp" width="3072" height="2022" loading="lazy" alt="PicoForge Security preview with Secure Boot and Secure Lock controls disabled">
+          </a>
+        </div>
         <figcaption>
           <fieldset class="modes" aria-label="PicoForge screenshots" hidden>
-            <button type="button" aria-controls="picoforge-overview" aria-pressed="true">Overview</button>
-            <button type="button" aria-controls="picoforge-passkeys" aria-pressed="false">Passkeys</button>
+            <button type="button" aria-controls="picoforge-overview" aria-pressed="true" data-row="10.7">Overview</button>
+            <button type="button" aria-controls="picoforge-passkeys" aria-pressed="false" data-row="17.6">Passkeys</button>
+            <button type="button" aria-controls="picoforge-configuration" aria-pressed="false" data-row="57.7">Configuration</button>
+            <button type="button" aria-controls="picoforge-security" aria-pressed="false" data-row="61.5">Security</button>
           </fieldset>
         </figcaption>
       </figure>
@@ -454,6 +470,30 @@
           <a class="text-link" href="https://demo.rskey.dev/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Open WebAuthn demo <svg aria-hidden="true"><use href="#out"/></svg></a>
         </div>
       </div>
+      <template id="sample-controls">
+        <div class="response" hidden>
+          <div class="device-result">
+            <svg aria-hidden="true"><use href="#yes"/></svg>
+            <strong></strong>
+            <span>localhost</span>
+          </div>
+          <div class="events">
+            <strong></strong>
+            <span>Request closed</span>
+            <b>Recent events</b>
+            <span class="decision"></span>
+            <span class="request"></span>
+            <span class="operation"></span>
+          </div>
+          <div class="connection">1 connected</div>
+        </div>
+        <div class="sample-bar">
+          <span role="status" aria-atomic="true"></span>
+          <button type="button" class="decline">Deny</button>
+          <button type="button" class="confirm"></button>
+          <button type="button" class="retry" hidden><svg aria-hidden="true"><use href="#again"/></svg>Try again</button>
+        </div>
+      </template>
       <figure class="preview">
         <figcaption>
           <fieldset class="modes" aria-label="Emulator views and code examples" hidden>
@@ -463,32 +503,63 @@
             <button type="button" aria-controls="sdk-preview" aria-pressed="false">SDK</button>
           </fieldset>
         </figcaption>
-        <a data-caption="Emulator · Touchscreen" href="assets/emulator-screen-light.webp" id="screen-preview">
-          <img src="assets/emulator-screen-light.webp" data-dark="assets/emulator-screen-dark.webp" width="2880" height="1800" loading="lazy" alt="Emulator with a touchscreen sign-in prompt for localhost and recent events">
-        </a>
-        <a data-caption="Emulator · Button" href="assets/emulator-button-light.webp" id="button-preview" hidden>
-          <img src="assets/emulator-button-light.webp" data-dark="assets/emulator-button-dark.webp" width="2880" height="1800" loading="lazy" alt="Emulator waiting for a button press to register a passkey, with Press BOOT and Deny controls">
-        </a>
+        <div class="sample" id="screen-preview">
+          <div class="sample-window">
+            <a data-caption="Emulator · Touchscreen" href="assets/emulator-screen-light.webp">
+              <img src="assets/emulator-screen-light.webp" data-dark="assets/emulator-screen-dark.webp" width="2880" height="1800" loading="lazy" alt="Emulator with a touchscreen sign-in prompt for localhost and recent events">
+            </a>
+          </div>
+        </div>
+        <div class="sample" id="button-preview" hidden>
+          <div class="sample-window">
+            <a data-caption="Emulator · Button" href="assets/emulator-button-light.webp">
+              <img src="assets/emulator-button-light.webp" data-dark="assets/emulator-button-dark.webp" width="2880" height="1800" loading="lazy" alt="Emulator waiting for a button press to register a passkey, with Press BOOT and Deny controls">
+            </a>
+          </div>
+        </div>
         <div class="example" id="cli-preview" hidden>
-          <h3>Confirm a browser request</h3>
-          <p>Start a temporary key with local USB/IP.</p>
-          <pre><code>rsk-emu <b>start</b> --name alice
-rsk-emu <b>status</b> alice</code></pre>
-          <p>Click Register on the <a href="https://docs.rskey.dev/emulator/first-key.html#start-the-sample-site" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">test site</a> and check the prompt.</p>
-          <pre><code>rsk-emu <b>prompt</b> alice</code></pre>
-          <p>Confirm the request if you recognize it.</p>
-          <pre><code>rsk-emu <b>touch</b> alice</code></pre>
-          <p>Run <code>rsk-emu stop alice</code> when you finish testing.</p>
+          <div class="example-bar">
+            <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></svg>Sample session</span>
+            <button type="button" class="rerun" hidden><svg aria-hidden="true"><use href="#again"/></svg>Replay</button>
+          </div>
+          <div class="run">
+            <h3>Register with a virtual key</h3>
+            <p>Start a button key with local USB/IP. On the <a href="https://docs.rskey.dev/emulator/first-key.html#start-the-sample-site" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">test site</a>, select Register and choose the USB key. Check the request before you confirm it.</p>
+            <ol class="terminal" aria-label="Example commands and results">
+              <li><code>rsk-emu <b>start</b> --name alice</code><samp>Started a temporary key</samp></li>
+              <li><code>rsk-emu <b>status</b> alice</code><samp>Connected over USB/IP</samp></li>
+              <li><code>rsk-emu <b>prompt</b> alice</code><samp>Registration awaiting touch</samp></li>
+              <li><code>rsk-emu <b>touch</b> alice</code><samp>Registration approved</samp></li>
+              <li><code>rsk-emu <b>stop</b> alice</code><samp>Key stopped</samp></li>
+            </ol>
+          </div>
         </div>
         <div class="example" id="sdk-preview" hidden>
-          <h3>Deny a sign-in, then approve the retry</h3>
-          <p>Use a button key with the Native backend in an isolated test. Trigger a new sign-in for each call.</p>
-          <p>Python · <a href="https://docs.rskey.dev/emulator/sdk/pytest.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">pytest guide</a></p>
-          <pre><code>rskey.presence().<b>deny</b>()
-rskey.presence().<b>touch</b>()</code></pre>
-          <p>TypeScript · <a href="https://docs.rskey.dev/emulator/sdk/playwright.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Playwright test</a></p>
-          <pre><code>await key.presence().<b>deny</b>()
-await key.presence().<b>touch</b>()</code></pre>
+          <div class="example-bar">
+            <fieldset class="modes" aria-label="SDK language" hidden>
+              <button type="button" aria-controls="example-python" aria-pressed="true">Python</button>
+              <button type="button" aria-controls="example-typescript" aria-pressed="false">TypeScript</button>
+            </fieldset>
+            <button type="button" class="rerun" hidden><svg aria-hidden="true"><use href="#again"/></svg>Replay</button>
+          </div>
+          <div class="run">
+            <h3>Deny a sign-in, then approve the retry</h3>
+            <p>Use a button key with the Native backend. Start a new sign-in before each call in your test.</p>
+            <div class="snippet" id="example-python">
+              <ol aria-label="Python example">
+                <li><code>rskey.presence().<b>deny</b>()</code><samp class="denied"><svg aria-hidden="true"><use href="#no"/></svg>Denied</samp></li>
+                <li><code>rskey.presence().<b>touch</b>()</code><samp class="approved"><svg aria-hidden="true"><use href="#yes"/></svg>Approved</samp></li>
+              </ol>
+              <a class="text-link" href="https://docs.rskey.dev/emulator/sdk/pytest.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Python · pytest guide <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+            <div class="snippet" id="example-typescript">
+              <ol aria-label="TypeScript example">
+                <li><code>await key.presence().<b>deny</b>()</code><samp class="denied"><svg aria-hidden="true"><use href="#no"/></svg>Denied</samp></li>
+                <li><code>await key.presence().<b>touch</b>()</code><samp class="approved"><svg aria-hidden="true"><use href="#yes"/></svg>Approved</samp></li>
+              </ol>
+              <a class="text-link" href="https://docs.rskey.dev/emulator/sdk/playwright.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">TypeScript · Playwright test <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+          </div>
         </div>
       </figure>
     </section>
@@ -527,50 +598,50 @@ await key.presence().<b>touch</b>()</code></pre>
           <p>The Secure side controls USB. Non-secure code assembles the packets into a request and passes it through a TrustZone gateway. In this example, the FIDO applet waits for your touch, then sends a signed response back to the browser.</p>
           <div class="links">
             <a class="text-link" href="https://docs.rskey.dev/architecture.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Architecture <svg aria-hidden="true"><use href="#out"/></svg></a>
-            <button type="button" class="replay" hidden>
-              <svg aria-hidden="true"><use href="#play"/></svg>Play flow
-            </button>
           </div>
         </div>
-        <svg class="circuit" viewBox="0 0 460 310" role="img" aria-label="USB controller, then HID framing, then FIDO request, then Sign on touch">
-          <use href="#chip-frame"/>
-          <text x="411" y="42" text-anchor="end" class="part-number">TrustZone</text>
-          <text class="zone" x="129" y="92">Secure</text>
-          <text class="zone" x="331" y="92">Non-secure</text>
-          <path class="boundary" d="M230 68v210"/>
-          <g class="station" style="--step: 0">
-            <rect x="50" y="110" width="158" height="68" rx="10"/>
-            <use href="#part-usb" x="117" y="119" width="24" height="24"/>
-            <text x="129" y="165">USB controller</text>
-          </g>
-          <g style="--step: 0">
-            <path class="wire" d="M208 144h44m-8-8 8 8-8 8"/>
-            <path class="signal" pathLength="1" d="M208 144h44"/>
-          </g>
-          <g class="station" style="--step: 1">
-            <rect x="252" y="110" width="158" height="68" rx="10"/>
-            <use href="#part-packets" x="319" y="119" width="24" height="24"/>
-            <text x="331" y="165">HID framing</text>
-          </g>
-          <g style="--step: 1">
-            <path class="wire" d="M331 178v28m-8-8 8 8 8-8"/>
-            <path class="signal" pathLength="1" d="M331 178v28"/>
-          </g>
-          <g class="station" style="--step: 2">
-            <rect x="252" y="206" width="158" height="68" rx="10"/>
-            <use href="#part-file" x="319" y="215" width="24" height="24"/>
-            <text x="331" y="261">FIDO request</text>
-          </g>
-          <g style="--step: 2">
-            <path class="wire" d="M252 240h-44m8-8-8 8 8 8"/>
-            <path class="signal" pathLength="1" d="M252 240h-44"/>
-          </g>
-          <g class="station" style="--step: 3">
-            <rect x="50" y="206" width="158" height="68" rx="10"/>
-            <use href="#part-key" x="117" y="215" width="24" height="24"/>
-            <text x="129" y="261">Sign on touch</text>
-          </g>
-        </svg>
+        <div class="diagram">
+          <svg class="circuit" viewBox="0 0 460 310" role="img" aria-label="USB controller, then HID framing, then FIDO request, then Sign on touch">
+            <use href="#chip-frame"/>
+            <text x="411" y="42" text-anchor="end" class="part-number">TrustZone</text>
+            <text class="zone" x="129" y="92">Secure</text>
+            <text class="zone" x="331" y="92">Non-secure</text>
+            <path class="boundary" d="M230 68v210"/>
+            <g class="station" data-hint="The USB controller receives packets from the browser through the operating system." style="--step: 0">
+              <rect x="50" y="110" width="158" height="68" rx="10"/>
+              <use href="#part-usb" x="117" y="119" width="24" height="24"/>
+              <text x="129" y="165">USB controller</text>
+            </g>
+            <g style="--step: 0">
+              <path class="wire" d="M208 144h44m-8-8 8 8-8 8"/>
+              <path class="signal" pathLength="1" d="M208 144h44"/>
+            </g>
+            <g class="station" data-hint="HID framing joins USB packets into a single message." style="--step: 1">
+              <rect x="252" y="110" width="158" height="68" rx="10"/>
+              <use href="#part-packets" x="319" y="119" width="24" height="24"/>
+              <text x="331" y="165">HID framing</text>
+            </g>
+            <g style="--step: 1">
+              <path class="wire" d="M331 178v28m-8-8 8 8 8-8"/>
+              <path class="signal" pathLength="1" d="M331 178v28"/>
+            </g>
+            <g class="station" data-hint="The FIDO applet receives the request through the TrustZone gateway." style="--step: 2">
+              <rect x="252" y="206" width="158" height="68" rx="10"/>
+              <use href="#part-file" x="319" y="215" width="24" height="24"/>
+              <text x="331" y="261">FIDO request</text>
+            </g>
+            <g style="--step: 2">
+              <path class="wire" d="M252 240h-44m8-8-8 8 8 8"/>
+              <path class="signal" pathLength="1" d="M252 240h-44"/>
+            </g>
+            <g class="station" data-hint="After you confirm, the key signs the request and returns the signature." style="--step: 3">
+              <rect x="50" y="206" width="158" height="68" rx="10"/>
+              <use href="#part-key" x="117" y="215" width="24" height="24"/>
+              <text x="129" y="261">Sign on touch</text>
+            </g>
+          </svg>
+          <div class="explanation" hidden></div>
+        </div>
       </div>
       <div class="scenario" id="secure-boot">
         <div class="story">
@@ -578,50 +649,50 @@ await key.presence().<b>touch</b>()</code></pre>
           <p>You choose the signing key. With Secure Boot enforced, the chip checks the signer’s key fingerprint and verifies the firmware signature before it starts RS-Key. If either check fails, the image cannot run. Enabling Secure Boot is irreversible.</p>
           <div class="links">
             <a class="text-link" href="https://docs.rskey.dev/production.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Production setup <svg aria-hidden="true"><use href="#out"/></svg></a>
-            <button type="button" class="replay" hidden>
-              <svg aria-hidden="true"><use href="#play"/></svg>Play flow
-            </button>
           </div>
         </div>
-        <svg class="circuit" viewBox="0 0 460 310" role="img" aria-label="Signed image, then Read image, then Check signature, then Start firmware">
-          <use href="#chip-frame"/>
-          <text x="411" y="42" text-anchor="end" class="part-number">Secure Boot</text>
-          <text class="zone" x="129" y="92">Firmware</text>
-          <text class="zone" x="331" y="92">Boot ROM</text>
-          <path class="boundary" d="M230 68v210"/>
-          <g class="station" style="--step: 0">
-            <rect x="50" y="110" width="158" height="68" rx="10"/>
-            <use href="#part-file" x="117" y="119" width="24" height="24"/>
-            <text x="129" y="165">Signed image</text>
-          </g>
-          <g style="--step: 0">
-            <path class="wire" d="M208 144h44m-8-8 8 8-8 8"/>
-            <path class="signal" pathLength="1" d="M208 144h44"/>
-          </g>
-          <g class="station" style="--step: 1">
-            <rect x="252" y="110" width="158" height="68" rx="10"/>
-            <use href="#part-chip" x="319" y="119" width="24" height="24"/>
-            <text x="331" y="165">Read image</text>
-          </g>
-          <g style="--step: 1">
-            <path class="wire" d="M331 178v28m-8-8 8 8 8-8"/>
-            <path class="signal" pathLength="1" d="M331 178v28"/>
-          </g>
-          <g class="station" style="--step: 2">
-            <rect x="252" y="206" width="158" height="68" rx="10"/>
-            <use href="#part-check" x="319" y="215" width="24" height="24"/>
-            <text x="331" y="261">Check signature</text>
-          </g>
-          <g style="--step: 2">
-            <path class="wire" d="M252 240h-44m8-8-8 8 8 8"/>
-            <path class="signal" pathLength="1" d="M252 240h-44"/>
-          </g>
-          <g class="station" style="--step: 3">
-            <rect x="50" y="206" width="158" height="68" rx="10"/>
-            <use href="#part-power" x="117" y="215" width="24" height="24"/>
-            <text x="129" y="261">Start firmware</text>
-          </g>
-        </svg>
+        <div class="diagram">
+          <svg class="circuit" viewBox="0 0 460 310" role="img" aria-label="Signed image, then Read image, then Check signature, then Start firmware">
+            <use href="#chip-frame"/>
+            <text x="411" y="42" text-anchor="end" class="part-number">Secure Boot</text>
+            <text class="zone" x="129" y="92">Firmware</text>
+            <text class="zone" x="331" y="92">Boot ROM</text>
+            <path class="boundary" d="M230 68v210"/>
+            <g class="station" data-hint="The firmware image carries a signature from its publisher." style="--step: 0">
+              <rect x="50" y="110" width="158" height="68" rx="10"/>
+              <use href="#part-file" x="117" y="119" width="24" height="24"/>
+              <text x="129" y="165">Signed image</text>
+            </g>
+            <g style="--step: 0">
+              <path class="wire" d="M208 144h44m-8-8 8 8-8 8"/>
+              <path class="signal" pathLength="1" d="M208 144h44"/>
+            </g>
+            <g class="station" data-hint="At power-up, code built into the chip reads the image from flash." style="--step: 1">
+              <rect x="252" y="110" width="158" height="68" rx="10"/>
+              <use href="#part-chip" x="319" y="119" width="24" height="24"/>
+              <text x="331" y="165">Read image</text>
+            </g>
+            <g style="--step: 1">
+              <path class="wire" d="M331 178v28m-8-8 8 8 8-8"/>
+              <path class="signal" pathLength="1" d="M331 178v28"/>
+            </g>
+            <g class="station" data-hint="The chip checks the signer’s fingerprint and verifies the signature." style="--step: 2">
+              <rect x="252" y="206" width="158" height="68" rx="10"/>
+              <use href="#part-check" x="319" y="215" width="24" height="24"/>
+              <text x="331" y="261">Check signature</text>
+            </g>
+            <g style="--step: 2">
+              <path class="wire" d="M252 240h-44m8-8-8 8 8 8"/>
+              <path class="signal" pathLength="1" d="M252 240h-44"/>
+            </g>
+            <g class="station" data-hint="The chip starts RS-Key only after both checks pass." style="--step: 3">
+              <rect x="50" y="206" width="158" height="68" rx="10"/>
+              <use href="#part-power" x="117" y="215" width="24" height="24"/>
+              <text x="129" y="261">Start firmware</text>
+            </g>
+          </svg>
+          <div class="explanation" hidden></div>
+        </div>
       </div>
       <div class="scenario" id="key-storage">
         <div class="story">
@@ -629,50 +700,50 @@ await key.presence().<b>touch</b>()</code></pre>
           <p>During setup you can provision a master key in one-time programmable (OTP) memory. RS-Key uses it to protect secrets stored in flash. Once setup is complete, someone with a copy of the flash still needs the key to read sealed records.</p>
           <div class="links">
             <a class="text-link" href="https://docs.rskey.dev/threat-model.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Threat model <svg aria-hidden="true"><use href="#out"/></svg></a>
-            <button type="button" class="replay" hidden>
-              <svg aria-hidden="true"><use href="#play"/></svg>Play flow
-            </button>
           </div>
         </div>
-        <svg class="circuit" viewBox="0 0 460 310" role="img" aria-label="OTP master key, then Seal record, then Sealed record, then Write to flash">
-          <use href="#chip-frame"/>
-          <text x="411" y="42" text-anchor="end" class="part-number">Storage</text>
-          <text class="zone" x="129" y="92">On the chip</text>
-          <text class="zone" x="331" y="92">Flash storage</text>
-          <path class="boundary" d="M230 68v210"/>
-          <g class="station" style="--step: 0">
-            <rect x="50" y="110" width="158" height="68" rx="10"/>
-            <use href="#part-key" x="117" y="119" width="24" height="24"/>
-            <text x="129" y="165">OTP master key</text>
-          </g>
-          <g style="--step: 0">
-            <path class="wire" d="M129 178v28m-8-8 8 8 8-8"/>
-            <path class="signal" pathLength="1" d="M129 178v28"/>
-          </g>
-          <g class="station" style="--step: 1">
-            <rect x="50" y="206" width="158" height="68" rx="10"/>
-            <use href="#part-lock" x="117" y="215" width="24" height="24"/>
-            <text x="129" y="261">Seal record</text>
-          </g>
-          <g style="--step: 1">
-            <path class="wire" d="M208 240h44m-8-8 8 8-8 8"/>
-            <path class="signal" pathLength="1" d="M208 240h44"/>
-          </g>
-          <g class="station" style="--step: 2">
-            <rect x="252" y="206" width="158" height="68" rx="10"/>
-            <use href="#part-file" x="319" y="215" width="24" height="24"/>
-            <text x="331" y="261">Sealed record</text>
-          </g>
-          <g style="--step: 2">
-            <path class="wire" d="M331 206v-28m-8 8 8-8 8 8"/>
-            <path class="signal" pathLength="1" d="M331 206v-28"/>
-          </g>
-          <g class="station" style="--step: 3">
-            <rect x="252" y="110" width="158" height="68" rx="10"/>
-            <use href="#part-flash" x="319" y="119" width="24" height="24"/>
-            <text x="331" y="165">Write to flash</text>
-          </g>
-        </svg>
+        <div class="diagram">
+          <svg class="circuit" viewBox="0 0 460 310" role="img" aria-label="OTP master key, then Seal record, then Sealed record, then Write to flash">
+            <use href="#chip-frame"/>
+            <text x="411" y="42" text-anchor="end" class="part-number">Storage</text>
+            <text class="zone" x="129" y="92">On the chip</text>
+            <text class="zone" x="331" y="92">Flash storage</text>
+            <path class="boundary" d="M230 68v210"/>
+            <g class="station" data-hint="The master key lives in one-time programmable memory on the chip." style="--step: 0">
+              <rect x="50" y="110" width="158" height="68" rx="10"/>
+              <use href="#part-key" x="117" y="119" width="24" height="24"/>
+              <text x="129" y="165">OTP master key</text>
+            </g>
+            <g style="--step: 0">
+              <path class="wire" d="M129 178v28m-8-8 8 8 8-8"/>
+              <path class="signal" pathLength="1" d="M129 178v28"/>
+            </g>
+            <g class="station" data-hint="RS-Key encrypts the record and adds a tag to detect changes." style="--step: 1">
+              <rect x="50" y="206" width="158" height="68" rx="10"/>
+              <use href="#part-lock" x="117" y="215" width="24" height="24"/>
+              <text x="129" y="261">Seal record</text>
+            </g>
+            <g style="--step: 1">
+              <path class="wire" d="M208 240h44m-8-8 8 8-8 8"/>
+              <path class="signal" pathLength="1" d="M208 240h44"/>
+            </g>
+            <g class="station" data-hint="The protected record can now be stored outside the secure processor." style="--step: 2">
+              <rect x="252" y="206" width="158" height="68" rx="10"/>
+              <use href="#part-file" x="319" y="215" width="24" height="24"/>
+              <text x="331" y="261">Sealed record</text>
+            </g>
+            <g style="--step: 2">
+              <path class="wire" d="M331 206v-28m-8 8 8-8 8 8"/>
+              <path class="signal" pathLength="1" d="M331 206v-28"/>
+            </g>
+            <g class="station" data-hint="Flash keeps the sealed record. The master key stays on the chip." style="--step: 3">
+              <rect x="252" y="110" width="158" height="68" rx="10"/>
+              <use href="#part-flash" x="319" y="119" width="24" height="24"/>
+              <text x="331" y="165">Write to flash</text>
+            </g>
+          </svg>
+          <div class="explanation" hidden></div>
+        </div>
       </div>
     </section>
 

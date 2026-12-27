@@ -81,6 +81,18 @@ for (const modes of document.querySelectorAll('.modes')) {
       if (target.hidden && image && !image.closest('.interactive')) {
         if (!await decodeView(image) || requested !== button) return
       }
+      if (target.hidden && image && motionAllowed.matches && modes.closest('.preview')) {
+        const previous = document.getElementById(indicator.parentElement.getAttribute('aria-controls'))
+        const outgoing = previous.querySelector('img')
+        if (outgoing) {
+          const layer = outgoing.cloneNode()
+          layer.alt = ''
+          layer.className = 'outgoing'
+          image.after(layer)
+          const fade = layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-out' })
+          fade.onfinish = fade.oncancel = () => layer.remove()
+        }
+      }
       slideIndicator(indicator, button)
       for (const option of buttons) {
         const active = option === button
@@ -96,23 +108,88 @@ for (const modes of document.querySelectorAll('.modes')) {
 
 const inside = document.getElementById('inside')
 for (const panel of inside.querySelectorAll('.scenario')) {
-  const replay = panel.querySelector('.replay')
   const diagram = panel.querySelector('.circuit')
-  const reset = () => {
-    diagram.classList.remove('tracing')
-    replay.hidden = !motionAllowed.matches
-  }
+  const note = panel.querySelector('.explanation')
+  const stations = diagram.querySelectorAll('.station')
+  let pending = true
+  let visible = !window.IntersectionObserver
+  let inView = visible
+  let delay
+
   function trace() {
-    if (!motionAllowed.matches) return
-    // Finished steps drop out of getAnimations(). Restart the whole sequence together.
+    if (panel.hidden || !motionAllowed.matches || document.hidden) return
+    if (diagram.getAnimations({ subtree: true }).length) return
+    clearTimeout(delay)
+    pending = false
     diagram.classList.remove('tracing')
     diagram.getBoundingClientRect()
     diagram.classList.add('tracing')
   }
-  reset()
-  motionAllowed.addEventListener('change', reset)
-  replay.addEventListener('click', trace)
-  inside.querySelector(`[aria-controls="${panel.id}"]`).addEventListener('viewchange', trace)
+
+  function update() {
+    clearTimeout(delay)
+    if (!inView || !motionAllowed.matches || panel.hidden || document.hidden) {
+      diagram.classList.remove('tracing')
+      note.hidden = true
+    } else if (pending && visible) {
+      delay = setTimeout(trace, 260)
+    }
+  }
+
+  if (window.IntersectionObserver) {
+    // Watch the chip itself. On a phone the scenario text can fill the viewport first.
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting
+      visible = entry.intersectionRatio >= 0.65
+      update()
+    }, { threshold: [0, 0.65] })
+    observer.observe(diagram)
+  }
+  motionAllowed.addEventListener('change', update)
+  document.addEventListener('visibilitychange', update)
+  inside.querySelector('.modes').addEventListener('viewchange', () => {
+    pending = !panel.hidden
+    if (visible) trace()
+    update()
+  })
+  diagram.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse' && visible && !pending) trace()
+  })
+  diagram.addEventListener('click', trace)
+
+  diagram.setAttribute('role', 'group')
+  for (const station of stations) {
+    station.setAttribute('role', 'button')
+    station.setAttribute('tabindex', '0')
+    station.setAttribute('aria-description', station.dataset.hint)
+    const show = () => {
+      note.textContent = station.dataset.hint
+      note.hidden = false
+    }
+    const hide = () => { note.hidden = true }
+    station.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') show()
+    })
+    station.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse') hide()
+    })
+    station.addEventListener('click', show)
+    station.addEventListener('focus', show)
+    station.addEventListener('blur', hide)
+    station.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault()
+        show()
+        trace()
+      }
+    })
+  }
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') note.hidden = true
+  })
+  document.addEventListener('pointerdown', event => {
+    if (!diagram.contains(event.target) || !event.target.closest('.station')) note.hidden = true
+  })
 }
 
 const viewer = document.querySelector('.viewer')

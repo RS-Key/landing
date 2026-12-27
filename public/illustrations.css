@@ -131,26 +131,15 @@
 .scenario { display: contents }
 .story { grid-row: 4 }
 .story h3 { font-size: 20px }
-.replay {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  color: var(--action);
-  margin-top: 20px;
-  font-weight: 520;
-}
-.replay svg { width: 16px; height: 16px }
-.replay:hover { color: var(--hover) }
-.circuit {
+.diagram {
   grid-column: 2;
   grid-row: 1 / 6;
   width: 100%;
-  height: auto;
   max-width: 600px;
   justify-self: center;
-  color: var(--blue);
-  stroke-width: 2;
+  position: relative;
 }
+.circuit { width: 100%; height: auto; color: var(--blue); stroke-width: 2 }
 .circuit text { fill: var(--ink); stroke: none; font-weight: 520 }
 #chip-frame text, .circuit .part-number { stroke: none; font: 500 17px var(--mono); fill: var(--text) }
 #chip-frame .leads { stroke: var(--edge-hover); stroke-width: 12; stroke-dasharray: 9 14; stroke-linecap: butt }
@@ -160,26 +149,57 @@
 .circuit .zone, .station text { text-anchor: middle; font-size: 17px }
 .circuit .zone { fill: var(--muted); font: 500 16px var(--mono) }
 .station rect { stroke: var(--edge); fill: var(--surface); stroke-width: 1.4 }
+.station[role] { cursor: help }
+.station[role]:is(:hover, :focus-visible) rect { stroke: var(--blue); fill: var(--control-hover) }
+.explanation {
+  position: absolute;
+  top: 100%;
+  inset-inline: 3%;
+  width: fit-content;
+  max-width: 94%;
+  margin: auto;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px var(--shadow);
+  pointer-events: none;
+  text-wrap: pretty;
+}
+.circuit .wire { stroke: color-mix(in srgb, var(--blue) 48%, var(--edge-hover)) }
+@media (max-width: 1120px) {
+  #inside:has(.modes:not([hidden])) { padding-bottom: 100px }
+}
+@media (max-width: 450px) {
+  .explanation { font-size: 13px }
+}
+.signal { opacity: 0; stroke: var(--action); stroke-width: 6; stroke-dasharray: .18 1.2 }
 @media (prefers-reduced-motion: no-preference) {
   .tracing .station rect { animation: highlight 960ms calc(820ms * var(--step)) }
-  .tracing .signal { animation: transmit 520ms calc(540ms + 820ms * var(--step)) }
+  .tracing .signal { animation: transmit 520ms linear calc(540ms + 820ms * var(--step)) }
   #authentication .tracing .signal {
     animation-name: transmit, transmit;
     animation-direction: normal, reverse;
     animation-delay: calc(540ms + 820ms * var(--step)), calc(4200ms - 500ms * var(--step));
   }
+  #authentication .tracing .station:first-of-type rect {
+    animation-delay: 0ms, 4600ms;
+    animation-name: highlight, highlight;
+  }
 }
 @keyframes highlight {
-  30%, 70% { stroke: var(--blue); fill: var(--selection); stroke-width: 2 }
+  30%, 70% { stroke: var(--blue); fill: var(--selection); stroke-width: 2.5 }
 }
-.signal { opacity: 0; stroke: var(--action); stroke-width: 6; stroke-dasharray: .14 1.2 }
 @keyframes transmit {
-  from { stroke-dashoffset: .14 }
+  from { stroke-dashoffset: .18 }
   20%, 80% { opacity: 1 }
   to { stroke-dashoffset: -1 }
 }
+
 #inside:has(.modes[hidden]) { display: block }
-#inside .modes[hidden] ~ .scenario :is(.story, .circuit) { grid-row: auto }
+#inside .modes[hidden] ~ .scenario :is(.story, .diagram) { grid-row: auto }
 #inside .modes[hidden] ~ .scenario {
   display: grid;
   grid-template-columns: 40% 54%;
@@ -193,7 +213,7 @@
   #inside { grid-template-rows: none; gap: 0 }
   #inside :is(.inside-heading, .modes, .story) { grid-row: auto }
   #inside .modes[hidden] ~ .scenario { grid-template-columns: 1fr; gap: 16px }
-  .circuit { grid-column: 1; grid-row: auto; margin-top: 20px; width: calc(100% + 24px) }
+  .diagram { grid-column: 1; grid-row: auto; margin-top: 20px; width: calc(100% + 24px) }
   .story p { font-size: 16px }
 }
 @media (max-width: 370px), (min-width: 801px) and (max-width: 900px) {

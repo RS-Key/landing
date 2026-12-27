@@ -227,14 +227,19 @@
         </article>
         <article class="example-ui" id="fields">
           <h3>Form fields <a class="permalink" href="#fields"><span class="sr-only">Link to Form fields</span><svg aria-hidden="true"><use href="#link"/></svg></a></h3>
-          <p>Place the label above the control so it stays visible after typing.</p>
+          <p>Place the label above the field. Wrap a native select in <code>rsk-select</code> to add the chevron and style the menu.</p>
           <div class="sample">
             <div class="rsk-row">
               <label class="rsk-field">Key name
                 <input class="rsk-input" value="Desk key" maxlength="40">
               </label>
               <label class="rsk-field">Interface
-                <select class="rsk-input"><option>Button</option><option>Touchscreen</option></select>
+                <span class="rsk-select">
+                  <select class="rsk-input">
+                    <option>Button</option>
+                    <option>Touchscreen</option>
+                  </select>
+                </span>
               </label>
             </div>
           </div>
@@ -255,15 +260,15 @@
           <div class="sample">
             <p class="rsk-message rsk-success">
               <svg class="rsk-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
-              File downloaded.
+              <span><strong>Success</strong>File downloaded.</span>
             </p>
             <p class="rsk-message rsk-warning">
               <svg class="rsk-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 21h20ZM12 10v4m0 3v.2"/></svg>
-              Check the board revision before flashing.
+              <span><strong>Warning</strong>Check the board revision before flashing.</span>
             </p>
             <p class="rsk-message rsk-error">
               <svg class="rsk-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg>
-              USB connection lost. Reconnect the board.
+              <span><strong>Error</strong>USB connection lost. Reconnect the board.</span>
             </p>
           </div>
         </article>
@@ -395,7 +400,7 @@
       <div class="summary">
         <div class="eyebrow"><svg aria-hidden="true"><use href="#arcs"/></svg>07 / Resources</div>
         <h2 id="resources-title">UI kit <a class="permalink" href="#resources"><span class="sr-only">Link to UI kit</span><svg aria-hidden="true"><use href="#link"/></svg></a></h2>
-        <p>Open <code>brand/starter.html</code> from the ZIP. Keep the <code>assets</code> and <code>brand</code> folders together so the fonts and logo load offline.</p>
+        <p>Unzip the kit and edit <code>index.html</code>. Open <code>brand/starter.html</code> to compare the form with its source. Keep the <code>assets</code> and <code>brand</code> folders together so the fonts and logo load offline.</p>
         <p>Share <a href="DESIGN.md">DESIGN.md</a> with a developer or coding assistant for the rules behind the examples.</p>
         <div class="downloads"><a href="rs-key-ui.zip" download><svg aria-hidden="true"><use href="#download"/></svg>Download UI kit</a></div>
       </div>
@@ -404,7 +409,7 @@
           <div><a href="DESIGN.md"><code>DESIGN.md</code></a><span>Design rules for all six interfaces</span><a href="DESIGN.md" download><span class="sr-only">Download DESIGN.md</span><svg aria-hidden="true"><use href="#download"/></svg></a></div>
           <div><a href="tokens.css"><code>tokens.css</code></a><span>Colors, fonts, spacing and radii</span><a href="tokens.css" download><span class="sr-only">Download tokens.css</span><svg aria-hidden="true"><use href="#download"/></svg></a></div>
           <div><a href="ui.css"><code>ui.css</code></a><span>Reusable web components</span><a href="ui.css" download><span class="sr-only">Download ui.css</span><svg aria-hidden="true"><use href="#download"/></svg></a></div>
-          <div><a href="starter.html"><code>starter.html</code></a><span>Working HTML example</span><a href="starter.html" download><span class="sr-only">Download starter.html</span><svg aria-hidden="true"><use href="#download"/></svg></a></div>
+          <div><a href="starter.html"><code>starter.html</code></a><span>Live form and source code</span><a href="starter.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab"><span class="sr-only">Open starter</span><svg aria-hidden="true"><use href="#out"/></svg></a></div>
         </div>
         <p class="caption">Code and artwork are licensed under <a href="https://github.com/RS-Key/landing/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">AGPL-3.0</a>. <a href="../assets/fonts/geist-LICENSE.txt">Geist</a> and <a href="../assets/fonts/geist-mono-LICENSE.txt">Geist Mono</a> ship under the SIL Open Font License.</p>
       </div>

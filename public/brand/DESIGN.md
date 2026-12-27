@@ -9,9 +9,13 @@ shows the [components](https://rskey.dev/brand/#components) and
 
 ## Start a web interface
 
-Extract the [UI kit](https://rskey.dev/brand/rs-key-ui.zip) and open
-`brand/starter.html`. It runs offline. Keep `brand/` alongside `assets/` for the
-relative font URLs. From a page at the root of your project, load the files in order.
+Extract the [UI kit](https://rskey.dev/brand/rs-key-ui.zip) and open `index.html`.
+Edit its form and submit handler, save the file and reload. The example runs
+offline. Open `brand/starter.html` for the preview and copyable snippets.
+
+To add the form to another page, keep `brand/` alongside `assets/` for the
+relative font URLs. Load the styles in order from the project root.
+Paste the HTML in the body and put the JavaScript in a script after the form.
 
 ```html
 <link rel="stylesheet" href="brand/tokens.css">
@@ -69,6 +73,9 @@ color. In dark mode, blue controls take dark text. The mark keeps its original h
 | Primary foreground | `--on-action` | #FFFFFF | #171818 |
 | Dividers | `--line` | #DCE4ED | #343535 |
 | Control borders | `--edge` | #CDD7E3 | #444745 |
+| Success | `--success` | #13734C | #88D8AA |
+| Warning | `--warn` | #946000 | #EFB962 |
+| Error | `--danger` | #C51636 | #FF9790 |
 
 Use Geist for text and Geist Mono for technical values. Set web body text at
 16 px with 1.5–1.65 line height. Tool titles use weight 580, 1.12 line height
@@ -91,7 +98,11 @@ the controls in task order.
   Use real disabled controls with a visible explanation of the prerequisite.
 - Show a 3 px focus outline with a 4 px offset on actions. Use a 2 px outline
   with a 1 px offset on fields. Check tab order and keyboard dismissal of overlays.
+- Wrap a single `select.rsk-input` in `span.rsk-select`. Keep the native
+  keyboard controls. Where the browser supports custom option styling,
+  mark the selected row with a check and a tinted background.
 - Pair status colors (`--success`, `--warn`, `--danger`) with text and a symbol.
+  Label warnings and errors explicitly so the message also works in grayscale.
   Announce asynchronous results and keep entered values available after a failure.
 - Mark the current section with `aria-current` and a 2 px line in `--action` at
   the bottom of the header. Slide the line between labels in about 240 ms.

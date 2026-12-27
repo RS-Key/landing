@@ -36,8 +36,10 @@
   --line: #dce4ed;
   --paper: #f8fbff;
   --success: #13734c;
-  --warn: #905100;
-  --danger: #b3322a;
+  --warn: #946000;
+  --warn-surface: #fff7dd;
+  --warn-border: #e8c76c;
+  --danger: #c51636;
   --brand: #0079fa;
   --sans: Geist, Arial, sans-serif;
   --mono: "Geist Mono", ui-monospace, monospace;
@@ -79,5 +81,7 @@
   --shadow: #0006;
   --success: #88d8aa;
   --warn: #efb962;
+  --warn-surface: #302c21;
+  --warn-border: #655536;
   --danger: #ff9790;
 }

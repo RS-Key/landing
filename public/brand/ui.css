@@ -10,6 +10,20 @@
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }
+.rsk-theme {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.rsk-theme:hover { background: var(--control-hover); color: var(--ink) }
+.rsk-theme[hidden], [data-theme="light"] .rsk-theme .sun, [data-theme="dark"] .rsk-theme .moon { display: none }
 .rsk-title {
   color: var(--ink);
   font: 580 clamp(34px, 4vw, 44px)/1.12 var(--sans);
@@ -66,6 +80,7 @@
   border-color: var(--line);
   cursor: default;
 }
+.rsk-form { display: grid; gap: var(--space-5) }
 .rsk-field {
   display: grid;
   gap: var(--space-2);
@@ -86,8 +101,83 @@
   color: var(--ink);
   font: 15px/1.5 var(--sans);
 }
-.rsk-input:hover { border-color: var(--edge-hover) }
+.rsk-input:enabled:hover { border-color: var(--edge-hover) }
+.rsk-input:disabled { color: var(--muted); background: var(--paper); border-color: var(--line); opacity: 1 }
 .rsk-input[aria-invalid="true"] { border-color: var(--danger) }
+.rsk-select { position: relative }
+.rsk-select select {
+  appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.rsk-select select:disabled { cursor: default }
+.rsk-select::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  top: 50%;
+  right: 16px;
+  width: 7px;
+  height: 7px;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-70%) rotate(45deg);
+}
+.rsk-select:has(:open)::after { transform: translateY(-30%) rotate(225deg) }
+.rsk-select select:enabled:open { border-color: var(--action) }
+
+/* Keep the system menu where the browser cannot style the picker. */
+@supports (appearance: base-select) {
+  .rsk-select select, .rsk-select select::picker(select) { appearance: base-select }
+  .rsk-select select::picker-icon, .rsk-select select option::checkmark { display: none }
+  .rsk-select select::picker(select) {
+    box-sizing: border-box;
+    width: anchor-size(width);
+    max-height: min(45dvh, 300px);
+    margin-block: 6px;
+    padding: 5px;
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+    color: var(--ink);
+    background: var(--control);
+    box-shadow: 0 8px 26px var(--shadow);
+    overscroll-behavior: contain;
+  }
+  .rsk-select select option {
+    position: relative;
+    min-height: 40px;
+    padding: 8px 36px 8px 10px;
+    border-radius: 6px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  .rsk-select select option:hover, .rsk-select select option:focus { background: var(--control-hover) }
+  .rsk-select select option:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px }
+  .rsk-select select option:checked {
+    color: var(--action);
+    background: color-mix(in srgb, var(--action) 8%, var(--control));
+    font-weight: 550;
+  }
+  .rsk-select select option:checked::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 7px);
+    right: 15px;
+    width: 5px;
+    height: 10px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  @media (pointer: coarse) {
+    .rsk-select select option { min-height: 44px }
+  }
+}
+@media (max-width: 800px) {
+  .rsk-input { font-size: 16px }
+}
 .rsk-options {
   min-width: 0;
   margin: 0;
@@ -113,7 +203,7 @@
 .rsk-options input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
 .rsk-options label:hover { color: var(--action) }
 .rsk-options label:has(:checked) { background: var(--control); border-color: var(--edge); color: var(--action) }
-.rsk-button:focus-visible, .rsk-link:focus-visible, .rsk-options label:has(:focus-visible) {
+.rsk-theme:focus-visible, .rsk-button:focus-visible, .rsk-link:focus-visible, .rsk-options label:has(:focus-visible) {
   outline: 3px solid var(--blue);
   outline-offset: 4px;
 }
@@ -121,15 +211,22 @@
 .rsk-message {
   display: flex;
   align-items: flex-start;
-  gap: var(--space-2);
+  gap: var(--space-3);
   margin: 0;
-  font: 500 15px/1.5 var(--sans);
-  color: var(--text);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid color-mix(in srgb, currentColor 28%, var(--surface));
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, currentColor 7%, var(--surface));
+  font: 15px/1.5 var(--sans);
+  color: var(--status, var(--text));
 }
+.rsk-message[hidden] { display: none }
 .rsk-message .rsk-icon { margin-top: 1px }
-.rsk-success { color: var(--success) }
-.rsk-warning { color: var(--warn) }
-.rsk-error { color: var(--danger) }
+.rsk-message span { color: var(--ink); overflow-wrap: anywhere }
+.rsk-message strong { display: block; font-weight: 620; color: var(--status, var(--text)) }
+.rsk-success { --status: var(--success) }
+.rsk-error { --status: var(--danger) }
+.rsk-warning { --status: var(--warn); background: var(--warn-surface); border-color: var(--warn-border) }
 @media (prefers-reduced-motion: reduce) {
   .rsk-button { transition: none }
   .rsk-button:active:not(:disabled) { transform: none }

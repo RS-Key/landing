@@ -6,12 +6,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UI starter · RS-Key</title>
-  <meta name="description" content="Use the RS-Key web components in a working HTML form. The example runs offline and includes both themes.">
+  <meta name="description" content="Try a working form, copy its HTML and JavaScript, or download the RS-Key UI kit to start an offline project.">
   <meta property="og:site_name" content="RS-Key">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rskey.dev/brand/starter.html">
   <meta property="og:title" content="UI starter · RS-Key">
-  <meta property="og:description" content="Use the RS-Key web components in a working HTML form. The example runs offline and includes both themes.">
+  <meta property="og:description" content="Try a working form, copy its HTML and JavaScript, or download the RS-Key UI kit to start an offline project.">
   <meta property="og:image" content="https://rskey.dev/brand/og-starter.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -19,38 +19,63 @@
   <meta property="og:image:alt" content="RS-Key UI starter with a form for naming a test key.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="UI starter · RS-Key">
-  <meta name="twitter:description" content="Use the RS-Key web components in a working HTML form. The example runs offline and includes both themes.">
+  <meta name="twitter:description" content="Try a working form, copy its HTML and JavaScript, or download the RS-Key UI kit to start an offline project.">
   <meta name="twitter:image" content="https://rskey.dev/brand/og-starter.png">
   <meta name="twitter:image:alt" content="RS-Key UI starter with a form for naming a test key.">
   <link rel="icon" type="image/svg+xml" href="../assets/rs-key.svg">
+  <script src="../theme.js"></script>
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="ui.css">
-  <script>
-    const root = document.documentElement
-    const key = 'rskey-starter.theme'
-    root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-    try {
-      const saved = localStorage.getItem(key)
-      if (saved === 'dark' || saved === 'light') root.dataset.theme = saved
-    } catch {
-      // The offline demo also works when storage is disabled.
-    }
-  </script>
   <style>
     header { border-bottom: 1px solid var(--line) }
-    header > div, main { width: min(660px, 100% - 40px); margin-inline: auto }
-    header > div { min-height: 84px; justify-content: space-between; padding-block: 8px; box-sizing: border-box }
-    strong { display: flex; align-items: center; gap: 4px; font-size: 26px; font-weight: 650; line-height: 1; letter-spacing: -.05em }
-    main { padding-block: clamp(40px, 8vw, 88px) }
-    form { display: grid; gap: var(--space-6); margin-top: var(--space-8) }
-    output { background: var(--paper); padding: 20px; border-block: 1px solid var(--line); overflow-wrap: anywhere }
-    output small { display: block; color: var(--muted); font: 13px/1.6 var(--mono) }
-    #name { display: block; font-size: 22px; font-weight: 550; letter-spacing: -.025em }
-    @media (max-width: 480px) {
-      strong { font-size: 23px }
-      strong img { width: 40px; height: 40px }
-      .rsk-options label { padding-inline: 8px }
+    header > div, main { width: min(1120px, 100% - 40px); margin-inline: auto }
+    header > div { min-height: 84px; justify-content: space-between }
+    header .home { display: flex; align-items: center; gap: 4px; font-size: 26px; font-weight: 650; line-height: 1; letter-spacing: -.05em; color: inherit; text-decoration: none }
+    #copy { padding: 0; border: 0; background: none; font: 520 14px var(--sans); color: var(--text); cursor: pointer }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px }
+    .intro { padding-block: clamp(32px, 5vw, 64px) clamp(28px, 3vw, 40px); border-bottom: 1px solid var(--line) }
+    .intro > .rsk-row { justify-content: space-between; gap: 20px }
+    .intro p { margin: 0; max-width: 62ch; font-size: 17px }
+    .intro h1 span, #copy:hover { color: var(--action) }
+    .workspace { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 88px); padding-block: 36px 48px }
+    h2 { font-size: 22px; font-weight: 550; letter-spacing: -.035em; margin: 0 }
+    .preview p.rsk-text { margin: 8px 0 24px; font-size: 15px }
+    .source { min-width: 0 }
+    .source p { margin: 12px 0 0; font-size: 14px }
+    .code-panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg) }
+    .toolbar { justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--line) }
+    .toolbar .rsk-options { border: 0; padding: 0 }
+    #copy { display: inline-flex; align-items: center; gap: 7px; min-height: 38px }
+    #copy svg { width: 16px; height: 16px }
+    pre {
+      margin: 0;
+      padding: 16px 20px;
+      font: 13px/22px var(--mono);
+      max-height: 280px;
+      overflow: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      scrollbar-color: var(--edge-hover) transparent;
     }
+    pre:focus-visible { outline-offset: -3px }
+    pre span { color: var(--action) }
+    pre .value { color: var(--success) }
+    .use { border-top: 1px solid var(--line); padding-block: 32px 48px }
+    .use ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding: 0; margin: 20px 0; list-style: none; counter-reset: step }
+    .use li { display: flex; align-items: baseline; gap: 12px; color: var(--text); counter-increment: step }
+    .use li::before { content: counter(step, decimal-leading-zero); font: 14px var(--mono); color: var(--action) }
+    code { color: var(--ink); font: .9em var(--mono); overflow-wrap: anywhere }
+    @media (max-width: 800px) {
+      header > div { min-height: 70px }
+      header .home { font-size: 23px }
+      header img { width: 40px; height: 40px }
+      .workspace, .use ol { grid-template-columns: 1fr }
+      .use ol { gap: 16px }
+      .toolbar { padding: 8px }
+      .rsk-options label { padding-inline: 8px }
+      pre { padding-inline: 14px; font-size: 12px }
+    }
+    #book { font: 500 15px var(--sans) }
     /* The diagonal of the viewport is 141.42% of the reference radius for circle(). */
     ::view-transition-old(root), ::view-transition-new(root) {
       animation: none;
@@ -68,68 +93,180 @@
 <body class="rsk-page">
   <header>
     <div class="rsk-row">
-      <strong><img src="../assets/rs-key.svg" width="48" height="48" alt="">RS-Key</strong>
-      <fieldset class="rsk-options" aria-label="Theme">
-        <label><input type="radio" name="theme" value="light" checked>Light</label>
-        <label><input type="radio" name="theme" value="dark">Dark</label>
-      </fieldset>
+      <a class="home" href="https://rskey.dev/" aria-label="RS-Key home"><img src="../assets/rs-key.svg" width="48" height="48" alt="">RS-Key</a>
+      <div class="rsk-row">
+        <a class="rsk-link" href="./" id="book">Brand book</a>
+        <button type="button" class="theme-toggle rsk-theme" hidden aria-label="Change theme">
+          <svg class="rsk-icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14a9 9 0 0 1-10.8-11 9.2 9.2 0 1 0 10.8 11Z"/></svg>
+          <svg class="rsk-icon sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41m0-14.14-1.41 1.41M6.34 17.66l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
   <main>
-    <div class="rsk-label">
-      <svg class="rsk-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4a12 12 0 0 0-2 16M20 4a12 12 0 0 0-2 16"/></svg>
-      UI starter
+    <div class="intro">
+      <div class="rsk-label">
+        <svg class="rsk-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4a12 12 0 0 0-2 16M20 4a12 12 0 0 0-2 16"/></svg>
+        RS-Key design system
+      </div>
+      <h1 class="rsk-title">UI <span>starter</span></h1>
+      <div class="rsk-row">
+        <p class="rsk-text">Try the form and copy its code, or download a working page with RS-Key styles, fonts and icons. Open it directly in your browser.</p>
+        <a class="rsk-button" id="download" href="rs-key-ui.zip" download>
+          <svg class="rsk-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+          Download UI kit
+        </a>
+      </div>
     </div>
-    <h1 class="rsk-title">Label a test key</h1>
-    <p class="rsk-text">Choose a name you can recognize later. This example only updates the preview on this page.</p>
-    <form>
-      <div class="rsk-row">
-        <label class="rsk-field">Key name
-          <input class="rsk-input" id="nickname" value="Desk key" maxlength="40" pattern=".*\S.*" required>
-        </label>
-        <label class="rsk-field">Interface
-          <select class="rsk-input" id="interface"><option>Button</option><option>Touchscreen</option></select>
-        </label>
-      </div>
-      <div class="rsk-row">
-        <button class="rsk-button rsk-primary" type="submit">Update preview</button>
-        <button class="rsk-button" type="reset">Reset</button>
-      </div>
-      <output for="nickname interface">
-        <small id="kind">Button</small>
-        <span id="name">Desk key</span>
-      </output>
-    </form>
+
+    <div class="workspace">
+      <section class="preview" aria-labelledby="example-title">
+        <h2 id="example-title">Label a test key</h2>
+        <p class="rsk-text">Choose a name and interface to preview a label. Leave the name blank to try the error state.</p>
+        <form id="profile" class="rsk-form" novalidate>
+          <label class="rsk-field">Key name
+            <input class="rsk-input" name="nickname"
+              value="Desk key" maxlength="40" required>
+          </label>
+          <label class="rsk-field">Interface
+            <span class="rsk-select">
+              <select class="rsk-input" name="kind">
+                <option>Button</option>
+                <option>Touchscreen</option>
+              </select>
+            </span>
+          </label>
+          <div class="rsk-row">
+            <button type="submit" class="rsk-button rsk-primary">
+              Preview label
+            </button>
+            <button type="reset" class="rsk-button">Reset</button>
+          </div>
+          <output class="rsk-message rsk-success" hidden>
+            <svg class="rsk-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+            <span></span>
+          </output>
+          <p class="rsk-message rsk-error" id="error" role="alert" hidden>
+            <svg class="rsk-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg>
+            <span>Enter a name for your key.</span>
+          </p>
+        </form>
+        <script id="behavior">
+          const form = document.querySelector('#profile')
+          const nameField = form.elements.nickname
+          const error = form.querySelector('#error')
+          const output = form.querySelector('output')
+
+          function clearFeedback() {
+            error.hidden = true
+            output.hidden = true
+            nameField.removeAttribute('aria-invalid')
+            nameField.removeAttribute('aria-describedby')
+          }
+
+          form.addEventListener('input', clearFeedback)
+          form.addEventListener('reset', clearFeedback)
+          form.addEventListener('submit', event => {
+            event.preventDefault()
+            clearFeedback()
+            const label = nameField.value.trim()
+            if (!label) {
+              error.hidden = false
+              nameField.setAttribute('aria-invalid', 'true')
+              nameField.setAttribute('aria-describedby', error.id)
+              nameField.focus()
+              return
+            }
+            const kind = form.elements.kind.value
+            output.hidden = false
+            output.querySelector('span').textContent = `${label} · ${kind}`
+          })
+        </script>
+      </section>
+      <section class="source" aria-label="Example source">
+        <div class="code-panel">
+          <div class="rsk-row toolbar">
+            <fieldset class="rsk-options" aria-label="Source language">
+              <label><input type="radio" name="source" value="html" checked>HTML</label>
+              <label><input type="radio" name="source" value="js">JavaScript</label>
+            </fieldset>
+            <button type="button" id="copy">
+              <svg class="rsk-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>
+              <span role="status">Copy</span>
+            </button>
+          </div>
+          <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: The scrollable source pane needs keyboard access. -->
+          <pre tabindex="0"></pre>
+        </div>
+        <p class="rsk-text">Load <a class="rsk-link" href="tokens.css">tokens.css</a> before <a class="rsk-link" href="ui.css">ui.css</a>. Place the script after the form.</p>
+      </section>
+    </div>
+    <section class="use">
+      <h2>Use the starter</h2>
+      <ol>
+        <li><span>Unzip the kit and open <code>index.html</code> in a browser. It works offline.</span></li>
+        <li><span>Edit the fields and submit handler in <code>index.html</code>. Reload to see your changes.</span></li>
+        <li><span>Keep <code>brand/</code> and <code>assets/</code> together. See <a class="rsk-link" href="DESIGN.md">DESIGN.md</a> for colors and spacing.</span></li>
+      </ol>
+    </section>
   </main>
   <script>
-    for (const radio of document.querySelectorAll('[name="theme"]')) {
-      radio.checked = radio.value === root.dataset.theme
-      radio.addEventListener('change', () => {
-        const change = () => { root.dataset.theme = radio.value }
-        if (document.startViewTransition && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-          const box = radio.parentElement.getBoundingClientRect()
-          root.style.setProperty('--theme-origin', `${box.left + box.width / 2}px ${box.top + box.height / 2}px`)
-          document.startViewTransition(change)
+    if (location.protocol === 'file:') {
+      document.querySelector('#book').href = 'https://rskey.dev/brand/'
+      document.querySelector('#download').remove()
+    }
+    const source = {
+      html: document.querySelector('#profile').outerHTML
+        .replace(/^ {8}/gm, '')
+        .replace(/ (novalidate|required|hidden)=""/g, ' $1')
+        .replace(' value=', '\n      value='),
+      js: document.querySelector('#behavior').textContent.replace(/^ {10}/gm, '').trim()
+    }
+    const code = document.querySelector('pre')
+    const copy = document.querySelector('#copy')
+    const caption = copy.querySelector('span')
+    const languages = document.querySelector('.toolbar fieldset')
+
+    function showSource() {
+      const language = languages.querySelector(':checked').value
+      const pattern = language === 'html'
+        ? /("[^"]*"|<\/?[\w-]+|\/?>)/g
+        : /('[^']*'|\b(?:const|function|if|return|true|false)\b)/g
+      code.replaceChildren()
+      for (const [index, part] of source[language].split(pattern).entries()) {
+        if (index % 2 === 0) {
+          code.append(part)
         } else {
-          change()
+          const token = document.createElement('span')
+          if (part.startsWith('"') || part.startsWith("'")) token.className = 'value'
+          token.textContent = part
+          code.append(token)
         }
-        try {
-          localStorage.setItem(key, radio.value)
-        } catch {
-          // Keep the choice for this page only.
-        }
-      })
+      }
+      code.scrollTop = 0
+      caption.textContent = 'Copy'
     }
-    const form = document.querySelector('form')
-    function preview() {
-      document.querySelector('#name').textContent = document.querySelector('#nickname').value.trim()
-      document.querySelector('#kind').textContent = document.querySelector('#interface').value
-    }
-    form.addEventListener('submit', event => {
-      event.preventDefault()
-      preview()
+
+    languages.addEventListener('change', showSource)
+    showSource()
+    let timer
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent)
+        caption.textContent = 'Copied'
+        clearTimeout(timer)
+        timer = setTimeout(() => { caption.textContent = 'Copy' }, 1800)
+      } catch {
+        const range = document.createRange()
+        range.selectNodeContents(code)
+        const selection = window.getSelection()
+        selection.removeAllRanges()
+        selection.addRange(range)
+        caption.textContent = 'Selected'
+      }
     })
-    form.addEventListener('reset', () => requestAnimationFrame(preview))
   </script>
 </body>
 </html>

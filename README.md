@@ -34,7 +34,9 @@ Link to [rskey.dev/brand/](https://rskey.dev/brand/) or a specific example such 
 Load [tokens.css](public/brand/tokens.css) before the site stylesheet. This file
 supplies the site and the downloadable kit with the same fonts and colors.
 The [starter](public/brand/starter.html) pairs these tokens with
-[ui.css](public/brand/ui.css). After editing any included files, regenerate
+[ui.css](public/brand/ui.css). The ZIP includes a standalone `index.html`
+built from the same form and submit handler as the live preview.
+After editing any included files, regenerate
 [the offline kit](public/brand/rs-key-ui.zip) from the repository root.
 
 ```sh

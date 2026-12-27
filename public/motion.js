@@ -505,7 +505,7 @@
       if (drag?.id !== event.pointerId) return
       const x = event.clientX - drag.x, y = event.clientY - drag.y
       if (!drag.active) {
-        if (Math.abs(x) < 6 && (event.pointerType !== 'mouse' || Math.abs(y) < 6)) return
+        if (Math.max(Math.abs(x), Math.abs(y)) < 6) return
         press.release(true)
         drag.active = true
         drag.angle = yaw
@@ -532,7 +532,7 @@
       if (drag.active) {
         if (event.type !== 'pointerup' || event.timeStamp - drag.time > 80) drag.speed = 0
         const coast = Math.max(-1.1, Math.min(1.1, drag.speed * 100))
-        if (Math.cos(yaw + coast - rest()) < 0) {
+        if (event.type === 'pointerup' && Math.cos(yaw + coast - rest()) < 0) {
           const button = flip || (rest() ? screen : back)
           button.click()
         } else turn()

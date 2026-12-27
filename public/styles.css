@@ -155,8 +155,20 @@ h1 span { color: var(--blue) }
 .moving .labels { opacity: 0; transition: opacity 100ms }
 .interactive .model { transition: none }
 @media (prefers-reduced-motion: no-preference) {
-  .interactive { touch-action: pan-y pinch-zoom; user-select: none; cursor: grab }
+  .interactive { user-select: none; cursor: grab }
   .interactive:active, .interactive:active img { cursor: grabbing }
+}
+/* Reserve one-finger drags over the resting boards. Leave the margins and labels scrollable. */
+@media (prefers-reduced-motion: no-preference) and (any-pointer: coarse) {
+  .interactive { pointer-events: none; touch-action: pinch-zoom }
+  .interactive::after { content: ""; position: absolute; inset: 0; pointer-events: auto }
+  .stage.interactive::after {
+    clip-path: polygon(4% 54%, 46% 18%, 70% 8%, 90% 28%, 77% 63%, 33% 100%, 4% 71%);
+  }
+  #token2 .interactive::after {
+    clip-path: polygon(6% 53%, 80% 6%, 95% 30%, 94% 50%, 25% 94%, 10% 88%, 6% 75%);
+  }
+  .display-views.interactive::after { margin: auto; height: 96%; aspect-ratio: 5 / 7 }
 }
 .labels {
   font: 500 clamp(11px, 2.15cqw, 14px)/1.4 var(--mono);

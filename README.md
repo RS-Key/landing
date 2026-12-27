@@ -81,7 +81,9 @@ and audit status separately.
 
 ## Board motion and previews
 
-Drag any board horizontally to rotate it or press an edge to tilt it.
+Drag a board sideways to rotate it or vertically to tilt it. On a phone,
+swipe beside the board to scroll the page. Pinch with two fingers to zoom.
+Tap an edge to rock the board.
 Keyboard users can choose **Flip board** or **Back**. The touchscreen starts
 on **Boot**. Click a PicoForge or emulator screenshot to zoom in and use
 the arrow keys to browse. The LCD, screenshots and code follow the site theme.

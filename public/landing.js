@@ -106,6 +106,56 @@ for (const modes of document.querySelectorAll('.modes')) {
   modes.hidden = false
 }
 
+// Keep direct firmware links usable without JavaScript.
+const boards = document.querySelector('.boards tbody')
+const actions = document.getElementById('board-actions')
+let closeOpenBoard
+for (const link of boards.querySelectorAll('th a')) {
+  const row = link.closest('tr')
+  const revisions = link.hasAttribute('data-revisions')
+  const details = actions.content.firstElementChild.cloneNode(true)
+  const [first, second] = details.querySelectorAll('.board-option')
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.textContent = link.textContent
+  details.id = `board-${row.querySelector('code').textContent}`
+  details.hidden = true
+  if (revisions) {
+    first.querySelector('span').textContent = 'V1 · CST328'
+  } else {
+    first.querySelector('span').textContent = `${row.cells[1].textContent} · ${row.cells[2].textContent}`
+    first.querySelector('a').href = link.href
+    second.remove()
+  }
+  for (const action of details.querySelectorAll('a')) {
+    action.setAttribute('aria-label', [action.textContent.trim(), link.textContent, action.previousElementSibling.textContent].join(' · '))
+  }
+  function close() {
+    button.setAttribute('aria-expanded', 'false')
+    details.hidden = true
+    closeOpenBoard = undefined
+  }
+  button.setAttribute('aria-expanded', 'false')
+  button.setAttribute('aria-controls', details.id)
+  button.addEventListener('click', () => {
+    if (!details.hidden) return close()
+    closeOpenBoard?.()
+    button.setAttribute('aria-expanded', 'true')
+    details.hidden = false
+    closeOpenBoard = close
+  })
+  for (const element of [button, details]) {
+    element.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || details.hidden) return
+      close()
+      button.focus()
+    })
+  }
+  link.replaceWith(button)
+  row.after(details)
+}
+
+
 const inside = document.getElementById('inside')
 for (const panel of inside.querySelectorAll('.scenario')) {
   const diagram = panel.querySelector('.circuit')

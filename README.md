@@ -85,11 +85,24 @@ source tag and CI run to that release. Review the
 [public advisories](https://github.com/TheMaxMur/RS-Key/security/advisories)
 and audit status separately.
 
+The path from source to release in **Security** and the **Trust Center**
+plays once when it comes into view. Reduced motion keeps the steps static.
+
+## Choosing a board
+
+Select a row in **Hardware** to see its flasher link. The `board` parameter
+selects a flash size in MB (`2`, `4`, `16`) or a board (`romu`, `token2-pico`,
+`display`). Only the V1 touchscreen uses the release image. The V2 link opens
+the custom build instructions. Without JavaScript, the board names link
+directly to the flasher or to the display guide.
+
 ## Board motion and previews
 
 Drag a board sideways to rotate it or vertically to tilt it. On a phone,
 swipe beside the board to scroll the page. Pinch with two fingers to zoom.
-Tap an edge to rock the board.
+Tap an edge to rock the board. On the RP2350-One, press BOOT on the board
+or activate its label with the keyboard. The cap moves and the LED pulses
+on release. Dragging cancels the pulse.
 Keyboard users can choose **Flip board** or **Back**. The touchscreen starts
 on **Boot**. Choose a PicoForge view in the sidebar or the selector below.
 The sidebar hit areas use row centers as percentages of the 3072 × 2022

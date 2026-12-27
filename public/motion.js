@@ -10,6 +10,7 @@
   // The relief texture stores the outermost surface on each side in millimetres.
   const boardSpace = `
     uniform bool capture;
+    uniform vec4 boot;
     uniform vec2 printScale;
     uniform mat4 orientation;
     const float depthRange = 8.;`
@@ -27,6 +28,10 @@
       if (capture) {
         gl_Position = vec4(2. * local.xy * printScale, 0., 1.);
         return;
+      }
+      // Only the cap rises above the switch housing at 2.23 mm.
+      if (boot.z > 0. && local.z > 2.23 && distance(local.xy, boot.xy) < 2.) {
+        local.z = max(2.235, local.z - boot.z);
       }
       base = paint;
       vec3 p = mat3(orientation) * local;
@@ -103,6 +108,12 @@
         float glass = smoothstep(.14, .52, -reflected.y) * (1. - smoothstep(.02, .17, abs(view.x + .025)));
         finish += .15 * glass * plane;
       }
+      if (boot.w > 0. && !rear) {
+        float r = distance(local.xy, vec2(0., 1.98));
+        vec3 glow = vec3(.08, .76, 1.);
+        finish = mix(finish, vec3(.83, 1., 1.), boot.w * (1. - smoothstep(.28, .74, r)));
+        finish += boot.w * glow * (.8 * exp(-.46 * r * r) + .36 * exp(-.09 * r * r));
+      }
       color = vec4(finish, 1.);
     }`
 
@@ -134,7 +145,7 @@
     return true
   }
 
-  function renderer(canvas, data, maps, panels, boardSurface) {
+  function renderer(canvas, data, maps, panels, boardSurface, boot) {
     const gl = canvas.getContext('webgl2', { powerPreference: 'low-power', antialias: true })
     if (!gl) return
     const program = gl.createProgram()
@@ -187,7 +198,8 @@
     images.forEach(upload)
 
     if (!captureRelief(gl, uniform, maps[0], images.length, indices.length)) return
-    const surface = boardSurface(canvas, lens, vertices, indices)
+    const surface = boardSurface(canvas, lens, vertices, indices, boot)
+    const button = boot && uniform('boot')
     let view, offset, zoom
     return {
       hit: event => surface(event, view, offset, zoom),
@@ -198,7 +210,8 @@
         gl.uniform1i(previous, maps.length + from)
         gl.uniform1i(panel, maps.length + to)
       },
-      draw(matrix, lift, scale, mix) {
+      draw(matrix, lift, scale, mix, press) {
+        if (button) gl.uniform4f(button, boot.x, boot.y, press.travel, press.led)
         view = matrix
         offset = lift
         zoom = scale
@@ -215,17 +228,19 @@
   const tau = 2 * Math.PI
   const degrees = 360 / tau
 
-  function boardLabels(node, data) {
+  function boardLabels(node, data, bootPin) {
     const [a, b, c, d, e, f, g, h, i, distance, fx, fy] = new Float32Array(data, 0, 12)
     const camera = new DOMMatrix([a, b, c, 0, d, e, f, 0, g, h, i, 0, 0, 0, 0, 1])
     const sides = [...node.querySelectorAll('.labels svg')].map(svg => {
       const { width, height } = svg.viewBox.baseVal
       return [...svg.querySelectorAll('circle')].map(circle => {
         const point = new DOMPoint(...circle.dataset.point.split(' ').map(Number))
+        const raised = point.z
         const line = circle.previousElementSibling.points
         const tip = line.getItem(0), joint = line.getItem(1)
         const vertical = tip.x === joint.x, horizontal = tip.y === joint.y
-        return (matrix, lift, scale) => {
+        return (matrix, lift, scale, travel) => {
+          if (circle === bootPin) point.z = raised - travel
           const { x, y, z } = point.matrixTransform(matrix)
           const u = width * (0.5 + scale * fx * x / (distance - z))
           const v = height * (0.5 - lift / 2 - scale * fy * y / (distance - z))
@@ -238,8 +253,8 @@
     })
     return {
       camera,
-      place(matrix, lift, rear, scale = 1) {
-        for (const pin of sides[rear ? 1 : 0] ?? []) pin(matrix, lift, scale)
+      place(matrix, lift, rear, scale = 1, travel = 0) {
+        for (const pin of sides[rear ? 1 : 0] ?? []) pin(matrix, lift, scale, travel)
       },
     }
   }
@@ -258,6 +273,9 @@
   }
 
   function stage(node, name, textures) {
+    const bootLabel = node.querySelector('.boot')
+    const pin = bootLabel && node.querySelector('[data-boot]')
+    const boot = pin && new DOMPoint(...pin.dataset.point.split(' ').map(Number))
     const lcd = name === 'lcd'
     const figure = node.closest('figure')
     const flip = figure.querySelector('.flip')
@@ -305,8 +323,13 @@
           .rotateSelf(0, (yaw + sway * swing) * degrees, 0)
       }
       const scale = press.scale - lift * (lcd ? 0.075 : 0.04) - (lcd ? 0 : Math.max(0, pitch + press.tilt) * 0.31)
-      if (callouts && !motion && !drag?.active) callouts.place(matrix, bob, yaw !== 0, scale)
-      gpu.draw(matrix, bob + lift * (lcd ? 0.025 : 0.045), scale, mix)
+      if (callouts && !motion && !drag?.active) callouts.place(matrix, bob, yaw !== 0, scale, press.travel)
+      gpu.draw(matrix, bob + lift * (lcd ? 0.025 : 0.045), scale, mix, press)
+    }
+
+    function moving(value) {
+      node.classList.toggle('moving', value)
+      if (bootLabel) bootLabel.disabled = value || !active() || rest() !== 0
     }
 
     function settle() {
@@ -314,7 +337,7 @@
       yaw = rest()
       pitch = roll = lift = 0
       mix = 1
-      node.classList.remove('moving')
+      moving(false)
     }
 
     function request() {
@@ -364,7 +387,7 @@
         paint()
         return
       }
-      node.classList.add('moving')
+      moving(true)
       const to = rest()
       const from = yaw - Math.round((yaw - to) / tau) * tau
       const arc = Math.abs(to - from) / Math.PI
@@ -381,6 +404,7 @@
         callouts.place(callouts.camera, 0, false)
         callouts.place(callouts.camera.rotate(0, 180, 0), 0, true)
       }
+      if (bootLabel) bootLabel.disabled = true
       gpu = setup = null
       canvas.remove()
       node.classList.remove('moving', 'interactive')
@@ -395,7 +419,7 @@
       started = true
       setup = Promise.all([
         load(name),
-        import('./press.js?v=3'),
+        import('./press.js?v=4'),
         Promise.all(textures.map(texture)),
       ])
       refresh()
@@ -425,15 +449,15 @@
           started = false
           return
         }
-        gpu = renderer(canvas, model, maps, panels, boardSurface)
+        gpu = renderer(canvas, model, maps, panels, boardSurface, boot)
         if (!gpu) return fallback()
         press = boardPress()
         if (lcd) gpu.select(0, screens.indexOf(screen))
-        else callouts = boardLabels(node, model)
+        else callouts = boardLabels(node, model, pin)
         node.prepend(canvas)
         node.classList.add('interactive')
         measure()
-        yaw = rest()
+        settle()
         paint()
         request()
       } catch {
@@ -443,6 +467,7 @@
     }
 
     function update() {
+      if (bootLabel) bootLabel.disabled = !gpu || !active() || !!motion || rest() !== 0
       if (active()) {
         if (gpu) request()
         else enter()
@@ -490,7 +515,14 @@
       }
       if (yaw !== rest() || motion || drag?.active) turn()
     })
+    bootLabel?.addEventListener('click', () => {
+      if (!gpu || !active() || motion || drag || rest()) return
+      const tip = pin.getBoundingClientRect()
+      press.start(gpu.hit({ clientX: tip.left + tip.width / 2, clientY: tip.top + tip.height / 2 }))
+      press.release(false)
+    })
     node.addEventListener('pointerdown', event => {
+      if (event.target === bootLabel) return
       if (!event.isPrimary || event.button || !gpu || !active()) return
       if (!motion) press.start(gpu.hit(event))
       drag = {
@@ -514,7 +546,7 @@
         motion = null
         mix = 1
         node.setPointerCapture(event.pointerId)
-        node.classList.add('moving')
+        moving(true)
       }
       const next = drag.angle + x / drag.bounds.width * tau
       const elapsed = event.timeStamp - drag.time

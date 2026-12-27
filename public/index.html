@@ -26,13 +26,14 @@
   <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="favicon.ico?v=2">
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/rs-key.svg?v=2">
   <link rel="stylesheet" href="brand/tokens.css">
-  <link rel="stylesheet" href="styles.css?v=11">
-  <link rel="stylesheet" href="illustrations.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="illustrations.css?v=7">
   <link rel="stylesheet" href="previews.css?v=1">
   <script defer src="navigation.js?v=2"></script>
-  <script defer src="landing.js?v=6"></script>
+  <script defer src="release.js?v=1"></script>
+  <script defer src="landing.js?v=7"></script>
   <script defer src="examples.js?v=1"></script>
-  <script defer src="motion.js?v=8"></script>
+  <script defer src="motion.js?v=9"></script>
 </head>
 <body id="top">
   <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -112,13 +113,13 @@
             <div class="labels front">
               <svg aria-hidden="true" viewBox="0 0 600 450">
                 <polyline points="207.5,198 207.5,119 174,85 76,85"/>
-                <circle cx="207.5" cy="198" r="4.5" data-point="-4.63 -5.25 3.25"/>
+                <circle cx="207.5" cy="198" r="4.5" data-boot data-point="-4.63 -5.25 3.25"/>
                 <polyline points="429,141 482,88 559,88"/>
                 <circle cx="429" cy="141" r="4.5" data-point="1.03 13.05 1.13"/>
                 <polyline points="249,236 327,236 427,336 535,336"/>
                 <circle cx="249" cy="236" r="4.5" data-point="0 -5.08 2.69"/>
               </svg>
-              <span class="boot">BOOT button</span>
+              <button type="button" class="boot" disabled>BOOT button</button>
               <span class="usb">USB-A</span>
               <span class="flash">4 MB flash</span>
             </div>
@@ -244,17 +245,49 @@
         </div>
       </div>
       <div>
-        <table aria-label="Example boards and firmware">
+        <table class="boards" aria-label="Example boards and firmware">
           <thead><tr><th scope="col">Board examples</th><th scope="col">Flash</th><th scope="col">Firmware</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Waveshare RP2350-One</th><td>4 MB</td><td><code>default</code></td></tr>
-            <tr><th scope="row">Seeed XIAO RP2350</th><td>2 MB</td><td><code>2mb</code></td></tr>
-            <tr><th scope="row">Bitmerse Romu (RP2354A)</th><td>2 MB</td><td><code>romu</code></td></tr>
-            <tr><th scope="row">TenStar RP2350-USB</th><td>16 MB</td><td><code>16mb</code></td></tr>
-            <tr><th scope="row"><a href="https://www.token2.com/pages/token2-pico-rp2350-based-fido2-security-keys" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Token2 Pico<sup aria-hidden="true">*</sup></a></th><td>16 MB</td><td><code>token2-pico</code></td></tr>
-            <tr><th scope="row">Waveshare RP2350-Touch-LCD-2.8</th><td>16 MB</td><td><code>display</code></td></tr>
+            <tr>
+              <th scope="row"><a href="https://flash.rskey.dev/?board=4" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Waveshare RP2350-One</a></th>
+              <td>4 MB</td><td><code>default</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://flash.rskey.dev/?board=2" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Seeed XIAO RP2350</a></th>
+              <td>2 MB</td><td><code>2mb</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://flash.rskey.dev/?board=romu" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Bitmerse Romu (RP2354A)</a></th>
+              <td>2 MB</td><td><code>romu</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://flash.rskey.dev/?board=16" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">TenStar RP2350-USB</a></th>
+              <td>16 MB</td><td><code>16mb</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://flash.rskey.dev/?board=token2-pico" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Token2 Pico</a></th>
+              <td>16 MB</td><td><code>token2-pico</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><a data-revisions href="https://docs.rskey.dev/guides/display.html#building-and-flashing" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Waveshare RP2350-Touch-LCD-2.8</a></th>
+              <td>16 MB</td><td><code>display</code></td>
+            </tr>
           </tbody>
         </table>
+        <template id="board-actions">
+          <tr class="board-actions">
+            <td colspan="3">
+              <div class="board-option">
+                <span></span>
+                <a href="https://flash.rskey.dev/?board=display" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Flash this board <svg aria-hidden="true"><use href="#out"/></svg></a>
+              </div>
+              <div class="board-option">
+                <span>V2 · CST3530</span>
+                <a href="https://docs.rskey.dev/guides/display.html#building-and-flashing" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Build from source <svg aria-hidden="true"><use href="#out"/></svg></a>
+              </div>
+            </td>
+          </tr>
+        </template>
         <div class="other-boards">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="5" y="5" width="14" height="14" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/>
@@ -369,21 +402,20 @@
         </li>
         <li>
           <button type="button" class="illustration" aria-label="Play BOOT and USB connection animation" disabled>
-            <svg viewBox="0 0 240 144" aria-hidden="true">
+            <svg class="usb-step" viewBox="0 0 200 120" aria-hidden="true">
               <g class="plug">
-                <path d="M105 55h28v46h-28Z"/>
-                <path class="detail" d="M119 65h7m-7 9h7m-7 9h7m-7 9h7"/>
-                <path d="M38 47h73v62H38a31 31 0 0 1 0-62Z"/>
-                <circle cx="27" cy="78" r="8" fill="var(--surface)"/>
-                <rect class="boot-key" x="46" y="59" width="14" height="14" rx="2"/>
-                <g class="detail">
-                  <rect x="46" y="84" width="14" height="12" rx="2"/>
-                  <rect x="73" y="65" width="24" height="26" rx="4"/>
+                <g transform="translate(6 0)">
+                  <path fill-rule="evenodd" d="M42 44h84a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H42a20 20 0 0 1 0-40Zm-4 14a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/>
+                  <rect class="boot-key" x="53" y="49" width="12" height="12" rx="3" stroke="none"/>
+                  <rect class="detail" x="54.5" y="68.5" width="9" height="9" rx="2"/>
+                  <rect class="detail" x="72" y="53" width="21" height="21" rx="3"/>
+                  <rect class="tint" x="99" y="51" width="13" height="13" rx="2"/>
+                  <path d="M119 52h6M119 60h6M119 68h6M119 76h6"/>
+                  <path class="hold" d="M59 14v23m-8-8 8 8 8-8"/>
                 </g>
-                <path class="hold" d="M53 9v29m-12-12 12 12 12-12"/>
               </g>
-              <rect x="141" y="30" width="74" height="96" rx="10"/>
-              <text x="178" y="85">USB</text>
+              <rect x="124" y="26" width="72" height="76" rx="6"/>
+              <text x="160" y="69">USB</text>
             </svg>
           </button>
           <div>
@@ -613,8 +645,8 @@
               <text x="129" y="165">USB controller</text>
             </g>
             <g style="--step: 0">
-              <path class="wire" d="M208 144h44m-8-8 8 8-8 8"/>
-              <path class="signal" pathLength="1" d="M208 144h44"/>
+              <path class="wire" d="M215 144h30m-8-8 8 8-8 8"/>
+              <path class="signal" pathLength="1" d="M215 144h30"/>
             </g>
             <g class="station" data-hint="HID framing joins USB packets into a single message." style="--step: 1">
               <rect x="252" y="110" width="158" height="68" rx="10"/>
@@ -622,8 +654,8 @@
               <text x="331" y="165">HID framing</text>
             </g>
             <g style="--step: 1">
-              <path class="wire" d="M331 178v28m-8-8 8 8 8-8"/>
-              <path class="signal" pathLength="1" d="M331 178v28"/>
+              <path class="wire" d="M331 184v16m-8-8 8 8 8-8"/>
+              <path class="signal" pathLength="1" d="M331 184v16"/>
             </g>
             <g class="station" data-hint="The FIDO applet receives the request through the TrustZone gateway." style="--step: 2">
               <rect x="252" y="206" width="158" height="68" rx="10"/>
@@ -631,8 +663,8 @@
               <text x="331" y="261">FIDO request</text>
             </g>
             <g style="--step: 2">
-              <path class="wire" d="M252 240h-44m8-8-8 8 8 8"/>
-              <path class="signal" pathLength="1" d="M252 240h-44"/>
+              <path class="wire" d="M245 240h-30m8-8-8 8 8 8"/>
+              <path class="signal" pathLength="1" d="M245 240h-30"/>
             </g>
             <g class="station" data-hint="After you confirm, the key signs the request and returns the signature." style="--step: 3">
               <rect x="50" y="206" width="158" height="68" rx="10"/>
@@ -664,8 +696,8 @@
               <text x="129" y="165">Signed image</text>
             </g>
             <g style="--step: 0">
-              <path class="wire" d="M208 144h44m-8-8 8 8-8 8"/>
-              <path class="signal" pathLength="1" d="M208 144h44"/>
+              <path class="wire" d="M215 144h30m-8-8 8 8-8 8"/>
+              <path class="signal" pathLength="1" d="M215 144h30"/>
             </g>
             <g class="station" data-hint="At power-up, code built into the chip reads the image from flash." style="--step: 1">
               <rect x="252" y="110" width="158" height="68" rx="10"/>
@@ -673,8 +705,8 @@
               <text x="331" y="165">Read image</text>
             </g>
             <g style="--step: 1">
-              <path class="wire" d="M331 178v28m-8-8 8 8 8-8"/>
-              <path class="signal" pathLength="1" d="M331 178v28"/>
+              <path class="wire" d="M331 184v16m-8-8 8 8 8-8"/>
+              <path class="signal" pathLength="1" d="M331 184v16"/>
             </g>
             <g class="station" data-hint="The chip checks the signer’s fingerprint and verifies the signature." style="--step: 2">
               <rect x="252" y="206" width="158" height="68" rx="10"/>
@@ -682,8 +714,8 @@
               <text x="331" y="261">Check signature</text>
             </g>
             <g style="--step: 2">
-              <path class="wire" d="M252 240h-44m8-8-8 8 8 8"/>
-              <path class="signal" pathLength="1" d="M252 240h-44"/>
+              <path class="wire" d="M245 240h-30m8-8-8 8 8 8"/>
+              <path class="signal" pathLength="1" d="M245 240h-30"/>
             </g>
             <g class="station" data-hint="The chip starts RS-Key only after both checks pass." style="--step: 3">
               <rect x="50" y="206" width="158" height="68" rx="10"/>
@@ -715,8 +747,8 @@
               <text x="129" y="165">OTP master key</text>
             </g>
             <g style="--step: 0">
-              <path class="wire" d="M129 178v28m-8-8 8 8 8-8"/>
-              <path class="signal" pathLength="1" d="M129 178v28"/>
+              <path class="wire" d="M129 184v16m-8-8 8 8 8-8"/>
+              <path class="signal" pathLength="1" d="M129 184v16"/>
             </g>
             <g class="station" data-hint="RS-Key encrypts the record and adds a tag to detect changes." style="--step: 1">
               <rect x="50" y="206" width="158" height="68" rx="10"/>
@@ -724,8 +756,8 @@
               <text x="129" y="261">Seal record</text>
             </g>
             <g style="--step: 1">
-              <path class="wire" d="M208 240h44m-8-8 8 8-8 8"/>
-              <path class="signal" pathLength="1" d="M208 240h44"/>
+              <path class="wire" d="M215 240h30m-8-8 8 8-8 8"/>
+              <path class="signal" pathLength="1" d="M215 240h30"/>
             </g>
             <g class="station" data-hint="The protected record can now be stored outside the secure processor." style="--step: 2">
               <rect x="252" y="206" width="158" height="68" rx="10"/>
@@ -733,8 +765,8 @@
               <text x="331" y="261">Sealed record</text>
             </g>
             <g style="--step: 2">
-              <path class="wire" d="M331 206v-28m-8 8 8-8 8 8"/>
-              <path class="signal" pathLength="1" d="M331 206v-28"/>
+              <path class="wire" d="M331 200v-16m-8 8 8-8 8 8"/>
+              <path class="signal" pathLength="1" d="M331 200v-16"/>
             </g>
             <g class="station" data-hint="Flash keeps the sealed record. The master key stays on the chip." style="--step: 3">
               <rect x="252" y="110" width="158" height="68" rx="10"/>
@@ -755,17 +787,42 @@
         <p class="status"><span>RS-Key is experimental.</span> The RP2350 family has no dedicated secure element. Review the irreversible steps in the <a href="https://docs.rskey.dev/production.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">production setup guide</a> before enabling Secure Boot.</p>
         <a class="text-link" href="trust/">Explore security evidence <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
       </div>
-      <table class="evidence" aria-label="RS-Key security and verification">
-        <thead><tr><th scope="col">Firmware</th><th scope="col"><a class="part" href="https://github.com/TheMaxMur/RS-Key/releases/latest" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Latest release <svg aria-hidden="true"><use href="#out"/></svg></a></th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Reproducible builds</th><td><a href="https://docs.rskey.dev/supply-chain.html#1-reproducible-build" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Build guide <svg aria-hidden="true"><use href="#out"/></svg></a></td></tr>
-          <tr><th scope="row">Release signatures</th><td><a href="https://docs.rskey.dev/supply-chain.html#2-checksum-signature-keyless-cosign" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Sigstore <svg aria-hidden="true"><use href="#out"/></svg></a></td></tr>
-          <tr><th scope="row">Software bill of materials</th><td><a href="https://docs.rskey.dev/supply-chain.html#what-every-release-carries" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">CycloneDX <svg aria-hidden="true"><use href="#out"/></svg></a></td></tr>
-          <tr><th scope="row">Formal verification</th><td><a href="https://docs.rskey.dev/testing.html#formal-claims--what-is-and-is-not-verified" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Scope <svg aria-hidden="true"><use href="#out"/></svg></a></td></tr>
-          <tr><th scope="row">Independent audit</th><td>Not audited</td></tr>
-          <tr><th scope="row">FIDO certification</th><td>Not certified</td></tr>
-        </tbody>
-      </table>
+      <div class="verification">
+        <ol class="pipeline" aria-label="Firmware release process">
+          <li>
+            <a href="https://github.com/TheMaxMur/RS-Key/tags" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5m10 0h5"/><circle cx="12" cy="12" r="5"/></svg>
+              Source code
+            </a>
+          </li>
+          <li>
+            <a href="https://docs.rskey.dev/supply-chain.html#1-reproducible-build" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6l1 4 4 1 2 5-3 3v4l-5 3-3-2-4 1-4-4 1-4-2-3 3-5 4 1z"/><circle cx="12" cy="12" r="3"/></svg>
+              Reproducible build
+            </a>
+          </li>
+          <li>
+            <a href="https://docs.rskey.dev/supply-chain.html#2-checksum-signature-keyless-cosign" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 15l3 2 5-5"/></svg>
+              Signed checksums
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/TheMaxMur/RS-Key/releases/latest" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v8l9 9 9-9-9-9H4z"/><circle cx="8" cy="8" r="1.5"/></svg>
+              Latest release
+            </a>
+          </li>
+        </ol>
+        <table class="evidence" aria-label="RS-Key security and verification">
+          <tbody>
+            <tr><th scope="row">Software bill of materials</th><td><a href="https://docs.rskey.dev/supply-chain.html#what-every-release-carries" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">CycloneDX <svg aria-hidden="true"><use href="#out"/></svg></a></td></tr>
+            <tr><th scope="row">Formal verification</th><td><a href="https://docs.rskey.dev/testing.html#formal-claims--what-is-and-is-not-verified" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Scope <svg aria-hidden="true"><use href="#out"/></svg></a></td></tr>
+            <tr><th scope="row">Independent audit</th><td>Not audited</td></tr>
+            <tr><th scope="row">FIDO certification</th><td>Not certified</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
   </main>
   <footer>

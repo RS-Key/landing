@@ -3,7 +3,7 @@
 
 // Project along the pointer ray only on press. The nearest triangle distinguishes
 // the case from the LCD, drilled holes and empty space without a GPU readback.
-export function boardSurface(canvas, [distance, fx, fy], vertices, indices) {
+export function boardSurface(canvas, [distance, fx, fy], vertices, indices, boot) {
   const points = new Float32Array(vertices.length / 5 * 3)
 
   return (event, matrix, lift, scale) => {
@@ -42,32 +42,45 @@ export function boardSurface(canvas, [distance, fx, fy], vertices, indices) {
       }
     }
     if (panel || nearest === Infinity) return
-    return [u * nearest / width, v * nearest / height, 1]
+    const x = u * nearest, y = v * nearest, z = distance - nearest
+    const hit = { x: x / width, y: y / height, boot: false }
+    if (boot) {
+      // The orientation is a rotation. Its transpose gives the hit in board millimetres.
+      const localX = m[0] * x + m[1] * y + m[2] * z
+      const localY = m[4] * x + m[5] * y + m[6] * z
+      const localZ = m[8] * x + m[9] * y + m[10] * z
+      hit.boot = localZ > 2 && Math.abs(localX - boot.x) < 1.8 && Math.abs(localY - boot.y) < 2.3
+    }
+    return hit
   }
 }
 
 export function boardPress() {
   // Match the playground's short tap, spring frequency and damping ratio.
   const frequency = 21, damping = 0.32
-  const at = [0, 0, 0], speed = [0, 0, 0]
-  let target, held = false, hold = 0
+  const at = [0, 0, 0, 0], speed = [0, 0, 0, 0]
+  let target, held = false, hold = 0, light = 0
   return {
     get moving() { return !!target },
     get tilt() { return -at[1] * 0.1 },
     get turn() { return at[0] * 0.1 },
     get scale() { return 1 - at[2] * 0.018 },
+    get travel() { return Math.min(1, Math.max(0, at[3])) * 0.5 },
+    get led() { return Math.min(1, light / 350) },
     start(point) {
       if (!point) return
-      target = point
+      target = [point.x, point.y, 1, Number(point.boot)]
       held = true
       hold = 90
     },
     release(cancel) {
+      if (held && !cancel && target[3]) light = 540
       held = false
       if (cancel) hold = 0
     },
     reset() {
       target = null
+      light = 0
       at.fill(0)
       speed.fill(0)
       held = false
@@ -75,6 +88,7 @@ export function boardPress() {
     },
     step(ms) {
       if (!target) return
+      light = Math.max(0, light - ms)
       // Small substeps keep the spring stable on a slow frame.
       for (let left = ms; left > 0; left -= 4) {
         const dt = Math.min(4, left)
@@ -86,7 +100,7 @@ export function boardPress() {
         }
         hold -= dt
       }
-      if (!held && hold <= 0 && at.every((value, i) => Math.abs(value) < 0.002 && Math.abs(speed[i]) < 0.02)) {
+      if (!held && !light && hold <= 0 && at.every((value, i) => Math.abs(value) < 0.002 && Math.abs(speed[i]) < 0.02)) {
         this.reset()
       }
     },

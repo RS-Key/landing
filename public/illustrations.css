@@ -19,7 +19,12 @@
 .sheets rect:first-child { --slide: 23px }
 .sheets rect:last-child { --slide: -23px }
 .hold, .tap { fill: none }
-.plug { transform: translateX(30px) }
+/* Match the BOOT and USB sequence in the web flasher. */
+.illustration .usb-step { stroke-width: 3 }
+.usb-step text { font-size: 15px; font-weight: 700 }
+.usb-step .tint { fill: color-mix(in srgb, var(--blue) 16%, var(--surface)) }
+.plug { transform: translateX(-22px) }
+.hold { transform: translateY(-9px) }
 .boot-key { fill: var(--blue) }
 .stamp, .firmware, .tap { transform-origin: center; transform-box: fill-box }
 .stamp circle { stroke: none; fill: #6cd69f }
@@ -35,7 +40,6 @@
   .playing .stamp { animation-name: confirm }
   .playing .plug { animation-name: connect }
   .playing .hold { animation-name: hold }
-  .playing .plug .boot-key { animation-name: press }
   .playing .prompt { animation-name: request }
   .playing .touch-key { animation-name: touch }
   .playing .tap { animation-name: ripple }
@@ -68,16 +72,12 @@
   84% { transform: scale(1) }
 }
 @keyframes connect {
-  19%, 44% { transform: none }
-  66% { transform: translateX(30px) }
+  25% { transform: translateX(-22px) }
+  44%, 78% { transform: none }
 }
 @keyframes hold {
-  20%, 90% { transform: none }
-  36%, 73% { transform: translateY(15px) }
-}
-@keyframes press {
-  30%, 80% { fill: var(--blue) }
-  36%, 73% { fill: var(--surface) }
+  21%, 57% { transform: none }
+  74% { transform: translateY(-9px) }
 }
 @keyframes request {
   10% { opacity: 0; transform: translateY(7px) }

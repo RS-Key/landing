@@ -7,6 +7,35 @@ This repository contains the static website. The [firmware](https://github.com/T
 [documentation](https://docs.rskey.dev/) and [web flasher](https://flash.rskey.dev/)
 are separate projects.
 
+## Working discipline
+
+- **Define the observable result.** Find the source of the claim, link or
+  visual before editing. Resolve any ambiguity about what is released and
+  what the reader can actually use.
+- **Keep the diff surgical.** Check the working tree. Preserve unrelated
+  changes. Update the source and only the outputs affected by the change.
+- **Prove the fix.** Reproduce the broken link, incorrect text or layout
+  first. Repeat the same check after editing. Inspect the rendered page
+  and follow the affected link. For a new automated check, show that it
+  catches the original defect.
+- **Report evidence.** Name the pages, viewports, themes and checks you ran.
+  Flag unverified behavior. Keep the work local unless the maintainer
+  explicitly asks for a commit, push or publication.
+
+## Code and content style
+
+- **KISS and YAGNI.** Use native HTML and CSS when they cover the interaction.
+  Keep the site usable from a static directory. Add JavaScript only for a
+  behavior the page needs.
+- **DRY.** Keep shared values in the brand tokens. Use one mapping for each
+  board and its callouts. Check the front and back against the correct board
+  revision before reusing a render.
+- Keep menu, viewer and board state explicit. Use IDs and attributes for
+  decisions. Labels and colors are presentation. Keep event handlers focused
+  and restore focus on close. Give missing images a useful text fallback.
+- Explain non-obvious browser constraints in short comments. Preserve nearby
+  SPDX headers. Justify new dependencies and check their licenses.
+
 ## Editing the site
 
 - Edit [public/index.html](public/index.html) for content, links and inline icons.

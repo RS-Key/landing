@@ -193,6 +193,9 @@ h1 span { color: var(--blue) }
 .moving .labels { opacity: 0; transition: opacity 100ms }
 .interactive .model { transition: none }
 @media (prefers-reduced-motion: no-preference) {
+  /* Keep the layout, but skip the Blender renders while the first WebGL frame is pending. */
+  .starting .hero .drawing, .hero .drawing.pending { visibility: hidden }
+  .starting .hero .model, .hero .pending .model, .hero .interactive .model { display: none }
   .interactive { user-select: none; cursor: grab }
   .interactive:active, .interactive:active img { cursor: grabbing }
 }
@@ -230,11 +233,11 @@ h1 span { color: var(--blue) }
 .flash { right: 10.83%; bottom: 25.33% }
 .crystal { right: 24.67%; bottom: 16.22% }
 figcaption { gap: 16px; justify-content: center; color: var(--muted); font: 13px/20px var(--mono); margin-top: 8px }
+.drawing figcaption, .flip { min-height: 40px }
 .flip {
   gap: 6px;
   color: var(--action);
   font: 500 14px/20px Geist, sans-serif;
-  min-height: 40px;
   transition: color var(--ease);
 }
 .flip::before { content: ""; height: 16px; width: 1px; margin-right: 10px; background: var(--edge) }
@@ -668,7 +671,8 @@ footer .links a { white-space: nowrap }
   .notice { font-size: 12px }
   .drawing { width: 110%; margin-inline: -5% }
   figcaption { font-size: 11px; gap: 12px }
-  .flip { font-size: 13px; min-height: 44px }
+  .drawing figcaption, .flip { min-height: 44px }
+  .flip { font-size: 13px }
   .flip::before { margin-right: 6px }
   .labels :is(span, .boot) { margin-bottom: 3px }
   .labels svg { stroke-width: 1.6 }

@@ -4,7 +4,7 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   if (location.protocol === 'file:' || navigator.connection?.saveData ||
-      !window.IntersectionObserver || !window.ResizeObserver ||
+      typeof viewer === 'undefined' || !window.IntersectionObserver || !window.ResizeObserver ||
       !window.DecompressionStream || !window.WebGL2RenderingContext) return
 
   // The relief texture stores the outermost surface on each side in millimetres.
@@ -260,7 +260,7 @@
   }
 
   async function load(name) {
-    const response = await fetch(`assets/${name}.mesh?v=4`, { priority: 'low' })
+    const response = await fetch(`assets/${name}.mesh?v=4`, { priority: name === 'one' ? 'high' : 'low' })
     if (!response.ok) throw new Error('Model unavailable')
     return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   }
@@ -408,6 +408,7 @@
       gpu = setup = null
       canvas.remove()
       node.classList.remove('moving', 'interactive')
+      figure.classList.remove('pending')
       if (lcd) {
         for (const image of node.querySelectorAll('img')) image.loading = 'eager'
       }
@@ -459,6 +460,7 @@
         measure()
         settle()
         paint()
+        figure.classList.remove('pending')
         request()
       } catch {
         // The static renders and the CSS flip also work offline and without WebGL.
@@ -488,6 +490,7 @@
       visible = entry.isIntersecting
       update()
     }).observe(node)
+    if (name === 'one') figure.classList.add('pending')
     // Prepare the display just ahead of a scroll. Only the viewport observer starts the loop.
     if (lcd) {
       document.addEventListener('previewthemechange', refresh)

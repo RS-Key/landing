@@ -108,11 +108,19 @@ def parts(scene, local, vertices, indices, reverse):
             obj.data.resolution_u = 1
             obj.data.bevel_resolution = 0
         for mod in list(obj.modifiers):
-            if mod.type == 'BEVEL':
-                if max(obj.dimensions) < 5:
-                    obj.modifiers.remove(mod)
-                else:
-                    mod.segments = 2 if max(obj.dimensions) > 10 else 1
+            if mod.type != 'BEVEL':
+                continue
+            size = max(obj.dimensions)
+            if size >= 5:
+                mod.segments = 2 if size > 10 else 1
+                continue
+            # Broad bevels define the outline in the face texture. Keep one segment
+            # per 0.1 mm of radius on small parts such as the BOOT and RESET caps.
+            segments = round(mod.width / 0.1)
+            if segments < 2:
+                obj.modifiers.remove(mod)
+            else:
+                mod.segments = min(mod.segments, segments)
         if obj.type == 'MESH' and len(obj.data.vertices) > 80 and not obj.name.startswith('M2.5 standoff'):
             obj.modifiers.new('Simplify', 'DECIMATE').ratio = 0.28
         objects.append(obj)

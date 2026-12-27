@@ -245,7 +245,7 @@
   }
 
   async function load(name) {
-    const response = await fetch(`assets/${name}.mesh?v=3`, { priority: 'low' })
+    const response = await fetch(`assets/${name}.mesh?v=4`, { priority: 'low' })
     if (!response.ok) throw new Error('Model unavailable')
     return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   }

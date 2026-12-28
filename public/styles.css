@@ -594,6 +594,10 @@ footer .links a { white-space: nowrap }
   :root:has(.masthead) { --bar-height: 72px }
   .hero-layout { padding-block: 36px }
 }
+@media (min-width: 961px) {
+  .home-bar { min-width: max-content; column-gap: 20px }
+  .home-bar #navigation { gap: clamp(12px, 6vw - 58px, 32px) }
+}
 @media (max-width: 1180px) {
   #navigation { gap: 1.4vw; font-size: 14px }
   .utilities { gap: 6px }

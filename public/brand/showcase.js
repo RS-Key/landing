@@ -17,8 +17,8 @@
     stacked: { min: 84, start: 144, max: 176, ratio: 72 / 96 },
   }
 
-  function downloads(container, svg) {
-    const [vector, bitmap] = container.querySelectorAll('a[download]')
+  function logoDownloads(svg) {
+    const [vector, bitmap] = proof.querySelectorAll('a[download]')
     vector.href = svg
     bitmap.href = svg.replace(/\.svg$/, '.png')
   }
@@ -47,8 +47,12 @@
   async function showLogo(reset = false) {
     const current = ++revision
     const choice = proof.querySelector('[name="layout"]:checked')
+    const background = proof.querySelector('[name="surface"]:checked')
+    for (const radio of [choice, background]) {
+      slideIndicator(radio.closest('.choices').querySelector('.indicator'), radio.parentElement)
+    }
     const layout = choice.value
-    const surface = proof.querySelector('[name="surface"]:checked').value
+    const surface = background.value
     const { min, start, max, ratio } = layouts[layout]
     width.min = min
     width.max = Math.max(min, Math.min(max, Math.floor((canvas.clientWidth - 24) / (1 + ratio * .2))))
@@ -60,7 +64,7 @@
     const svg = `artwork/rs-key-${layout}-${variant}.svg`
     width.setAttribute('aria-valuetext', `${size} px`)
     proof.querySelector('output').value = `${size} px`
-    downloads(proof, svg)
+    logoDownloads(svg)
 
     // Keep the previous artwork and background together until the latest choice is ready.
     const logo = await prepareLogo(svg)
@@ -89,9 +93,6 @@
     const mode = document.documentElement.dataset.theme
     proof.querySelector(`[name="surface"][value="${mode}"]`).checked = true
     showLogo()
-    for (const badge of document.querySelectorAll('.badge')) {
-      downloads(badge, badge.querySelector('img').getAttribute('src'))
-    }
   })
 
   const picker = document.querySelector('.step-picker')

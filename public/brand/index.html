@@ -30,10 +30,10 @@
   <link rel="stylesheet" href="ui.css">
   <link rel="stylesheet" href="../illustrations.css?v=7">
   <link rel="stylesheet" href="brand.css">
-  <link rel="stylesheet" href="showcase.css">
+  <link rel="stylesheet" href="showcase.css?v=2">
   <script defer src="brand.js"></script>
   <script defer src="../navigation.js?v=2"></script>
-  <script defer src="showcase.js"></script>
+  <script defer src="showcase.js?v=2"></script>
   <script defer src="../motion.js?v=11"></script>
 </head>
 <body id="top">
@@ -124,13 +124,13 @@
       <div class="examples">
         <div class="proof">
           <div class="proof-controls" hidden>
-            <fieldset class="choices" aria-label="Logo layout">
+            <fieldset class="choices modes" aria-label="Logo layout">
               <label><input type="radio" name="layout" value="mark">Mark</label>
-              <label><input type="radio" name="layout" value="horizontal" checked>Horizontal</label>
+              <label><input type="radio" name="layout" value="horizontal" checked>Horizontal<span class="indicator"></span></label>
               <label><input type="radio" name="layout" value="stacked">Stacked</label>
             </fieldset>
-            <fieldset class="choices" aria-label="Preview background">
-              <label><input type="radio" name="surface" value="light" checked>Light</label>
+            <fieldset class="choices modes" aria-label="Preview background">
+              <label><input type="radio" name="surface" value="light" checked>Light<span class="indicator"></span></label>
               <label><input type="radio" name="surface" value="dark">Dark</label>
             </fieldset>
           </div>
@@ -184,40 +184,67 @@
         <h2 id="badges-title">Product badges <a class="permalink" href="#badges"><span class="sr-only">Link to Product badges</span><svg aria-hidden="true"><use href="#link"/></svg></a></h2>
         <p>Lead with the product’s own name. Place one badge beside its specifications or on a separate line below the manufacturer’s logo.</p>
         <p>Keep the marks separate. A badge describes a technical relationship. It implies no endorsement, certification or security review.</p>
-        <p>Switch the page theme for the other badge color. The <a href="rs-key-artwork.zip" download>artwork ZIP</a> includes both.</p>
+        <p>Get both versions of every badge in the <a href="rs-key-artwork.zip" download>artwork ZIP</a>.</p>
       </div>
       <div class="examples">
         <div class="badges">
           <div class="badge">
-            <img src="artwork/rs-key-powered-light.svg" data-dark="artwork/rs-key-powered-dark.svg" alt="" width="176" height="60">
             <div>
               <h3>Powered by RS-Key</h3>
               <p>Use on hardware that ships running RS-Key firmware. Identify any changes to the build.</p>
+            </div>
+            <div>
+              <img src="artwork/rs-key-powered-light.svg" alt="" width="176" height="60">
               <div class="downloads">
-                <a href="artwork/rs-key-powered-light.svg" download aria-label="Download Powered by RS-Key SVG"><svg aria-hidden="true"><use href="#download"/></svg>SVG</a>
-                <a href="artwork/rs-key-powered-light.png" download aria-label="Download Powered by RS-Key PNG"><svg aria-hidden="true"><use href="#download"/></svg>PNG</a>
+                <a href="artwork/rs-key-powered-light.svg" download aria-label="Download Powered by RS-Key, light SVG"><svg aria-hidden="true"><use href="#download"/></svg>SVG</a>
+                <a href="artwork/rs-key-powered-light.png" download aria-label="Download Powered by RS-Key, light PNG"><svg aria-hidden="true"><use href="#download"/></svg>PNG</a>
+              </div>
+            </div>
+            <div>
+              <img src="artwork/rs-key-powered-dark.svg" alt="" width="176" height="60">
+              <div class="downloads">
+                <a href="artwork/rs-key-powered-dark.svg" download aria-label="Download Powered by RS-Key, dark SVG"><svg aria-hidden="true"><use href="#download"/></svg>SVG</a>
+                <a href="artwork/rs-key-powered-dark.png" download aria-label="Download Powered by RS-Key, dark PNG"><svg aria-hidden="true"><use href="#download"/></svg>PNG</a>
               </div>
             </div>
           </div>
           <div class="badge">
-            <img src="artwork/rs-key-compatible-light.svg" data-dark="artwork/rs-key-compatible-dark.svg" alt="" width="176" height="60">
             <div>
               <h3>Compatible with RS-Key</h3>
               <p>Use for a tool or board tested with RS-Key. Name the features and versions tested.</p>
+            </div>
+            <div>
+              <img src="artwork/rs-key-compatible-light.svg" alt="" width="176" height="60">
               <div class="downloads">
-                <a href="artwork/rs-key-compatible-light.svg" download aria-label="Download Compatible with RS-Key SVG"><svg aria-hidden="true"><use href="#download"/></svg>SVG</a>
-                <a href="artwork/rs-key-compatible-light.png" download aria-label="Download Compatible with RS-Key PNG"><svg aria-hidden="true"><use href="#download"/></svg>PNG</a>
+                <a href="artwork/rs-key-compatible-light.svg" download aria-label="Download Compatible with RS-Key, light SVG"><svg aria-hidden="true"><use href="#download"/></svg>SVG</a>
+                <a href="artwork/rs-key-compatible-light.png" download aria-label="Download Compatible with RS-Key, light PNG"><svg aria-hidden="true"><use href="#download"/></svg>PNG</a>
+              </div>
+            </div>
+            <div>
+              <img src="artwork/rs-key-compatible-dark.svg" alt="" width="176" height="60">
+              <div class="downloads">
+                <a href="artwork/rs-key-compatible-dark.svg" download aria-label="Download Compatible with RS-Key, dark SVG"><svg aria-hidden="true"><use href="#download"/></svg>SVG</a>
+                <a href="artwork/rs-key-compatible-dark.png" download aria-label="Download Compatible with RS-Key, dark PNG"><svg aria-hidden="true"><use href="#download"/></svg>PNG</a>
               </div>
             </div>
           </div>
           <div class="badge">
-            <img src="artwork/rs-key-based-light.svg" data-dark="artwork/rs-key-based-dark.svg" alt="" width="176" height="60">
             <div>
               <h3>Based on RS-Key</h3>
               <p>Use for a fork under its own name. Link to the upstream source and describe what changed.</p>
+            </div>
+            <div>
+              <img src="artwork/rs-key-based-light.svg" alt="" width="176" height="60">
               <div class="downloads">
-                <a href="artwork/rs-key-based-light.svg" download aria-label="Download Based on RS-Key SVG"><svg aria-hidden="true"><use href="#download"/></svg>SVG</a>
-                <a href="artwork/rs-key-based-light.png" download aria-label="Download Based on RS-Key PNG"><svg aria-hidden="true"><use href="#download"/></svg>PNG</a>
+                <a href="artwork/rs-key-based-light.svg" download aria-label="Download Based on RS-Key, light SVG"><svg aria-hidden="true"><use href="#download"/></svg>SVG</a>
+                <a href="artwork/rs-key-based-light.png" download aria-label="Download Based on RS-Key, light PNG"><svg aria-hidden="true"><use href="#download"/></svg>PNG</a>
+              </div>
+            </div>
+            <div>
+              <img src="artwork/rs-key-based-dark.svg" alt="" width="176" height="60">
+              <div class="downloads">
+                <a href="artwork/rs-key-based-dark.svg" download aria-label="Download Based on RS-Key, dark SVG"><svg aria-hidden="true"><use href="#download"/></svg>SVG</a>
+                <a href="artwork/rs-key-based-dark.png" download aria-label="Download Based on RS-Key, dark PNG"><svg aria-hidden="true"><use href="#download"/></svg>PNG</a>
               </div>
             </div>
           </div>

@@ -9,25 +9,16 @@
   border-radius: 10px;
 }
 .proof { container-type: inline-size }
-.proof-controls, .proof-footer, .choices, .proof-controls label { display: flex; align-items: center }
+.proof-controls, .proof-footer, .proof-controls label { display: flex; align-items: center }
 .proof-controls, .proof-footer { flex-wrap: wrap; justify-content: space-between; gap: 12px 20px; padding: 16px 20px }
 .proof-controls { font-size: 14px; font-weight: 500 }
 .proof-controls label { position: relative; gap: 8px; cursor: pointer; min-height: 36px }
 .proof-controls input { margin: 0; accent-color: var(--action); cursor: pointer }
 .proof-controls input[type="checkbox"] { width: 17px; height: 17px }
-.choices {
-  margin: 0;
-  padding: 3px;
-  min-inline-size: 0;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--paper);
-  gap: 2px;
-}
-.choices label { justify-content: center; padding-inline: 12px; color: var(--muted); border: 1px solid transparent; border-radius: 6px }
+.choices { gap: 2px }
+.choices label { justify-content: center; padding-inline: 12px; color: var(--muted); border: 1px solid transparent; border-radius: 6px; transition: color var(--ease) }
 .choices input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0 }
-.choices label:hover { color: var(--action) }
-.choices label:has(:checked) { color: var(--action); background: var(--control); border-color: var(--edge) }
+.choices label:hover, .choices label:has(:checked) { color: var(--action) }
 .choices label:has(:focus-visible) { outline: 2px solid var(--blue); outline-offset: 1px }
 .proof-canvas {
   height: 268px;
@@ -69,9 +60,19 @@
 .misuse figure:last-child img { transform: rotate(20deg) }
 .misuse figcaption { flex-wrap: wrap; gap: 4px; font: 500 14px/1.4 var(--sans); color: var(--text) }
 .misuse figcaption::before { content: "×"; color: var(--danger); font: 500 20px/1 var(--mono) }
-.badge { display: grid; grid-template-columns: 176px 1fr; align-items: start; gap: 20px 36px; border-bottom: 1px solid var(--line); padding-bottom: 20px }
+.badges { container-type: inline-size }
+.badge { display: grid; grid-template-columns: 1fr repeat(2, min(25cqw, 176px)); align-items: start; gap: 16px 24px; border-bottom: 1px solid var(--line); padding-bottom: 20px }
 .badge + .badge { padding-top: 28px }
-.badge .downloads { margin-top: 6px }
+.badge img { display: block; width: 100%; height: auto }
+.badge .downloads { justify-content: center; margin-top: 6px }
+@container (max-width: 600px) {
+  .badge { grid-template-columns: repeat(2, minmax(0, 176px)); column-gap: 16px }
+  .badge > div:first-child { grid-column: 1 / -1 }
+}
+@container (max-width: 360px) {
+  .badge .downloads { gap: 12px }
+  .badge .downloads a { gap: 4px; font-size: 14px }
+}
 .badge p, .rewrites p, .studies p { font-size: 15px }
 .rewrites > div + div, .studies > div + div { border-top: 1px solid var(--line); padding-top: 28px; margin-top: 28px }
 .rewrites dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; margin: 20px 0 0 }
@@ -112,7 +113,6 @@
 }
 .board-study:not(:has(.interactive)) + .board-hint { display: none }
 @media (min-width: 801px) and (max-width: 940px), (max-width: 540px) {
-  .badge { grid-template-columns: 1fr }
   .badge h3 { font-size: 19px }
   .limits th, .limits td, .names td { font-size: 14px }
   .misuse figcaption { flex-direction: column; font-size: 13px }
